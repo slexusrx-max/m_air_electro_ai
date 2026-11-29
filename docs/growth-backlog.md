@@ -158,3 +158,7 @@ The [Solar + battery solution](https://mairelectroai.com/en/solutions/solar-batt
 ## 28 November 2026 — battery calculator: nominal voltage
 
 The [RO/EN battery calculator](https://mairelectroai.com/en/calculators/battery) now screens candidates by the catalog voltage class or an exact documented nominal voltage. At 100 W for 4 hours, 80% usable depth and 90% efficiency, the 12.8 V input still produces 555.56 nominal Wh and now surfaces two documented standalone batteries with a same-role comparison. A class-only record still requires its documented class input. Hypothesis: fewer false empty results when readers copy a model's nominal rating. Monitor this path when authorized reports are available. The 26-SKU Impact link queue and separate network-report checks stay open.
+
+## 29 November 2026 — PECRON photo request covers the complete pending set
+
+The [PECRON catalog](https://mairelectroai.com/en/marketplace?brand=PECRON&kind=product) shows 23 models: nine with station photos and 14 with placeholders, in both languages. The owner-authorized messages sent on 28 November in the existing PECRON EU thread cover all 14 exact identities (three in the first message and 11 in the follow-up). Use the existing [model and source register](product-photo-rights-phase2-2026-11-04.md). The next step depends on written publication permission or approved assets for the exact models. The ownership and SKU-to-photo checks are particularly important for the three expansion batteries. Keep the attribution and 26-SKU exact-link priorities open.

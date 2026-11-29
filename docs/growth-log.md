@@ -487,3 +487,13 @@ The existing battery guide already uses a 12.8 V example, but testing the calcul
 215 unit tests, TypeScript, targeted ESLint, i18n and diff validation passed. The focused unit regression covers exact nominal inputs, an unsupported voltage and exclusion of expansion batteries. The existing 390 px RO/EN browser regression now tests the live-results comparison path. Rollback: revert this release commit after checking later changes, retaining the baseline commit.
 
 Gmail: the two 27 November candidates were a Waterdrop Germany campaign email and a Renogy EU consumer newsletter. Neither changes the Romanian Waterdrop gate, confirms a commission or answers the existing Ukraine enquiries. No new substantive reply from PECRON or BLUETTI surfaced. No contact was sent and no merchant or tracking link was opened.
+
+## 29 November 2026 — verify PECRON photo coverage and commercial links
+
+GitHub main `df4fc05308be074bd682acc50f6065e2a2ef7acc` matched READY production `dpl_7KREhBjoW55RmDDhZa4hDcBQqKHD`. No open PR, building deployment or commit-associated workflow appeared.
+
+The live RO/EN PECRON catalog showed the same 23 identities, with nine station photos and the same 14 placeholders. The two messages authorized by the owner and sent on 28 November in the existing PECRON EU thread cover three and 11 distinct model pages respectively. The [model and source register](product-photo-rights-phase2-2026-11-04.md) and the published catalog were used to reconcile every item. Hypothesis: an exact list in the growth backlog lets the next reply be matched to individual assets and avoids another request for the same products. No permission or approved assets came back in the thread. The filtered pages retain the existing photos, and no model gained a photo or a new claim.
+
+Fifteen live first-party URLs returned HTTP 200. All eight EN Renogy feed pages together contained 365 unique SKU/href pairs: 227 active, 138 ordinary, 365 price-free cards, zero register mismatches and all 26 exact ordinary destinations matching their queue. Both Waterdrop pages retained their regional exclusions, with 32 notices each and no active Waterdrop supplier CTA. The EN battery calculator retained the nominal-voltage explanation, and robots and sitemap responded. These checks establish rendered link coverage only. GA4 event receipt, Search Console, network clicks, actions, confirmed commission and payout were unavailable.
+
+The scoped partner and Ukraine searches found no new substantive Renogy, Waterdrop, PECRON or BLUETTI reply. The 27 November promotional emails were already reviewed. Existing correspondence remains in place. This release updates the growth records only. Rollback: revert this documentation commit after checking later edits.
