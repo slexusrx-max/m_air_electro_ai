@@ -162,3 +162,11 @@ The [RO/EN battery calculator](https://mairelectroai.com/en/calculators/battery)
 ## 29 November 2026 — PECRON photo request covers the complete pending set
 
 The [PECRON catalog](https://mairelectroai.com/en/marketplace?brand=PECRON&kind=product) shows 23 models: nine with station photos and 14 with placeholders, in both languages. The owner-authorized messages sent on 28 November in the existing PECRON EU thread cover all 14 exact identities (three in the first message and 11 in the follow-up). Use the existing [model and source register](product-photo-rights-phase2-2026-11-04.md). The next step depends on written publication permission or approved assets for the exact models. The ownership and SKU-to-photo checks are particularly important for the three expansion batteries. Keep the attribution and 26-SKU exact-link priorities open.
+
+## Weekly review — 30 November 2026 (23–29 November)
+
+Four RO/EN changes shipped: the surge guide now links to the backup calculator, the backup estimate links to the two relevant equipment categories, the Solar + battery solution opens the solar calculator, and the battery calculator screens against an exact documented nominal voltage. See the [weekly evidence](growth-log.md#30-november-2026--weekly-review-and-route-verification). Keep the existing routes and test the latest journey on a phone-sized viewport before committing to more navigation work. The week’s results measure route and catalog behavior. Fresh traffic and commission reports remain unavailable.
+
+1. **Attribution and exact links.** Act when authorized reporting or an issued-link session is usable. Reconcile GA4 receipt and network click/action/confirmed commission/payout separately. Use the existing [26-SKU queue](renogy-equipment-link-queue-2026-11-05.md) and preserve Romania eligibility and Waterdrop’s regional restriction.
+2. **Catalog evidence.** Watch the existing PECRON thread for photo permission and exact files. Check the asset-to-model mapping before restoring any of the 14 missing photos. Review new catalog items or changed photographs from official sources when a supplier signal warrants it.
+3. **Buyer journey.** Prioritize one 390 px acceptance run from calculator to comparison to exact product, with consent declined and supplier links inspected statically. Fix an observed issue before another editorial batch.
