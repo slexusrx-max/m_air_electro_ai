@@ -170,3 +170,7 @@ Four RO/EN changes shipped: the surge guide now links to the backup calculator, 
 1. **Attribution and exact links.** Act when authorized reporting or an issued-link session is usable. Reconcile GA4 receipt and network click/action/confirmed commission/payout separately. Use the existing [26-SKU queue](renogy-equipment-link-queue-2026-11-05.md) and preserve Romania eligibility and Waterdrop’s regional restriction.
 2. **Catalog evidence.** Watch the existing PECRON thread for photo permission and exact files. Check the asset-to-model mapping before restoring any of the 14 missing photos. Review new catalog items or changed photographs from official sources when a supplier signal warrants it.
 3. **Buyer journey.** Prioritize one 390 px acceptance run from calculator to comparison to exact product, with consent declined and supplier links inspected statically. Fix an observed issue before another editorial batch.
+
+## 1 December 2026 — mobile battery path verified
+
+Closed the outstanding 390 px battery-calculator acceptance check in Romanian and English on a local Chromium production build. The regression now follows the two matching batteries into comparison and verifies the Pro Smart model's exact seller variant on the detail page. Source: tests/e2e/battery-search-intent.spec.ts and data/renogy-reviewed-products.json. The Next.js patch and its checks are recorded in the growth log. The 26 ordinary Renogy destinations and 14 PECRON photo requests remain conditional on new partner evidence.

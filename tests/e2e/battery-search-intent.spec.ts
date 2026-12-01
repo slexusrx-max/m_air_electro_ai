@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import reviewedProducts from "../../data/renogy-reviewed-products.json";
 
 for (const locale of ["ro", "en"] as const) test(`battery search landing explains and reproduces its example ${locale}`, async ({ page, context, baseURL }) => {
   await context.addCookies([{ name: "mr-electro-locale", value: locale, url: baseURL! }]);
@@ -26,5 +27,18 @@ for (const locale of ["ro", "en"] as const) test(`battery search landing explain
   await expect(page.locator(".comparison-scroll table")).toBeVisible();
   await expect(page.locator(".comparison-scroll thead th")).toHaveCount(3);
   await expect(page.locator(".comparison-scroll thead")).toContainText("Renogy Pro Smart 200 Ah");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+
+  const model = reviewedProducts.find(product => product.id === "renogy-pro-smart-200ah")!;
+  const seller = page.locator(`a[data-supplier-product="${model.id}"]`);
+  const comparisonHref = await page.locator(".comparison-scroll").locator(seller).getAttribute("href");
+  await page.locator(".comparison-scroll thead").getByRole("link", { name: /Renogy Pro Smart 200 Ah/ }).click();
+  await expect(page).toHaveURL(new RegExp(`/${model.id}$`));
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Renogy Pro Smart 200 Ah");
+  const detailCta = seller.first();
+  await expect(detailCta).toBeVisible();
+  await expect(detailCta).toHaveAttribute("href", comparisonHref!);
+  const sellerUrl = new URL(comparisonHref!);
+  expect(sellerUrl.searchParams.get("u") ?? sellerUrl.href).toBe(model.url);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
