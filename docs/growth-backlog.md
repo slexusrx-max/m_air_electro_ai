@@ -174,3 +174,7 @@ Four RO/EN changes shipped: the surge guide now links to the backup calculator, 
 ## 1 December 2026 — mobile battery path verified
 
 Closed the outstanding 390 px battery-calculator acceptance check in Romanian and English on a local Chromium production build. The regression now follows the two matching batteries into comparison and verifies the Pro Smart model's exact seller variant on the detail page. Source: tests/e2e/battery-search-intent.spec.ts and data/renogy-reviewed-products.json. The Next.js patch and its checks are recorded in the growth log. The 26 ordinary Renogy destinations and 14 PECRON photo requests remain conditional on new partner evidence.
+
+## 2 December 2026 — exact-link queue after the framework patch
+
+The post-release [catalog check](growth-log.md#2-december-2026--production-affiliate-links-after-the-framework-patch) confirmed all 365 registered Renogy hrefs and disclosures on production. The 26 queued equipment destinations still use ordinary links. Resume activation when an exact account-issued link can be verified. The December Waterdrop member promotions leave the existing regional gate in place.
