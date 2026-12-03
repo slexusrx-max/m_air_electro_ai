@@ -42,7 +42,7 @@ export default async function BatteryPage() { const ro=await getRequestLocale()=
           : "Ah cannot be compared without voltage. A 12 V system class and a 12.8 V nominal rating are different values; use the actual bank data. Check chemistry, BMS current, startup demand, temperatures and charging. A standalone battery has no 230 V socket: it needs a suitable inverter, protection and correct installation."}</p>
         <div className="action-row">
           <Link href="/marketplace/batteries/lifepo4">{ro ? "Explorează baterii LiFePO4" : "Browse LiFePO4 batteries"} →</Link>
-          <Link href="/compare?ids=renogy-mini-100,renogy-mini-200">{ro ? "Compară Renogy Core Mini 100 / 200 Ah" : "Compare Renogy Core Mini 100 / 200 Ah"} →</Link>
+          <Link href="/compare?ids=renogy-mini-100,renogy-pro-smart-200ah">{ro ? "Compară Renogy Core Mini 100 Ah și Pro Smart 200 Ah" : "Compare Renogy Core Mini 100 Ah and Pro Smart 200 Ah"} →</Link>
           <Link href="/learn/battery-runtime-calculation">{ro ? "Înțelege autonomia reală" : "Understand real runtime"} →</Link>
         </div>
       </section>
