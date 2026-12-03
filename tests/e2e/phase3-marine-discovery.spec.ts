@@ -21,7 +21,7 @@ for (const locale of ["ro", "en"] as const) for (const width of [390, 430, 768, 
     await expect(page.locator("main")).toContainText(ro ? "Compară Ah numai la aceeași tensiune nominală" : "Compare Ah only at the same nominal voltage");
     const calculator = page.locator(`main a[href="${localizedPath("/calculators/battery", locale)}"]`);
     await expect(calculator).toBeVisible();
-    await expect(page.locator(`main a[href="${localizedPath("/learn/marine-battery-system", locale)}"]`)).toBeVisible();
+    await expect(page.locator(`main a.button-primary[href="${localizedPath("/learn/marine-battery-system", locale)}"]`)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await page.screenshot({ path: info.outputPath(`marine-${locale}-${width}.png`) });
     await calculator.click();
@@ -30,9 +30,9 @@ for (const locale of ["ro", "en"] as const) for (const width of [390, 430, 768, 
     await expect(compare).toBeVisible();
     const destination = new URL((await compare.getAttribute("href"))!, page.url());
     expect(destination.pathname).toBe(localizedPath("/compare", locale));
-    expect(destination.searchParams.get("ids")).toBe("renogy-mini-100,renogy-mini-200");
+    expect(destination.searchParams.get("ids")).toBe("renogy-mini-100,renogy-pro-smart-200ah");
     await compare.click();
-    await expect(page.locator('tr[data-comparison-spec="nominal-voltage"] td').first()).toHaveText("12.8 V");
+    await expect(page.locator('tr[data-comparison-spec="nominal-voltage"] td')).toHaveText(["12.8 V", "12.8 V"]);
     await expect(page.locator('tr[data-comparison-spec="capacity"] td')).toHaveText(["100 Ah", "200 Ah"]);
     await expect(page.locator('table a[data-supplier="renogy"]')).toHaveCount(2);
   });

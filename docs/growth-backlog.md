@@ -178,3 +178,7 @@ Closed the outstanding 390 px battery-calculator acceptance check in Romanian an
 ## 2 December 2026 — exact-link queue after the framework patch
 
 The post-release [catalog check](growth-log.md#2-december-2026--production-affiliate-links-after-the-framework-patch) confirmed all 365 registered Renogy hrefs and disclosures on production. The 26 queued equipment destinations still use ordinary links. Resume activation when an exact account-issued link can be verified. The December Waterdrop member promotions leave the existing regional gate in place.
+
+## 3 December 2026 — worked example and live comparison
+
+The RO/EN battery sizing example now opens the same two documented 12.8 V batteries as the live calculation. Acceptance covers the comparison from the calculator and marine catalog at phone and desktop widths. See [the run record](growth-log.md#3-december-2026--align-the-battery-examples-comparison). The existing Impact queue and PECRON photo requests still depend on partner evidence.
