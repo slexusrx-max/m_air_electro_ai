@@ -46,3 +46,18 @@ test('portable station guide opens a comparison of distinct documented AC statio
     assert.ok(Number(product.facets.power) > 0);
   }
 });
+
+test('runtime guide compares standalone batteries with the documented example energy and voltage', () => {
+  const guide = guides.find(g => g.slug === 'battery-runtime-calculation');
+  const ids = guide?.equipmentGroups?.flatMap(group => group.productIds);
+  assert.ok(ids);
+  const { selected, invalid } = comparableSelection(ids.join(','), catalog);
+  assert.equal(invalid, false);
+  assert.deepEqual(selected.map(product => product.id), ids);
+  assert.deepEqual(selected.map(product => Number(product.facets.capacityWh)), [1280, 2560]);
+  for (const product of selected) {
+    assert.equal(comparisonGroup(product), 'lithium-batteries');
+    assert.equal(product.technicalSpecs['Nominal voltage'], '12.8 V');
+    assert.notEqual(product.availability, 'unavailable');
+  }
+});

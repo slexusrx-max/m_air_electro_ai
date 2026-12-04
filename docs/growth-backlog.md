@@ -182,3 +182,7 @@ The post-release [catalog check](growth-log.md#2-december-2026--production-affil
 ## 3 December 2026 — worked example and live comparison
 
 The RO/EN battery sizing example now opens the same two documented 12.8 V batteries as the live calculation. Acceptance covers the comparison from the calculator and marine catalog at phone and desktop widths. See [the run record](growth-log.md#3-december-2026--align-the-battery-examples-comparison). The existing Impact queue and PECRON photo requests still depend on partner evidence.
+
+## 4 December 2026 — runtime guide equipment comparison
+
+Replaced the runtime guide's generic category fallback with two standalone batteries at the same documented nominal voltage. The regression checks that the first model matches the 1280 Wh example and the second has twice its nominal energy. See the [source and checks](growth-log.md#4-december-2026--standalone-battery-examples-in-the-runtime-guide). The 26 ordinary Renogy destinations and 14 PECRON photo requests still await partner evidence.
