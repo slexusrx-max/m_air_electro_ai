@@ -320,6 +320,14 @@ export const guides: Guide[] = [
   },
   {
     slug: "battery-runtime-calculation",
+    equipmentGroups: [{
+      title: b("Compare nominal energy at 12.8 V", "Compară energia nominală la 12,8 V"),
+      description: b(
+        "The Core Mini 100 Ah stores 1280 Wh nominally, the starting value in the worked example. The Pro Smart 200 Ah stores 2560 Wh at the same nominal voltage. Both are standalone batteries. To estimate runtime for a 230 V load, include the losses and idle draw of a separate, compatible inverter.",
+        "Core Mini de 100 Ah are o energie nominală de 1280 Wh, valoarea de pornire din exemplu. Pro Smart de 200 Ah are 2560 Wh la aceeași tensiune nominală. Ambele sunt baterii separate. Pentru a estima autonomia unui consumator de 230 V, include pierderile și consumul în gol ale unui invertor separat, compatibil.",
+      ),
+      productIds: ["renogy-mini-100", "renogy-pro-smart-200ah"],
+    }],
     title: b("Calculate battery runtime", "Calculează autonomia bateriei"),
     hub: "batteries",
     level: "getting-started",
