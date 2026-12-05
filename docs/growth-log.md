@@ -541,3 +541,11 @@ Baseline f9a5683c3fd6f27df1a60ef480ebedab82668488 matched the READY apex. There 
 Hypothesis: readers using the 1280 Wh worked example can compare relevant nominal capacities more directly when the guide links to standalone batteries at the same documented voltage. Reused the existing equipment-group renderer for Core Mini 100 Ah (1280 Wh) and Pro Smart 200 Ah (2560 Wh), both 12.8 V. Source records: lib/marketplace/catalog-data.ts and lib/marketplace/renogy-products.ts. The RO/EN text identifies the separate inverter and its losses. A focused regression validates both energy values, voltages, availability and comparison roles. All 216 unit tests, typecheck, targeted lint, i18n and diff checks passed. No change to the calculation or supplier mappings. Sales and traffic effects remain unmeasured.
 
 Gmail returned a Renogy EU seasonal sales newsletter. No new substantive Renogy, Waterdrop, PECRON or BLUETTI reply or Ukraine shipping update was found. No new tracking link or photo permission. Rollback: revert this release commit after reviewing intervening edits.
+
+## 5 December 2026 — marine house-bank calculator
+
+GitHub main and the READY production domain matched at fb575cf567ad2a3b1073593683082b05b7809334. No open PRs or active baseline workflow runs were found. The [marine guide](https://mairelectroai.com/en/learn/marine-battery-system) linked its calculator action to general backup sizing although its example sizes a standalone DC house bank.
+
+Hypothesis: readers can reproduce the minimum capacity when the article supplies the inputs and opens the [battery calculator](https://mairelectroai.com/en/calculators/battery). Both languages now specify 100 W for 20 h, 12.8 V, 80% maximum discharge and 100% inverter efficiency to model DC-only consumption before other losses and reserve. The existing calculateBattery function returns 2500 Wh and 195.3125 Ah. The guide destination and arithmetic are regression-tested. All 217 tests, TypeScript, targeted lint and locale checks passed. Traffic and revenue impact have not been measured.
+
+Gmail search covering all four partners and Ukraine found only the previously reviewed Renogy newsletter. No new substantive reply or issued link. Rollback: revert this package's squash commit after checking intervening changes.

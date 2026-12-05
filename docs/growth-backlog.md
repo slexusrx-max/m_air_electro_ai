@@ -186,3 +186,7 @@ The RO/EN battery sizing example now opens the same two documented 12.8 V batter
 ## 4 December 2026 — runtime guide equipment comparison
 
 Replaced the runtime guide's generic category fallback with two standalone batteries at the same documented nominal voltage. The regression checks that the first model matches the 1280 Wh example and the second has twice its nominal energy. See the [source and checks](growth-log.md#4-december-2026--standalone-battery-examples-in-the-runtime-guide). The 26 ordinary Renogy destinations and 14 PECRON photo requests still await partner evidence.
+
+## 5 December 2026 — marine house-bank calculator
+
+The marine guide now leads directly to the battery sizing tool. Its DC example gives the load, duration, voltage, discharge limit and efficiency setting needed to reproduce the calculation. See the [run record](growth-log.md#5-december-2026--marine-house-bank-calculator). The supplier and photo queues remain dependent on new evidence.
