@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { calculateBattery } from '../lib/electrical-calculations';
 import { guides } from '../lib/marketplace/guides';
 import { catalog } from '../lib/affiliate/catalog';
 import { comparableSelection, comparisonGroup } from '../lib/marketplace/comparison';
@@ -60,4 +61,13 @@ test('runtime guide compares standalone batteries with the documented example en
     assert.equal(product.technicalSpecs['Nominal voltage'], '12.8 V');
     assert.notEqual(product.availability, 'unavailable');
   }
+});
+
+test('marine guide opens the calculator that reproduces the DC house-bank example', () => {
+  const guide = guides.find(g => g.slug === 'marine-battery-system');
+  assert.equal(guide?.calculator, '/calculators/battery');
+  const result = calculateBattery({ loadPowerWatts: 100, backupHours: 20, systemVoltage: 12.8,
+    maxDepthOfDischargePercent: 80, inverterEfficiencyPercent: 100 });
+  assert.equal(result.minimumNominalWh, 2500);
+  assert.equal(result.minimumNominalAh, 195.3125);
 });

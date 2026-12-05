@@ -372,6 +372,7 @@ const applications: [
   LocalText,
   LocalText,
   LocalText,
+  string?,
 ][] = [
   [
     "apartment-backup-system",
@@ -441,13 +442,14 @@ const applications: [
       "Creează bugete separate în mers și la ancoră. Navigația, comunicațiile și siguranța au alte priorități decât frigiderul și divertismentul. Păstrează pornirea motorului independentă de consumul de servicii. Lista de cumpărături nu determină redundanța pentru voiaj; discută sarcinile critice și defectele cu specialist naval.",
     ),
     b(
-      "A 2 kWh daily DC budget at 80% usable storage requires 2.5 kWh nominal before extra losses and reserve. AC appliances add inverter conversion. Alternator charging must consider thermal limits and the battery's acceptance profile; a lithium conversion can change alternator duty significantly. Solar yield is affected by rigging shadows, orientation and deck space, so validate it in actual operating conditions.",
-      "2 kWh DC pe zi la 80% utilizare cer 2,5 kWh nominali înainte de pierderi și rezervă. AC adaugă conversia invertorului. Încărcarea din alternator cere limite termice și profil compatibil; conversia la litiu poate modifica regimul alternatorului. Solarul depinde de greement, orientare și punte, deci validează în condiții reale.",
+      "For a day at anchor, a 100 W average DC load over 20 hours uses 2 kWh. In the battery calculator, enter 100 W, 20 h, 12.8 V and 80% maximum discharge. Set inverter efficiency to 100% for this DC-only example. The minimum is 2.5 kWh nominal (about 195 Ah) before other losses and reserve. AC appliances add inverter conversion. Alternator charging must consider thermal limits and the battery's acceptance profile; a lithium conversion can change alternator duty significantly. Solar yield is affected by rigging shadows, orientation and deck space, so validate it in actual operating conditions.",
+      "Pentru o zi la ancoră, un consum mediu de 100 W în curent continuu timp de 20 de ore înseamnă 2 kWh. În calculatorul de baterii introdu 100 W, 20 h, 12,8 V și o adâncime maximă de descărcare de 80%. Setează randamentul invertorului la 100% pentru acest exemplu exclusiv în curent continuu. Rezultă un minim de 2,5 kWh nominali (aproximativ 195 Ah), înainte de alte pierderi și de rezerva suplimentară. AC adaugă conversia invertorului. Încărcarea din alternator cere limite termice și profil compatibil; conversia la litiu poate modifica regimul alternatorului. Solarul depinde de greement, orientare și punte, deci validează în condiții reale.",
     ),
     b(
       "Salt, water, vibration and shore-power interfaces require marine-specific selection. Check conductor termination, enclosure suitability, overcurrent interruption and battery restraint. Bonding and galvanic corrosion need vessel-level assessment rather than generic domestic assumptions. Label isolation points and document what remains energised after each switch is opened; maintain access for inspection and emergency response.",
       "Sarea, apa, vibrațiile și alimentarea de la cheu cer selecție navală. Verifică terminațiile, carcasele, ruperea curentului și fixarea bateriei. Legăturile de protecție și coroziunea galvanică necesită evaluarea navei, nu ipoteze casnice. Etichetează separatoarele și ce rămâne alimentat; păstrează accesul pentru inspecție și urgențe.",
     ),
+    "/calculators/battery",
   ],
   [
     "dc-dc-charger-guide",
@@ -554,6 +556,7 @@ for (const [
   first,
   second,
   third,
+  calculatorPath,
 ] of applications)
   guides.push({
     slug,
@@ -580,7 +583,7 @@ for (const [
         body: third,
       },
     ],
-    calculator:
+    calculator: calculatorPath ?? (
       category === "solar/kits"
         ? "/calculators/solar"
         : category === "industrial"
@@ -589,7 +592,7 @@ for (const [
             ? "/calculators/cable-sizing"
             : category === "generators"
               ? "/calculators/generator"
-              : "/backup-calculator",
+              : "/backup-calculator"),
     sources: hub === "solar" ? [pvgis, wiring] : [wiring],
   });
 guides.push(
