@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { guides } from "../lib/marketplace/guides";
 import { catalog } from "../lib/affiliate/catalog";
 import { comparisonSpecifications } from "../lib/marketplace/comparison-specifications";
 const product = (id: string) => catalog.find(product => product.id === id)!;
@@ -28,6 +29,17 @@ test("panel measurements retain STC and never invent efficiency from a model nam
   assert.deepEqual(rows.find(row => row.id === "panel-power")!.values, ["200 W (STC)", "175 W (STC)"]);
   assert.deepEqual(rows.find(row => row.id === "efficiency")!.values, [null, null]);
   assert.deepEqual(rows.find(row => row.id === "cell-technology")!.values, [null, null]);
+});
+
+test("surge guide compares documented inverter ratings and leaves other waveforms unknown", () => {
+  const ids = guides.find(guide => guide.slug === "inverter-surge-power")!.equipmentGroups![0].productIds;
+  const models = ids.map(product);
+  const rows = comparisonSpecifications(models, false);
+  assert.deepEqual(rows.find(row => row.id === "continuous-output")!.values, ["2000 W", "3000 W"]);
+  assert.deepEqual(rows.find(row => row.id === "surge-output")!.values, ["4000 W", "6000 W"]);
+  assert.deepEqual(rows.find(row => row.id === "waveform")!.values, ["Pure sine", "Pure sine"]);
+  const ro = comparisonSpecifications([...models, product("pecron-spd-800")], true);
+  assert.deepEqual(ro.find(row => row.id === "waveform")!.values, ["Sinus pur", "Sinus pur", null]);
 });
 
 test("inverter AC voltage is not normalized into an output-power cell", () => {

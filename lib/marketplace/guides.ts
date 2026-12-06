@@ -283,6 +283,14 @@ export const guides: Guide[] = [
   },
   {
     slug: "inverter-surge-power",
+    equipmentGroups: [{
+      title: b("Continuous and peak power on two 12 V inverters", "Puterea continuă și de vârf la două invertoare de 12 V"),
+      description: b(
+        "The 2000 W model lists a 4000 W peak, and the 3000 W model lists 6000 W. Neither figure tells you how long the peak lasts. For a pump or compressor, compare its starting time with the overload curve in the exact inverter manual.",
+        "Modelul de 2000 W are o putere de vârf declarată de 4000 W, iar cel de 3000 W, de 6000 W. Aceste valori nu arată cât timp poate fi menținut vârful. Pentru o pompă sau un compresor, compară durata pornirii cu curba de suprasarcină din manualul modelului ales.",
+      ),
+      productIds: ["renogy-pure-sine-2000w", "renogy-pure-sine-3000w"],
+    }],
     title: b(
       "Understanding inverter surge power",
       "Puterea de vârf a invertorului",

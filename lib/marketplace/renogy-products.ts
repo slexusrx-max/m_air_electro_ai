@@ -117,7 +117,7 @@ export const renogyProducts: Entry[] = [
     limitations: b("Not a grid-export solar inverter. Battery cables are not supplied as standard. UPS transfer does not establish suitability for medical or other critical equipment; check the exact load requirements.", "Nu este un invertor solar pentru injectare în rețea. Cablurile bateriei nu sunt incluse standard. Transferul UPS nu confirmă adecvarea pentru echipamente medicale sau critice; verifică cerințele sarcinii."),
     compatibility: inverterCompatibility,
     facets: { voltage: "12", power: String(power), surgePower: String(power * 2), waveform: "Pure sine", application: "Backup" },
-    specs: { "Continuous output": `${power} W`, "DC input class": "12 V", "Rated AC output": power === 2000 ? "220–240 V AC / 50 Hz" : "200–240 V AC / 50 Hz", "Peak output": `${power * 2} W`, Weight: power === 2000 ? "4.8 kg" : "6.4 kg" },
+    specs: { "Continuous output": `${power} W`, "DC input class": "12 V", Waveform: "Pure sine", "Rated AC output": power === 2000 ? "220–240 V AC / 50 Hz" : "200–240 V AC / 50 Hz", "Peak output": `${power * 2} W`, Weight: power === 2000 ? "4.8 kg" : "6.4 kg" },
   })),
   model("renogy-flexible-175w", {
     title: b("Renogy flexible monocrystalline panel · 175 W", "Renogy panou monocristalin flexibil · 175 W"),

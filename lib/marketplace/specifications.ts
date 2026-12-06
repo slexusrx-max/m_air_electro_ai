@@ -58,6 +58,6 @@ export const specificationLabel = (key: string, ro: boolean) => {
 
 export function specificationValue(value: string, ro: boolean) {
  if (value.endsWith(" / Under-sink, indoor") || value.endsWith(" / Required")) return value.split(" / ")[ro ? 0 : 1];
- const values: Record<string,string> = { "Countertop": "Pe blat", "Under-sink": "Sub chiuvetă", "Check manual": "Verifică manualul" };
+ const values: Record<string,string> = { "Pure sine": "Sinus pur", "Countertop": "Pe blat", "Under-sink": "Sub chiuvetă", "Check manual": "Verifică manualul" };
  return ro ? values[value] ?? value : value;
 }
