@@ -190,3 +190,7 @@ Replaced the runtime guide's generic category fallback with two standalone batte
 ## 5 December 2026 — marine house-bank calculator
 
 The marine guide now leads directly to the battery sizing tool. Its DC example gives the load, duration, voltage, discharge limit and efficiency setting needed to reproduce the calculation. See the [run record](growth-log.md#5-december-2026--marine-house-bank-calculator). The supplier and photo queues remain dependent on new evidence.
+
+## 6 December 2026 — inverter surge comparison
+
+The surge guide now compares two 12 V inverters with documented continuous and peak output. The comparison and model specifications include their reviewed waveform. See the [evidence](growth-log.md#6-december-2026--inverter-surge-comparison). Keep peak duration unknown until exact overload data is available. The 26 ordinary Renogy links and 14 outstanding PECRON photo requests still await partner evidence.

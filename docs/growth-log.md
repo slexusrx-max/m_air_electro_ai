@@ -549,3 +549,11 @@ GitHub main and the READY production domain matched at fb575cf567ad2a3b107359368
 Hypothesis: readers can reproduce the minimum capacity when the article supplies the inputs and opens the [battery calculator](https://mairelectroai.com/en/calculators/battery). Both languages now specify 100 W for 20 h, 12.8 V, 80% maximum discharge and 100% inverter efficiency to model DC-only consumption before other losses and reserve. The existing calculateBattery function returns 2500 Wh and 195.3125 Ah. The guide destination and arithmetic are regression-tested. All 217 tests, TypeScript, targeted lint and locale checks passed. Traffic and revenue impact have not been measured.
 
 Gmail search covering all four partners and Ukraine found only the previously reviewed Renogy newsletter. No new substantive reply or issued link. Rollback: revert this package's squash commit after checking intervening changes.
+
+## 6 December 2026 — inverter surge comparison
+
+Main 560dbfa635bfa78b844677cf752729a1d31f5235 matched READY production. No open PRs or active baseline runs. The [surge guide](https://mairelectroai.com/en/learn/inverter-surge-power) showed three generic inverter cards, only one with a documented peak. The [comparison](https://mairelectroai.com/en/compare?ids=renogy-pure-sine-2000w%2Crenogy-pure-sine-3000w) marked both waveforms undocumented despite the official names in data/renogy-reviewed-products.json (variants 46742289809665 and 46763482513665) and waveform facets in lib/marketplace/renogy-products.ts.
+
+Hypothesis: a direct comparison with separate continuous and peak rows helps readers check startup requirements. Added the two documented waveforms to the technical records, localized the value and linked both models from the RO/EN guide. Duration remains unspecified. Regression checks both pairs of ratings, both waveform translations and the unknown SPD-800 value. All 218 tests, TypeScript, targeted lint, 419 locale keys and catalog validation passed (64 models, 50 photos). Traffic and commissions remain unmeasured.
+
+Gmail since 4 December returned no new correspondence for the four brands or Ukraine. Seller verification uses static hrefs against docs/affiliate-renogy-feed-links.csv. Rollback by reverting this release commit after reviewing subsequent edits.
