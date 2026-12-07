@@ -1,7 +1,7 @@
 import { categories, type LocalText } from "./content";
 import { solutions } from "./solutions";
 import { guides } from "./guides";
-import { normalizeSearch } from "./query";
+import { matchesSearchTerm, normalizeSearch } from "./query";
 
 type ContentResult = { href: string; title: LocalText; summary: LocalText; kind: "category" | "solution" | "guide" };
 const index: (ContentResult & { text: string })[] = [
@@ -15,6 +15,6 @@ export function searchContent(query: string): ContentResult[] {
   if (!terms.length) return [];
   return index.filter(item => {
     const text = item.text.replace(/(\d)\s*(v|ah|wh|w)\b/g, "$1$2");
-    return terms.every(term => text.includes(term));
+    return terms.every(term => matchesSearchTerm(text, term));
   }).map(({ href, title, summary, kind }) => ({ href, title, summary, kind }));
 }
