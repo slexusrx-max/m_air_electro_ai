@@ -40,6 +40,27 @@ export function normalizeSearch(value: string) {
     .replace(/(\d)\s+(kwh|kw|ah|wh|v|w|a)\b/g, "$1$2")
     .trim();
 }
+
+function baseUnits(value: string) {
+  return value.replace(/(?<![\w.])(\d+)(?:\.(\d{1,3}))?k(wh|w)\b/g, (_, whole, fraction = "", unit) => {
+    const digits = whole + fraction.padEnd(3, "0");
+    return digits.replace(/^0+(?=\d)/, "") + unit;
+  });
+}
+
+// Both inputs are normalized. Ordinary words and model fragments retain substring search.
+export function matchesSearchTerm(text: string, term: string) {
+  if (!/\d(?:k?wh|k?w|ah|v|a)\b/.test(term)) return text.includes(term);
+  const phrase = baseUnits(term);
+  const source = baseUnits(text);
+  const startsWithRating = /^\d+(?:\.\d+)?(?:ah|wh|v|w|a)\b/.test(phrase);
+  const endsWithRating = /(?:^| )\d+(?:\.\d+)?(?:ah|wh|v|w|a)$/.test(phrase);
+  // Keep 80 Wh distinct from 1280 Wh, and 200 W distinct from 200 Wh.
+  const start = startsWithRating ? "(?<![\\d.])" : "";
+  const end = endsWithRating ? "\\b" : "";
+  return new RegExp(start + phrase.replaceAll(".", "\\.") + end).test(source);
+}
+
 export function cleanQuery(
   query: Record<string, string | string[] | undefined>,
 ): CatalogQuery {
@@ -95,7 +116,7 @@ export function filterEquipment(products: Equipment[], raw: CatalogQuery) {
       ].join(" "),
     );
     return (
-      (exactModelMatch || terms.every((term) => haystack.includes(term))) &&
+      (exactModelMatch || terms.every((term) => matchesSearchTerm(haystack, term))) &&
       Object.keys(facetLabels).every(
         (key) => !query[key] || (p.facets[key] !== undefined && normalizeFacet(key, p.facets[key]) === normalizeFacet(key, query[key]!)),
       ) &&

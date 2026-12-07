@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import feed from "../data/renogy-feed-variants.json";
 import { catalog } from "../lib/affiliate/catalog";
 import { productFeedIdentity, pricesBySkuFromSnapshots, type SupplierPriceSnapshot } from "../lib/affiliate/pricing";
-import { discoverEquipment, supplierEntryPaths } from "../lib/marketplace/supplier-discovery";
+import { discoverEquipment, searchRenogyFeed, supplierEntryPaths } from "../lib/marketplace/supplier-discovery";
 import { comparableSelection } from "../lib/marketplace/comparison";
 import { stationRecommendations } from "../lib/marketplace/selection-guidance";
 import { estimateSystem } from "../lib/marketplace/recommendation";
@@ -69,4 +69,20 @@ test("price snapshots reject malformed and duplicate rows, newest invalid values
   for (const amount of [1.234, 0, -1, Infinity, Number.MAX_VALUE]) {
     assert.deepEqual(pricesBySkuFromSnapshots([{ ...snapshot, records: [{ merchantSku: "123", amount, currency: "EUR" }] }], "renogy", now), {});
   }
+});
+
+test("unit searches match whole ratings across reviewed models and supplier titles", () => {
+  const reviewed = (q: string) => discoverEquipment(catalog, { q }).flatMap(item =>
+    item.type === "reviewed" ? [item.product.id] : []);
+  assert.deepEqual(reviewed("2 kW"), reviewed("2000 W"));
+  assert.ok(reviewed("2 kW").includes("renogy-pure-sine-2000w"));
+  assert.ok(!reviewed("2 kWh").includes("renogy-pure-sine-2000w"));
+  assert.ok(reviewed("1,28 kWh").includes("renogy-mini-100"));
+  assert.ok(!reviewed("80 Wh").includes("renogy-mini-100"));
+  assert.ok(!reviewed("2.8 V").includes("renogy-pro-smart-200ah"));
+  assert.ok(!reviewed("8 V").includes("pecron-ep3800-48v"));
+  assert.ok(reviewed("12,8 V").includes("renogy-pro-smart-200ah"));
+  assert.deepEqual(searchRenogyFeed("2 kW"), searchRenogyFeed("2000 W"));
+  assert.ok(searchRenogyFeed("200 W").length > 0);
+  assert.ok(!searchRenogyFeed("200 W").some(entry => /1200W/i.test(entry.name) && !/\b200W/i.test(entry.name)));
 });
