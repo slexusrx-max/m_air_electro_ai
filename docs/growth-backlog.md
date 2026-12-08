@@ -202,3 +202,7 @@ The surge guide now compares two 12 V inverters with documented continuous and p
 1. Escalate any lost destination immediately. When authorized reports are available, reconcile consented site events, network clicks, actions, confirmed commission and payouts independently. Keep the 26 ordinary equipment links pending exact issued URLs.
 2. Check the 390 px RO/EN search journey from a unit query through model comparison and localized detail. Include the distinction between a matching peak and a continuous rating. Treat text search as discovery, not proof of load compatibility.
 3. Restore the 14 outstanding PECRON photos only after matching authorized assets to models. Prioritize editorial changes using new search evidence or a reproduced buyer obstacle.
+
+## 8 December 2026 — mobile inverter search acceptance
+
+Closed the 390 px RO/EN check from the [weekly priorities](#7-december-2026--priorities-after-30-november6-december). Cards now distinguish peak matches from continuous power before comparison. See [test results](growth-log.md#8-december-2026--peak-power-in-inverter-search). Keep overload duration unknown until documented. The 26 link and 14 photo queues still need fresh partner evidence.

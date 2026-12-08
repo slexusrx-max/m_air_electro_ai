@@ -33,3 +33,12 @@ test("card specifications preserve source values and exclude identifiers through
     }
   }
 });
+
+test("inverter cards show documented peak beside continuous output without inferring peaks", () => {
+  const inverter = catalog.find(item => item.id === "renogy-pure-sine-2000w")!;
+  assert.deepEqual(cardSpecifications(inverter), [
+    ["Continuous output", "2000 W"], ["Peak output", "4000 W"], ["DC input class", "12 V"],
+  ]);
+  const limited = catalog.find(item => item.id === "pecron-spd-800")!;
+  assert.deepEqual(cardSpecifications(limited), [["Manufacturer-rated AC output", "800 W"]]);
+});
