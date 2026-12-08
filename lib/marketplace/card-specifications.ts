@@ -3,7 +3,7 @@ import type { CatalogProduct } from "@/lib/affiliate/types";
 const priorities: Partial<Record<CatalogProduct["category"], string[]>> = {
   "lithium-batteries": ["Nominal voltage", "Capacity", "Stored energy", "Stored energy (V × Ah)", "Continuous discharge", "Maximum discharge", "Chemistry", "Weight"],
   "solar-panels": ["Rated power (STC)", "Rated panel power", "Manufacturer-rated power", "Open-circuit voltage (STC)", "Weight", "Format"],
-  inverters: ["Continuous output", "DC input class", "Rated AC output", "Waveform", "Peak output", "Weight"],
+  inverters: ["Continuous output", "Peak output", "DC input class", "Rated AC output", "Waveform", "Weight"],
   "backup-power": ["Stored energy", "Continuous output", "Rated AC output", "Manufacturer-rated AC output", "Peak output", "Weight"],
   "solar-kits": ["Total panel power", "Stored energy", "Continuous output", "Panel count", "Controller model"],
   "charge-controllers": ["Charge current class", "Maximum PV voltage", "Battery voltage class", "PV power limit", "Solar control"],
