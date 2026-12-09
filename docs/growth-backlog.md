@@ -206,3 +206,7 @@ The surge guide now compares two 12 V inverters with documented continuous and p
 ## 8 December 2026 — mobile inverter search acceptance
 
 Closed the 390 px RO/EN check from the [weekly priorities](#7-december-2026--priorities-after-30-november6-december). Cards now distinguish peak matches from continuous power before comparison. See [test results](growth-log.md#8-december-2026--peak-power-in-inverter-search). Keep overload duration unknown until documented. The 26 link and 14 photo queues still need fresh partner evidence.
+
+## 9 December 2026 — both catalog languages reconciled after search updates
+
+Closed the static destination review for all 365 Renogy feed SKUs in each language. The 26 ordinary equipment links remain queued for account-issued URLs, and the 14 PECRON photos remain pending supplier evidence. Repeat the full reconciliation when mappings, locale routing or supplier-link rendering changes. See [scope and limits](growth-log.md#9-december-2026--bilingual-seller-link-reconciliation).
