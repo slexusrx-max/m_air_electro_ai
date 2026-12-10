@@ -210,3 +210,7 @@ Closed the 390 px RO/EN check from the [weekly priorities](#7-december-2026--pri
 ## 9 December 2026 — both catalog languages reconciled after search updates
 
 Closed the static destination review for all 365 Renogy feed SKUs in each language. The 26 ordinary equipment links remain queued for account-issued URLs, and the 14 PECRON photos remain pending supplier evidence. Repeat the full reconciliation when mappings, locale routing or supplier-link rendering changes. See [scope and limits](growth-log.md#9-december-2026--bilingual-seller-link-reconciliation).
+
+## 10 December 2026 — Romanian battery search
+
+Closed the reproduced singular/plural gap for classified batteries. The supplier-only category now recognizes the same battery terms as reviewed lithium models. Keep the outstanding link and photo queues pending partner evidence.
