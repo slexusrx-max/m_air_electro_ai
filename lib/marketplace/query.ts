@@ -1,6 +1,7 @@
 import type { Equipment } from "./catalog-data";
 import { isCatalogListing } from "./product-presentation";
 import { productFeedIdentity } from "@/lib/affiliate/pricing";
+export const batterySearchTerms = "battery batteries baterie baterii acumulator acumulatoare";
 export type CatalogQuery = Record<string, string | undefined>;
 export const facetLabels: Record<string, [string, string]> = {
   technology: ["Water technology", "Tehnologie apa"],
@@ -88,7 +89,7 @@ export function filterEquipment(products: Equipment[], raw: CatalogQuery) {
     const exactModelMatch = p.kind === "product" && compactSearch !== "" &&
       [modelName, nameWithoutBrand].some(name => name.replaceAll(" ", "") === compactSearch);
     const names: Record<string, string> = {
-      "lithium-batteries": "batteries acumulator acumulatoare baterii",
+      "lithium-batteries": batterySearchTerms,
       inverters: "invertoare invertor",
       "solar-panels": "panouri solare",
       chargers: "incarcatoare incarcare",

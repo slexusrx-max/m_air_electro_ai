@@ -1,7 +1,7 @@
 import feed from "@/data/renogy-feed-variants.json";
 import { productFeedIdentity } from "@/lib/affiliate/pricing";
 import type { Equipment } from "./catalog-data";
-import { cleanQuery, facetLabels, filterEquipment, matchesSearchTerm, normalizeSearch, type CatalogQuery } from "./query";
+import { batterySearchTerms, cleanQuery, facetLabels, filterEquipment, matchesSearchTerm, normalizeSearch, type CatalogQuery } from "./query";
 
 export type SupplierEntry = typeof feed.products[number];
 
@@ -56,7 +56,7 @@ export function discoverEquipment(products: Equipment[], raw: CatalogQuery, path
   }));
   const rawEntries = entriesAllowed && !hasTechnicalFilters && (!query.brand || query.brand === "Renogy") ? feed.products.filter(entry => {
     const paths = supplierEntryPaths(entry);
-    const haystack = normalizeSearch(`${entry.sku} ${entry.name} Renogy ${paths.join(" ")} ${paths.includes("batteries") ? "baterii acumulator" : ""} ${paths.includes("solar/panels") ? "panouri solare" : ""} ${paths.includes("inverters") ? "invertor invertoare" : ""}`);
+    const haystack = normalizeSearch(`${entry.sku} ${entry.name} Renogy ${paths.join(" ")} ${paths.includes("batteries") ? batterySearchTerms : ""} ${paths.includes("solar/panels") ? "panouri solare" : ""} ${paths.includes("inverters") ? "invertor invertoare" : ""}`);
     return (!scope || paths.includes(scope)) && terms.every(term => matchesSearchTerm(haystack, term));
   }) : [];
   const result: DiscoveryResult[] = reviewed.map(product => ({ type: "reviewed", product }));

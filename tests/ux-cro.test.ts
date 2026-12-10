@@ -86,3 +86,14 @@ test("unit searches match whole ratings across reviewed models and supplier titl
   assert.ok(searchRenogyFeed("200 W").length > 0);
   assert.ok(!searchRenogyFeed("200 W").some(entry => /1200W/i.test(entry.name) && !/\b200W/i.test(entry.name)));
 });
+
+test("Romanian singular and plural battery queries find the same classified 100 Ah entries", () => {
+  const path = "/marketplace/batteries";
+  const find = (noun: string) => discoverEquipment(catalog, { q: noun + " 100 Ah", kind: "supplier-entry" }, path);
+  const plural = find("baterii");
+  assert.ok(plural.length > 0);
+  for (const noun of ["baterie", "acumulator", "acumulatoare", "battery", "batteries"]) {
+    assert.deepEqual(find(noun), plural);
+  }
+  assert.ok(plural.every(item => item.type === "supplier" && supplierEntryPaths(item.entry).includes("batteries")));
+});
