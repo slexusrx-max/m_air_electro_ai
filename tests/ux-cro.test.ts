@@ -97,3 +97,14 @@ test("Romanian singular and plural battery queries find the same classified 100 
   }
   assert.ok(plural.every(item => item.type === "supplier" && supplierEntryPaths(item.entry).includes("batteries")));
 });
+
+test("the complete feed index finds classified battery SKUs with Romanian buyer terms", () => {
+  const expected = discoverEquipment(catalog, { q: "baterie 100 Ah", kind: "supplier-entry" }, "/marketplace/batteries")
+    .flatMap(item => item.type === "supplier" ? [item.entry.sku] : []);
+  assert.ok(expected.length > 0);
+  for (const query of ["baterie 100 Ah", "100 Ah baterii"]) {
+    assert.deepEqual(searchRenogyFeed(query).map(entry => entry.sku), expected);
+  }
+  assert.deepEqual(searchRenogyFeed(expected[0]).map(entry => entry.sku), [expected[0]]);
+  assert.deepEqual(searchRenogyFeed(""), feed.products);
+});
