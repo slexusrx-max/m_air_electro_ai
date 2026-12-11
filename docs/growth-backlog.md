@@ -214,3 +214,7 @@ Closed the static destination review for all 365 Renogy feed SKUs in each langua
 ## 10 December 2026 — Romanian battery search
 
 Closed the reproduced singular/plural gap for classified batteries. The supplier-only category now recognizes the same battery terms as reviewed lithium models. Keep the outstanding link and photo queues pending partner evidence.
+
+## 11 December 2026 — complete Renogy index search
+
+Closed the remaining battery-query gap in the complete supplier index linked from Marketplace. Exact destination and photo queues still require partner evidence. Renogy's Ukraine case is on hold until a concrete shipment enquiry supplies the requested items and postal code.

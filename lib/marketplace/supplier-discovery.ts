@@ -29,16 +29,21 @@ export function supplierEntryName(entry: SupplierEntry): string {
     .replace(/[（(]save[^)）]*[)）]/gi, "").replace(/\s+/g, " ").trim();
 }
 
+function supplierSearchText(entry: SupplierEntry, paths: string[]) {
+  return normalizeSearch(`${entry.sku} ${entry.name} Renogy ${paths.join(" ")} ${paths.includes("batteries") ? batterySearchTerms : ""} ${paths.includes("solar/panels") ? "panouri solare" : ""} ${paths.includes("inverters") ? "invertor invertoare" : ""}`);
+}
+
 export function searchRenogyFeed(query: string): SupplierEntry[] {
   const literal = query.trim().toLowerCase();
   if (!literal) return feed.products;
 
   const normalized = normalizeSearch(literal);
-  return feed.products.filter(entry =>
-    entry.sku.includes(literal) ||
-    (normalized !== "" && matchesSearchTerm(normalizeSearch(entry.name), normalized)) ||
-    (normalized === "" && entry.name.toLowerCase().includes(literal)),
-  );
+  if (!normalized) return feed.products.filter(entry => entry.name.toLowerCase().includes(literal));
+  const terms = normalized.split(/\s+/);
+  return feed.products.filter(entry => {
+    const text = supplierSearchText(entry, supplierEntryPaths(entry));
+    return terms.every(term => matchesSearchTerm(text, term));
+  });
 }
 
 export type DiscoveryResult = { type: "reviewed"; product: Equipment } | { type: "supplier"; entry: SupplierEntry };
@@ -56,7 +61,7 @@ export function discoverEquipment(products: Equipment[], raw: CatalogQuery, path
   }));
   const rawEntries = entriesAllowed && !hasTechnicalFilters && (!query.brand || query.brand === "Renogy") ? feed.products.filter(entry => {
     const paths = supplierEntryPaths(entry);
-    const haystack = normalizeSearch(`${entry.sku} ${entry.name} Renogy ${paths.join(" ")} ${paths.includes("batteries") ? batterySearchTerms : ""} ${paths.includes("solar/panels") ? "panouri solare" : ""} ${paths.includes("inverters") ? "invertor invertoare" : ""}`);
+    const haystack = supplierSearchText(entry, paths);
     return (!scope || paths.includes(scope)) && terms.every(term => matchesSearchTerm(haystack, term));
   }) : [];
   const result: DiscoveryResult[] = reviewed.map(product => ({ type: "reviewed", product }));
