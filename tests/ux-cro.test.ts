@@ -108,3 +108,16 @@ test("the complete feed index finds classified battery SKUs with Romanian buyer 
   assert.deepEqual(searchRenogyFeed(expected[0]).map(entry => entry.sku), [expected[0]]);
   assert.deepEqual(searchRenogyFeed(""), feed.products);
 });
+
+test("Romanian 50 A charger searches preserve the exact supplier variants", () => {
+  const path = "/marketplace/chargers";
+  const entries = (q: string) => discoverEquipment(catalog, { q, kind: "supplier-entry" }, path)
+    .flatMap(item => item.type === "supplier" ? [item.entry.sku] : []);
+  const expected = entries("charger 50 A");
+  assert.ok(expected.includes("46740803715329"));
+  for (const query of ["încărcător 50 A", "incarcatoare 50A"]) {
+    assert.deepEqual(entries(query), expected);
+    assert.deepEqual(searchRenogyFeed(query).map(entry => entry.sku), expected);
+  }
+  assert.ok(!entries("încărcător 5 A").includes("46740803715329"));
+});
