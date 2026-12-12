@@ -1,7 +1,7 @@
 import feed from "@/data/renogy-feed-variants.json";
 import { productFeedIdentity } from "@/lib/affiliate/pricing";
 import type { Equipment } from "./catalog-data";
-import { batterySearchTerms, cleanQuery, facetLabels, filterEquipment, matchesSearchTerm, normalizeSearch, type CatalogQuery } from "./query";
+import { batterySearchTerms, chargerSearchTerms, cleanQuery, facetLabels, filterEquipment, matchesSearchTerm, normalizeSearch, type CatalogQuery } from "./query";
 
 export type SupplierEntry = typeof feed.products[number];
 
@@ -29,8 +29,16 @@ export function supplierEntryName(entry: SupplierEntry): string {
     .replace(/[（(]save[^)）]*[)）]/gi, "").replace(/\s+/g, " ").trim();
 }
 
+const pathSearchTerms: Record<string, string> = {
+  batteries: batterySearchTerms,
+  chargers: chargerSearchTerms,
+  "solar/panels": "panouri solare",
+  inverters: "invertor invertoare",
+};
+
 function supplierSearchText(entry: SupplierEntry, paths: string[]) {
-  return normalizeSearch(`${entry.sku} ${entry.name} Renogy ${paths.join(" ")} ${paths.includes("batteries") ? batterySearchTerms : ""} ${paths.includes("solar/panels") ? "panouri solare" : ""} ${paths.includes("inverters") ? "invertor invertoare" : ""}`);
+  const terms = paths.map(path => pathSearchTerms[path] ?? "").join(" ");
+  return normalizeSearch(`${entry.sku} ${entry.name} Renogy ${paths.join(" ")} ${terms}`);
 }
 
 export function searchRenogyFeed(query: string): SupplierEntry[] {

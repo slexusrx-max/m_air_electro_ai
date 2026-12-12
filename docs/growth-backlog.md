@@ -218,3 +218,7 @@ Closed the reproduced singular/plural gap for classified batteries. The supplier
 ## 11 December 2026 — complete Renogy index search
 
 Closed the remaining battery-query gap in the complete supplier index linked from Marketplace. Exact destination and photo queues still require partner evidence. Renogy's Ukraine case is on hold until a concrete shipment enquiry supplies the requested items and postal code.
+
+## 12 December 2026 — Romanian charger search
+
+Closed the false empty result for 50 A chargers in supplier discovery. The same category terms now reach the full Renogy index. Keep the existing link and photo queues pending exact partner evidence.
