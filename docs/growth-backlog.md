@@ -222,3 +222,7 @@ Closed the remaining battery-query gap in the complete supplier index linked fro
 ## 12 December 2026 — Romanian charger search
 
 Closed the false empty result for 50 A chargers in supplier discovery. The same category terms now reach the full Renogy index. Keep the existing link and photo queues pending exact partner evidence.
+
+## 13 December 2026 — clean catalog pagination
+
+Closed propagation of unrelated URL parameters through result-page navigation. Retain the search terms, filters, sorting and locale while paging. Keep 26 supplier links and 14 photos pending partner evidence.
