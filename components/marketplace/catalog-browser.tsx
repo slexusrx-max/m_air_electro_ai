@@ -38,11 +38,16 @@ export async function CatalogBrowser({
   const page = Math.max(1, Math.min(pages, Number.parseInt(query.page ?? "1", 10) || 1));
   const visible = allResults.slice((page - 1) * pageSize, page * pageSize);
   const supplierCount = allResults.length - results.length;
-  const pageHref = (value: number) => `${path}?${new URLSearchParams(Object.entries({ ...query, page: String(value) }).filter((entry): entry is [string, string] => Boolean(entry[1])))}`;
   const facetProducts = filterEquipment(products, { q: query.q, kind: query.kind, brand: query.brand });
   const modelCount = results.filter(product => product.kind === "product").length;
   const classCount = results.length - modelCount;
-  const active = Object.entries(query).filter(([key, value]) => value && ["q", "kind", "brand", ...Object.keys(facetLabels)].includes(key));
+  const active = Object.entries(query).filter((entry): entry is [string, string] => Boolean(entry[1]) && ["q", "kind", "brand", ...Object.keys(facetLabels)].includes(entry[0]));
+  const pageHref = (value: number) => {
+    const params = new URLSearchParams(active);
+    if (query.sort) params.set("sort", query.sort);
+    if (value > 1) params.set("page", String(value));
+    return params.size ? `${path}?${params}` : path;
+  };
   return (
     <section className="catalog-layout">
       {/* Reset uncontrolled fields when client navigation changes the applied URL query. */}
