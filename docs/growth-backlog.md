@@ -226,3 +226,11 @@ Closed the false empty result for 50 A chargers in supplier discovery. The same 
 ## 13 December 2026 — clean catalog pagination
 
 Closed propagation of unrelated URL parameters through result-page navigation. Retain the search terms, filters, sorting and locale while paging. Keep 26 supplier links and 14 photos pending partner evidence.
+
+## 14 December 2026 — priorities after 7–13 December
+
+1. Investigate any observed seller-destination regression first. For the repaired battery and charger searches, keep the 13 exact supplier identities as the baseline. Reconcile genuine site events and network reports separately when accessible. Activate any of the 26 queued equipment links only against an exact account-issued destination.
+2. Next buyer-path check: on a 390 px viewport, follow a documented charger model from Romanian search through comparison to its detail page. Distinguish the reviewed model from a supplier variant and verify the seller href without opening it. Change the interface only for a reproduced obstacle.
+3. Keep 14 PECRON photographs pending model-specific authorized assets. Revisit the Ukraine enquiry when exact products and a delivery postcode are supplied. Prioritize further editorial work from a buyer obstacle or an accessible search report.
+
+[Weekly results and acceptance scope](growth-log.md#14-december-2026--weekly-review-of-713-december)
