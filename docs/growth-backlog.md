@@ -234,3 +234,7 @@ Closed propagation of unrelated URL parameters through result-page navigation. R
 3. Keep 14 PECRON photographs pending model-specific authorized assets. Revisit the Ukraine enquiry when exact products and a delivery postcode are supplied. Prioritize further editorial work from a buyer obstacle or an accessible search report.
 
 [Weekly results and acceptance scope](growth-log.md#14-december-2026--weekly-review-of-713-december)
+
+## 15 December 2026 — mobile charger comparison verified
+
+Completed the 390 px Romanian charger journey from the weekly plan. Keep the regression in tests/e2e/charger-search.spec.ts for changes to discovery, comparison or seller-link rendering. The 26 pending links and 14 photos still require partner evidence.
