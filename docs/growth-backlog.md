@@ -243,4 +243,4 @@ Completed the 390 px Romanian charger journey from the weekly plan. Keep the reg
 
 The public battery and charger categories and three model-selection landing pages passed the RO/EN canonical and robots checks. The sitemap regression now checks every route's two language destinations. Repeat it when changing locale routing or the sitemap. See [observations and test scope](growth-log.md#16-december-2026--clean-catalog-urls-and-sitemap-language-pairs).
 
-AquaTru requested monthly audience size and geography before reviewing the editorial proposal. Keep the follow-up with the existing partner workflow until a dated, first-party audience report is available.
+AquaTru requested monthly audience size and geography before reviewing the editorial proposal. The existing partner-reply automation is paused. Keep the request open until a dated, first-party audience report is available.
