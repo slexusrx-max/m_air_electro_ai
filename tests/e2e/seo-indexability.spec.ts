@@ -67,9 +67,30 @@ test("sitemap and robots preserve clean localized discovery and filtered pages r
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
-  const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-  expect(new Set(locations).size).toBe(locations.length);
-  expect(locations.length).toBe(new Set(publicRoutes).size * 2);
+  const entries = await page.evaluate(source => {
+    const doc = new DOMParser().parseFromString(source, "application/xml");
+    return Array.from(doc.getElementsByTagNameNS("http://www.sitemaps.org/schemas/sitemap/0.9", "url"), entry => ({
+      location: entry.querySelector("loc")?.textContent ?? "",
+      alternates: Array.from(entry.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "link"))
+        .filter(link => link.getAttribute("rel") === "alternate")
+        .map(link => ({ language: link.getAttribute("hreflang"), href: link.getAttribute("href") })),
+    }));
+  }, xml);
+  const locations = entries.map(entry => entry.location);
+  const byLocation = new Map(entries.map(entry => [entry.location, entry.alternates]));
+  expect(byLocation.size).toBe(entries.length);
+  const routes = new Set(publicRoutes);
+  expect(entries.length).toBe(routes.size * 2);
+  for (const path of routes) {
+    const ro = origin + path;
+    const en = origin + "/en" + (path === "/" ? "" : path);
+    for (const location of [ro, en]) {
+      const alternates = byLocation.get(location);
+      for (const [language, href] of [["ro", ro], ["en", en]]) {
+        expect(alternates?.filter(link => link.language === language), location).toEqual([{ language, href }]);
+      }
+    }
+  }
   for (const product of catalog.filter(p => p.provider === "renogy")) for (const prefix of ["", "/en"]) {
     expect(locations).toContain(`${origin}${prefix}/marketplace/products/${product.slug}`);
   }
