@@ -121,3 +121,15 @@ test("Romanian 50 A charger searches preserve the exact supplier variants", () =
   }
   assert.ok(!entries("încărcător 5 A").includes("46740803715329"));
 });
+
+test("Romanian photovoltaic panel searches keep the same 100 W supplier identities", () => {
+  const path = "/marketplace/solar/panels";
+  const supplierSkus = (q: string) => discoverEquipment(catalog, { q, kind: "supplier-entry" }, path)
+    .flatMap(item => item.type === "supplier" ? [item.entry.sku] : []);
+  const expected = supplierSkus("panouri solare 100 W");
+  assert.ok(expected.includes("46435546988801"));
+  for (const q of ["panou fotovoltaic 100W", "panouri fotovoltaice 100 W"]) {
+    assert.deepEqual(supplierSkus(q), expected);
+    assert.deepEqual(searchRenogyFeed(q).map(entry => entry.sku), expected);
+  }
+});
