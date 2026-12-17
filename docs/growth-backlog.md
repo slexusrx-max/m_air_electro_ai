@@ -244,3 +244,7 @@ Completed the 390 px Romanian charger journey from the weekly plan. Keep the reg
 The public battery and charger categories and three model-selection landing pages passed the RO/EN canonical and robots checks. The sitemap regression now checks every route's two language destinations. Repeat it when changing locale routing or the sitemap. See [observations and test scope](growth-log.md#16-december-2026--clean-catalog-urls-and-sitemap-language-pairs).
 
 AquaTru requested monthly audience size and geography before reviewing the editorial proposal. The existing partner-reply automation is paused. Keep the request open until a dated, first-party audience report is available.
+
+## 17 December 2026 — Romanian photovoltaic panel search
+
+Closed the reproduced empty result for the 100 W photovoltaic panel query. Keep the same seven supplier identities and hrefs as the acceptance baseline when changing panel discovery. See the [case and regression](growth-log.md#17-december-2026--romanian-photovoltaic-panel-search). The existing link, photo and audience-report queues still need evidence.
