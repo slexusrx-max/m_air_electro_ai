@@ -3,7 +3,7 @@ import { isCatalogListing } from "./product-presentation";
 import { productFeedIdentity } from "@/lib/affiliate/pricing";
 export const batterySearchTerms = "battery batteries baterie baterii acumulator acumulatoare";
 export const chargerSearchTerms = "charger chargers încărcător încărcătoare încărcare";
-export const solarPanelSearchTerms = "panouri solare fotovoltaice";
+export const solarPanelSearchTerms = "photovoltaic panels panouri solare fotovoltaice";
 export type CatalogQuery = Record<string, string | undefined>;
 export const facetLabels: Record<string, [string, string]> = {
   technology: ["Water technology", "Tehnologie apa"],

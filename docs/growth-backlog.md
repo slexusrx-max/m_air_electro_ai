@@ -248,3 +248,7 @@ AquaTru requested monthly audience size and geography before reviewing the edito
 ## 17 December 2026 — Romanian photovoltaic panel search
 
 Closed the reproduced empty result for the 100 W photovoltaic panel query. Keep the same seven supplier identities and hrefs as the acceptance baseline when changing panel discovery. See the [case and regression](growth-log.md#17-december-2026--romanian-photovoltaic-panel-search). The existing link, photo and audience-report queues still need evidence.
+
+## 18 December 2026 — English photovoltaic panel search
+
+Extend the seven-SKU panel baseline to the English singular and plural photovoltaic queries. Keep exact destinations and the preview/production tracking gates in the acceptance check. [Results and source queries](growth-log.md#18-december-2026--english-photovoltaic-panel-search).
