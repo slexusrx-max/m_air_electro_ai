@@ -133,3 +133,15 @@ test("Romanian and English photovoltaic panel searches keep the same 100 W suppl
     assert.deepEqual(searchRenogyFeed(q).map(entry => entry.sku), expected);
   }
 });
+
+test("Romanian controller searches preserve the MPPT supplier variants across both indexes", () => {
+  const find = (q: string) => discoverEquipment(catalog, { q, kind: "supplier-entry" }, "/marketplace/solar/controllers")
+    .flatMap(item => item.type === "supplier" ? [item.entry.sku] : []);
+  const expected = find("charge controller MPPT");
+  assert.ok(expected.includes("46435548823809"));
+  for (const q of ["regulator MPPT", "controler MPPT", "regulatoare de încărcare solară MPPT"]) {
+    assert.deepEqual(find(q), expected);
+    assert.deepEqual(searchRenogyFeed(q).map(entry => entry.sku), expected);
+  }
+  assert.ok(searchRenogyFeed("regulator MPPT").every(entry => /mppt/i.test(entry.name)));
+});

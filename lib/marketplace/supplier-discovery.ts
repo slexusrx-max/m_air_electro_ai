@@ -1,7 +1,7 @@
 import feed from "@/data/renogy-feed-variants.json";
 import { productFeedIdentity } from "@/lib/affiliate/pricing";
 import type { Equipment } from "./catalog-data";
-import { batterySearchTerms, chargerSearchTerms, cleanQuery, facetLabels, filterEquipment, matchesSearchTerm, normalizeSearch, solarPanelSearchTerms, type CatalogQuery } from "./query";
+import { batterySearchTerms, chargeControllerSearchTerms, chargerSearchTerms, cleanQuery, facetLabels, filterEquipment, matchesSearchTerm, normalizeSearch, solarPanelSearchTerms, type CatalogQuery } from "./query";
 
 export type SupplierEntry = typeof feed.products[number];
 
@@ -32,6 +32,7 @@ export function supplierEntryName(entry: SupplierEntry): string {
 const pathSearchTerms: Record<string, string> = {
   batteries: batterySearchTerms,
   chargers: chargerSearchTerms,
+  "solar/controllers": chargeControllerSearchTerms,
   "solar/panels": solarPanelSearchTerms,
   inverters: "invertor invertoare",
 };

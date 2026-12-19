@@ -252,3 +252,7 @@ Closed the reproduced empty result for the 100 W photovoltaic panel query. Keep 
 ## 18 December 2026 — English photovoltaic panel search
 
 Extend the seven-SKU panel baseline to the English singular and plural photovoltaic queries. Keep exact destinations and the preview/production tracking gates in the acceptance check. [Results and source queries](growth-log.md#18-december-2026--english-photovoltaic-panel-search).
+
+## 19 December 2026 — Romanian charge-controller discovery
+
+Keep the seven MPPT supplier SKUs and their registered seller destinations as the baseline for Romanian controller searches. Include the category's own Romanian wording in search checks. [Case and acceptance criteria](growth-log.md#19-december-2026--romanian-charge-controller-discovery).
