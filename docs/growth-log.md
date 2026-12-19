@@ -661,3 +661,7 @@ Gmail contained no new substantive reply from Renogy, Waterdrop, PECRON or BLUET
 ## 19 December 2026 — Romania-first organic distribution brief
 
 Hypothesis: a relevant calculator linked by a Romanian caravan publisher or listed as an actual tool attracts more qualified readers than posting a generic homepage link. Checked live RO battery and backup calculators, BlogRulote's article/contact/terms, public DEDO listings and form, and the candidate communities' public rules. DEDO text prepared, not submitted; CAPTCHA, terms and automatic account creation are outstanding. Romanian editorial, water and English variants prepared. [Primary sources and drafts](organic-distribution-ro-2026-12-19.md). No verified external post, expense, traffic report, affiliate click test or revenue. Docs-only branch; no production change.
+
+### Promotion result, 19 December 2026
+
+With approval, published [DEDO EpES](https://www.dedo.ro/anunturi/servicii/servicii-it/constanta/Calculator-gratuit-de-autonomie-baterii-UPS-si-statii-de-energie-EpES.php) at 17:23 Bucharest time under M Air Electro AI (Servicii IT, Constanța). Verified public title, date and description. The platform rejected the URL in the description; the published text names the free calculator without a link. This is a verified placement, not evidence of traffic, sales, or an affiliate event. No paid upgrade, personal phone, source image or street address used. No production change. To remove it, use the platform's listing management flow.
