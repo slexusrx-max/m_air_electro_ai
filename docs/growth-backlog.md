@@ -260,3 +260,5 @@ Keep the seven MPPT supplier SKUs and their registered seller destinations as th
 ## 19 December 2026 — Romania-first free distribution
 
 Test one useful placement rather than a batch of links. First editorial candidate: BlogRulote’s battery guide paired with the battery calculator. First self-serve candidate: one DEDO listing in Services / IT for the backup calculator. Verify publication and only then read real 7- and 14-day traffic and attribution. [Channel evidence, posting gates and drafts](organic-distribution-ro-2026-12-19.md).
+
+DEDO (19 December): [one live free listing](https://www.dedo.ro/anunturi/servicii/servicii-it/constanta/Calculator-gratuit-de-autonomie-baterii-UPS-si-statii-de-energie-EpES.php) verified after submission. External URLs are prohibited in its description. Keep this as a brand-awareness placement; prioritise editorial links for measurable traffic.
