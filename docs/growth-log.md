@@ -665,3 +665,7 @@ Hypothesis: a relevant calculator linked by a Romanian caravan publisher or list
 ### Promotion result, 19 December 2026
 
 With approval, published [DEDO EpES](https://www.dedo.ro/anunturi/servicii/servicii-it/constanta/Calculator-gratuit-de-autonomie-baterii-UPS-si-statii-de-energie-EpES.php) at 17:23 Bucharest time under M Air Electro AI (Servicii IT, Constanța). Verified public title, date and description. The platform rejected the URL in the description; the published text names the free calculator without a link. This is a verified placement, not evidence of traffic, sales, or an affiliate event. No paid upgrade, personal phone, source image or street address used. No production change. To remove it, use the platform's listing management flow.
+
+### Editorial outreach, 19 December 2026
+
+Submitted one Romanian suggestion via [BlogRulote's contact page](https://www.blogrulote.ro/pagina-contact/) which invites reader suggestions, after confirming that the collaboration route returns 404 and that the personal Gmail is the only configured send-as. Offered a relevant fridge-energy calculation and a Romanian calculator without an external URL in the comment. Site showed comment 11194 awaiting moderation at 17:28 Bucharest. No live mention, backlink, email send, cost, or traffic claimed. Do not duplicate while pending.
