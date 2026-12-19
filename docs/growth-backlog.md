@@ -256,3 +256,7 @@ Extend the seven-SKU panel baseline to the English singular and plural photovolt
 ## 19 December 2026 — Romanian charge-controller discovery
 
 Keep the seven MPPT supplier SKUs and their registered seller destinations as the baseline for Romanian controller searches. Include the category's own Romanian wording in search checks. [Case and acceptance criteria](growth-log.md#19-december-2026--romanian-charge-controller-discovery).
+
+## 19 December 2026 — Romania-first free distribution
+
+Test one useful placement rather than a batch of links. First editorial candidate: BlogRulote’s battery guide paired with the battery calculator. First self-serve candidate: one DEDO listing in Services / IT for the backup calculator. Verify publication and only then read real 7- and 14-day traffic and attribution. [Channel evidence, posting gates and drafts](organic-distribution-ro-2026-12-19.md).
