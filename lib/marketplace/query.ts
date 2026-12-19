@@ -3,6 +3,7 @@ import { isCatalogListing } from "./product-presentation";
 import { productFeedIdentity } from "@/lib/affiliate/pricing";
 export const batterySearchTerms = "battery batteries baterie baterii acumulator acumulatoare";
 export const chargerSearchTerms = "charger chargers încărcător încărcătoare încărcare";
+export const chargeControllerSearchTerms = "regulator regulatoare de încărcare solară controler controlere";
 export const solarPanelSearchTerms = "photovoltaic panels panouri solare fotovoltaice";
 export type CatalogQuery = Record<string, string | undefined>;
 export const facetLabels: Record<string, [string, string]> = {
@@ -95,6 +96,7 @@ export function filterEquipment(products: Equipment[], raw: CatalogQuery) {
       inverters: "invertoare invertor",
       "solar-panels": solarPanelSearchTerms,
       chargers: chargerSearchTerms,
+      "charge-controllers": chargeControllerSearchTerms,
       "backup-power": "rezerva energie",
       "electrical-accessories": "componente cabluri protectie",
     };
