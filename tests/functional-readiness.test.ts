@@ -120,3 +120,12 @@ test("every published set of four longest comparison IDs survives shareable quer
   const ids = longest.map(p => p.id).join(",");
   assert.deepEqual(parseComparison(cleanQuery({ ids }).ids, catalog).map(p => p.id), longest.map(p => p.id));
 });
+
+test("search finds the backup calculator by its public Romanian and English names", () => {
+  for (const query of ["Calculator de energie de rezervă", "calculator de energie de rezerva", "Backup energy calculator"]) {
+    const results = searchContent(query);
+    assert.equal(results[0]?.href, "/backup-calculator");
+    assert.equal(results.filter(item => item.kind === "calculator").length, 1);
+  }
+  assert.ok(!searchContent("MPPT").some(item => item.href === "/backup-calculator"));
+});
