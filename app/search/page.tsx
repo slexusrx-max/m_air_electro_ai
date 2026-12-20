@@ -30,7 +30,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Cat
     <Intro title={ro ? "Caută în catalog și ghiduri" : "Search equipment and knowledge"} description={ro ? "Modele documentate, SKU-uri din feed și ghiduri. Caută un nume, o marcă sau codul exact al furnizorului." : "Documented models, feed SKUs and guides. Search a name, brand or exact supplier code."} />
     <CatalogBrowser products={catalog} query={query} path="/search" facets={Object.keys(facetLabels)} dictionary={await getRequestDictionary()} ro={ro} />
     {query.q && <section className="search-content" aria-label={ro ? "Rezultate în conținut" : "Content results"}>
-      <h2>{ro ? "Categorii, soluții și ghiduri" : "Categories, solutions and guides"} ({related.length})</h2>
+      <h2>{ro ? "Resurse găsite" : "Matching resources"} ({related.length})</h2>
       {related.length ? <LinkGrid items={related} locale={locale} /> : <p>{ro ? "Încearcă solar, baterie, invertor sau backup pentru mai multe informații." : "Try solar, battery, inverter or backup to explore more information."}</p>}
     </section>}
   </main></PlatformShell>;
