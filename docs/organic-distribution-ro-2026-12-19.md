@@ -57,3 +57,34 @@ Before comparing batteries by amp-hours, convert the load to watt-hours and stat
 ## Verify before measuring
 
 Confirm the public post or moderation status and record the exact URL and date. Use one source-tagged link to the site per placement only if permitted, not a merchant link. DEDO is a brand-only listing, so tagged click-through cannot be attributed to it. Keep the site’s consent settings. After 7 and 14 days of a live placement, check actual, available analytics for visits to the landing page and merchant click events; check genuine Impact/Awin activity, approved commission and payout separately. Do not create test affiliate clicks or assume missing data means zero. Search Console organic clicks are not visits referred by DEDO or a creator. Pause extra placements if the first ones do not bring qualified readers. No production application changes; remove the listing via its management link if needed.
+
+## 20 December 2026 — screening and placement checks
+
+Ten newly screened topics below; energiaTa and existing placements are follow-ups, not counted as new. No new submission or publication. No analytics, partner clicks, purchases, account registration, fees or production changes.
+
+| Topic | Language | Shopper need | Decision |
+| --- | --- | --- | --- |
+| [ForumRulote: rigid vs semi-flexible](https://www.forumrulote.ro/topic/8643-panou-fotovoltaic-semiflexibil-sau-rigid/) | RO | Standalone panels | Old thread; ForumRulote registration/rules restrict commercial aliases; no product-link permission. |
+| [ForumRulote: panel sizing](https://www.forumrulote.ro/topic/10763-dimensionare-panou-solar/?page=2) | RO | Standalone panel sizing | 2021 thread; no timely purchase request or self-link permission. |
+| [ForumRulote: delaminated panel](https://www.forumrulote.ro/topic/11691-panou-solar-exfoliat/) | RO | Replacement for a failed panel | 2022 troubleshooting; no active request or self-link permission. |
+| [Softpedia: RO vs carbon](https://forum.softpedia.com/topic/1238060-filtru-apa-potabila-cu-osmoza-inversa-sau-filtru-cu-carbune/) | RO | Choose under-sink filtration | Research only; no permission for affiliate publisher's product link in this thread. |
+| [Softpedia: water-treatment options](https://forum.softpedia.com/topic/1237030-ce-sistem-de-filtrare-apa-potabila-folositi-pentru-dedurizare-ca-si-contra-fe-as-pb-hg-cd-cl-nitriti-nitrati-pesticide/) | RO | Filtration vs softening | Research only. No placement permission; do not imply a model treats a listed contaminant. |
+| [r/roFrugal: RO and remineralization](https://www.reddit.com/r/roFrugal/comments/1jppq2l) | RO | Under-sink RO comparison | Older thread; marketing permission not visible in public rules response. |
+| [r/CasualRO: filter recommendations](https://www.reddit.com/r/CasualRO/comments/1g9lq57) | RO | Residential water filters | Older thread; public rules response does not establish commercial-link permission. |
+| [Hoinaru: filter suggestions](https://www.hoinaru.ro/2025/01/19/aveti-sugestii-pentru-un-filtru-de-apa/) | RO | Consumables and service cost | January 2025 editorial Q&A; existing commenters' links do not grant owner consent. No pitch. |
+| [Forum photovoltaïque: van panel](https://forum-photovoltaique.fr/viewtopic.php?t=72960) | FR | Standalone van panel | Indexed thread; live topic/charter did not load. Permission and model fit unverified. |
+| [Photovoltaikforum: 121 × 75 cm RV roof](https://www.photovoltaikforum.com/thread/264018-suche-pv-module-wohnmobil-121cm-bis-75cm-mit-max-leistung/) | DE | Rigid module constrained by roof space | Specific request from August 2026. Regular product thread is not a designated commercial area under the netiquette; no post. |
+
+Rules checked separately: [ForumRulote rules](https://www.forumrulote.ro/topic/7038-regulament-forumrulotero/), [Softpedia advertising-section constraints](https://forum.softpedia.com/forum/220-web-advertising/), [Photovoltaikforum designated areas only](https://www.photovoltaikforum.com/thread/9-netiquette-f%C3%BCr-das-photovoltaikforum/). Public community searches are not evidence of posting permission.
+
+- **energiaTa follow-up:** its general forum index lists [Comercial → Discuții](https://energiata.org/forums/forum/comercial/discutii/), but today's check hit a verification gate on the subsection and could not verify links/permission in the exact area. Free commercial profile and publisher access not established. Do not resurrect the 400–450 W topic to discuss a 200 W model. Keep one draft for the correct subsection.
+- **Ignlab:** submission accepted to queue on 19 December. The public homepage and public indexed exact-name searches did not confirm a listing today; this is not a rejection or proof of absence from every category. Recheck public catalog through 26 December; do not resubmit. DEDO remains a previously confirmed, brand-only listing with no outbound link; BlogRulote #11194 public moderation outcome not independently confirmed in this check.
+- **Water:** source-verified G3P600 cartridges are queued in the separate content/growth workflow, not a new placement. Do not present a DE affiliate link or the current general replacement guide as a Romanian buying path.
+
+### energiaTa draft — not submitted (RO)
+
+**Panou rigid pentru rulotă: ce verifici înainte să compari wații**
+
+Începe cu suprafața utilă de pe acoperiș, nu cu numărul de wați. Două panouri de aceeași putere pot avea dimensiuni și caracteristici electrice diferite. Verifică dimensiunile în fișa modelului exact, locul ocupat de trape și umbrele pe parcursul zilei. Puterea din fișă este nominală, măsurată în condiții standard; nu este energia zilnică garantată. De exemplu, la o putere medie ipotetică de 100 W timp de trei ore, vorbim de circa 300 Wh înainte de pierderi. Pentru compatibilitate și montaj, mergi după documentația producătorilor și specificațiile sistemului tău.
+
+Ca exemplu de fișă pentru un singur panou rigid, nu un kit cu stație: https://mairelectroai.com/marketplace/products/renogy-n-type-200w . Sunt Stan de la M Air Electro AI, catalog editorial independent; unele pagini au linkuri de afiliere marcate. Nu am verificat stocul, prețul sau livrarea în România.
