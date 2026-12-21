@@ -260,3 +260,9 @@ Keep the seven MPPT supplier SKUs and their registered seller destinations as th
 ## 20 December 2026 — backup calculator discovery and measurement
 
 Keep the exact RO/EN calculator names in site-search acceptance. Verify that the first content result opens the calculator in the reader's language. [Case, placement and measurement baseline](growth-log.md#20-december-2026--backup-calculator-discovery-and-measurement). Continue the affiliate comparison when a new dated export or authenticated reporting session is available.
+
+## 21 December 2026 — priorities after the 14–20 December review
+
+1. Investigate a reproduced broken journey or loss of attribution first. Keep the Waterdrop Germany offer blocked for Romania. Reconcile actual network actions, commissions and payouts when a new authorized report covers the requested dates.
+2. Retain the seven panel SKUs, seven controller SKUs, mobile exact-charger destinations and bilingual calculator search as regression cases. This cycle addresses the next documented buyer question: which cartridge goes into a G3P600? Check the category-to-model link and the three stage/code pairs in both languages.
+3. Keep remaining partner-link, photo and audience-report work queued until exact evidence arrives. New customer-facing changes should follow a reproducible gap. [Weekly evidence and G3P600 source](growth-log.md#21-december-2026--weekly-review-and-g3p600-replacement-cartridges).
