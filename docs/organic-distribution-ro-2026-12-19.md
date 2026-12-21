@@ -96,3 +96,40 @@ Ca exemplu de fișă pentru un singur panou rigid, nu un kit cu stație: https:/
 Draft to use only if eligible: “M Air Electro AI este un catalog editorial independent pentru compararea panourilor fotovoltaice și a echipamentelor de filtrare a apei. Nu vindem și nu instalăm echipamente; furnizorul gestionează comanda, plata și livrarea.”
 
 [Fotovoltaice Romania's terms](https://fotovoltaiceromania.ro/termeni) distinguish consumer/prosumer and verified installer roles. No unsolicited advertising, no installer registration for Electro, no reopening the old SMS thread for promotion.
+
+## 21 December 2026 — Romanian promotion checks
+
+Ten newly screened editorial routes or buyer threads (not ten placements). No new submissions or publications.
+
+| Candidate | Language | Reader need and result |
+| --- | --- | --- |
+| [Revista Fresh](https://revistafresh.ro/contact/) | RO | Replacement-cartridge availability before buying. The editor explicitly invites topics; external link/publication requires editorial choice. Draft below; branded outgoing mailbox not confirmed. |
+| [Observatorul Prahovean](https://www.observatorulph.ro/contactati-ne) | RO | Home water-treatment coverage. Separate editorial and ad contacts; free placement and own links not verified. Backup only, not a second simultaneous pitch. |
+| [roFrugal: cartridge internals](https://www.reddit.com/r/roFrugal/comments/1uec785/am_taiat_un_cartus_de_filtrare_apa/) | RO | Cartridge type and intervals; owner-link permission not verified. |
+| [roFrugal: drinking-water options](https://www.reddit.com/r/roFrugal/comments/1xh36a9/de_unde_va_luati_apa_pt_baut/) | RO | Filter alternatives and replacement cost; owner-link permission not verified and discussion is broader than any one model. |
+| [Softpedia: small solar panels](https://forum.softpedia.com/topic/1256304-panouri-solare-mici-unde/) | RO | Standalone compact panels; no self-link permission in regular buyer thread. |
+| [Softpedia: balcony photovoltaic panel](https://forum.softpedia.com/topic/1247354-panou-voltaic-pentru-balcon/) | RO | Standalone modules for a balcony; indexed thread, live fetch failed, no product link or installation recommendation. |
+| [Softpedia: existing under-sink filter](https://forum.softpedia.com/topic/1180275-intrebare-filtru-de-apa/) | RO | Identify compatible replacement for existing system; old thread, no self-link permission. |
+| [ELFORUM: water quality meter](https://www.elforum.info/topic/163296-aparat-de-masurat-calitatea-apei/) | RO | Compare tap and RO readings; not a purchase request for a specific filter, no commercial permission verified. |
+| [AchatPourLaVie: water filter](https://www.reddit.com/r/AchatPourLaVie/comments/1pjyms5/filtre_%C3%A0_eau/) | FR | Long-lived filters and consumables; commercial-link permission not verified. |
+| [Photovoltaikforum: four 200 W modules on a motorhome](https://www.photovoltaikforum.com/thread/244072-inselanlage-4-x-200wp-auf-wohnmobil/) | DE | Module selection and space constraints; regular discussion is not a commercial area, no post. |
+
+Rules references: [Fresh editorial policy](https://revistafresh.ro/politica-editoriala/), [Softpedia advertising area](https://forum.softpedia.com/forum/220-web-advertising/), [roFrugal rules](https://www.reddit.com/r/roFrugal/about/rules/), [Photovoltaikforum netiquette](https://www.photovoltaikforum.com/thread/9-netiquette-f%C3%BCr-das-photovoltaikforum/). No affiliate link posted, no purchases, accounts, fees, or analytics claims.
+
+- **energiaTa:** [Comercial → Discuții](https://energiata.org/forums/forum/comercial/discutii/) still not independently readable through the public lookup; nothing posted. Do not recast the old 400–450 W topic as a 200 W placement.
+- **Ignlab:** public catalog and indexed exact-name checks still do not confirm the queued listing. Not a rejection. Recheck through 26 December, do not resubmit. DEDO still not an outbound-link placement. BlogRulote #11194 still unconfirmed; no repeat pitch and ForumRulote is research only.
+- **Waterdrop:** [live G3P600 cartridge reference](https://mairelectroai.com/marketplace/products/waterdrop-g3p600#replacement-cartridges) documents CF WD-G3-N1CF, CB WD-G3-N3CB and RO WD-G3P600-RO. Use the specific anchor if an editor asks for a source. Not proof of stock, Romanian checkout or tracking.
+
+### Revista Fresh — draft, not sent
+
+To: redactia@revistafresh.ro
+Subject: Propunere pentru rubrica Casă: ce verifici la cartușe înainte să cumperi un filtru de apă
+
+Bună ziua,
+
+Vă propun un material scurt pentru rubrica Casă: cum verifici, înainte de a cumpăra un filtru de apă, dacă vei găsi cartușele potrivite și cât te va costa întreținerea. Cititorii ar primi o listă simplă: modelul exact, codurile consumabilelor, intervalele din manual și costul de înlocuire.
+
+Sunt Stan de la M Air Electro AI, un catalog editorial independent. Dacă subiectul vi se potrivește, vă pot trimite un text scurt cu surse și un exemplu documentat, fără linkuri de afiliere sau recomandări de magazine.
+
+Mulțumesc,
+Stan | M Air Electro AI
