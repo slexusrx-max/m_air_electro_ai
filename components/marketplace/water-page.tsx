@@ -28,6 +28,11 @@ export function WaterPage({ category, locale }: { category: Category; locale: Lo
       {hub && <figure className="water-hero-art"><Image src="/water/crystal-hero-v2.png" alt={ro ? "M Air Electro AI — cristal strălucitor cu munți în interior, deasupra apei turcoaz. Pure Water. Brighter Tomorrow." : "M Air Electro AI — sparkling crystal with mountains inside, above turquoise water. Pure Water. Brighter Tomorrow."} width={1536} height={1024} sizes="(max-width: 900px) 90vw, 55vw" preload /></figure>}
     </header>
     {!hub && <section className="water-section"><p className="water-kicker">{ro ? "ÎNAINTE DE A ALEGE" : "BEFORE YOU CHOOSE"}</p><h2>{ro ? "Criterii pentru sistemul tău" : "Your system checklist"}</h2><p>{local(category.checks, locale)}</p><p>{ro ? "Specificațiile unui model nu confirmă automat reducerea contaminanților. Nu presupunem prețuri, disponibilitate sau certificări." : "Model specifications do not automatically establish contaminant reduction. Prices, availability and certifications are not assumed."}</p><Link href="/learn/choosing-water-system">{ro ? "Citește ghidul de alegere" : "Read the selection guide"} →</Link></section>}
+    {category.path === "water/replacement-filters" && (
+      <p><Link href="/marketplace/products/waterdrop-g3p600#replacement-cartridges">
+        {ro ? "Vezi codurile cartușelor CF, CB și RO pentru Waterdrop G3P600" : "Find the CF, CB and RO cartridge codes for Waterdrop G3P600"}
+      </Link></p>
+    )}
     {!hub && <Link className="water-back-link" href="/marketplace/water">← {ro ? "Toate soluțiile de apă" : "All water solutions"}</Link>}
     {products.length > 0 && <section className="water-section" aria-labelledby="water-models">
       <h2 id="water-models">{ro ? `Modele documentate (${products.length})` : `Documented models (${products.length})`}</h2>

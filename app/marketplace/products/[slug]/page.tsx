@@ -140,6 +140,24 @@ export default async function Page({ params }: Props) {
           </h2>
           <p>{local(p.compatibility, locale)}</p>
           <p>{local(c.checks, locale)}</p>
+          {p.id === "waterdrop-g3p600" && (
+            <section id="replacement-cartridges" aria-labelledby="cartridge-heading">
+              <h3 id="cartridge-heading">
+                {ro ? "Cartușe de schimb pentru Waterdrop G3P600" : "Replacement cartridges for Waterdrop G3P600"}
+              </h3>
+              <p>{ro
+                ? "Verifică dacă pe eticheta sistemului scrie G3P600, apoi potrivește marcajul de pe cartuș cu codul piesei."
+                : "Check that the system label reads G3P600, then match the marking on the cartridge to its part number."}</p>
+              <dl className="spec-grid">
+                <div><dt>CF</dt><dd>WD-G3-N1CF</dd></div>
+                <div><dt>CB</dt><dd>WD-G3-N3CB</dd></div>
+                <div><dt>RO</dt><dd>WD-G3P600-RO</dd></div>
+              </dl>
+              <p><a href="https://www.waterdropfilter.eu/en-ro/products/reverse-osmosis-water-filtration-system-g3p600">
+                {ro ? "Documentația Waterdrop pentru România (link neafiliat)" : "Waterdrop documentation for Romania (non-affiliate link)"}
+              </a></p>
+            </section>
+          )}
           <div className="action-row">
             {p.category !== "water" && <Link href={c.calculator}>
               {ro ? "Verifică prin calcul" : "Check with calculator"} →
