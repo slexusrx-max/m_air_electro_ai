@@ -168,3 +168,12 @@ Mulțumesc,
 Stan | M Air Electro AI
 
 Next: deliver editorial drafts only via a confirmed branded outbound channel and with the editor's explicit choice about references. If requesting a source, use the existing category and official manufacturer datasheets for exact models; no affiliate URL in an unsolicited pitch. 
+
+
+### 22 December — public placement after user requested action rather than a search-only result
+
+- **Published** [Recomandam.ro card 21197](https://www.recomandam.ro/int.php?sd=detalii_link&Id=21197), category Constructii si Amenajari, free, no reciprocal link, no premium placement or expense. [Submission form](https://www.recomandam.ro/insc_lk_gratuit.shtml) expressly permits free links; [terms](https://www.recomandam.ro/listare-7.html). Used only public project contact address and transparent Stan | M Air Electro AI identity; no personal address/phone or account created. Submitted once. The immediate result page was blank, but public directory search returned the entry and the detail page showed the full description, live direct category URL, Premium: Nu, Link Exchange: Nu. No merchant tracking link clicked. No repost.
+- Destination: https://mairelectroai.com/marketplace/solar/panels . No claim of buyer traffic, verified delivery, affiliate attribution, actions, commission or payout. Check public link and real available data at 7/14 days; don't count directory listing as a conversion.
+- Title: M Air Electro AI – Panouri fotovoltaice
+- Exact copy: Alegi panouri fotovoltaice pentru casă, cabană sau rulotă? Compară puterea nominală, formatul, dimensiunile și caracteristicile tehnice înainte de cumpărare. M Air Electro AI este un catalog editorial independent în limba română, nu un magazin sau instalator. Explorează modelele și verifică oferta și livrarea la furnizor. Unele pagini conțin linkuri de afiliere marcate.
+- Alternatives excluded: Roportal requires reciprocal link for a free listing; Director-Web.ro requires personal address and phone plus account; e-oferta free submission page returned blank on initial request and one reload (HTTP 200); do not retry unchanged. No mass directory submission. Future action-first automation should favor live permitted buyer channels and verified own channels over generic directories, and measure confirmed commission and payments separately.
