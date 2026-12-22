@@ -133,3 +133,38 @@ Sunt Stan de la M Air Electro AI, un catalog editorial independent. Dacă subiec
 
 Mulțumesc,
 Stan | M Air Electro AI
+
+
+## 22 December 2026 — editorial and buyer-route screening
+
+10 additional concrete Romanian routes/topics screened (including paid-only exclusions); no new outbound submission or publication. Prioritize editorial routes with explicitly invited proposals over old forum threads. The live [standalone solar-panel category](https://mairelectroai.com/marketplace/solar/panels) was verified as a Romanian comparison page, not evidence of availability, delivery, checkout or affiliate tracking. It distinguishes exact evaluated models from supplier feed records.
+
+| Candidate | Language | Buyer need, rules and decision |
+| --- | --- | --- |
+| [Revista Energiei: roof vs ground PV article](https://revistaenergiei.ro/montaj-pe-acoperis-sau-pe-sol-ce-difera-la-un-sistem-fotovoltaic-pentru-casa/) | RO | Choosing modules for limited area. [Contact](https://revistaenergiei.ro/contact/) invites external contributors; [editorial policy](https://revistaenergiei.ro/politica-editoriala/) separates outside editorial work from paid promotion. A non-commercial technical proposal is appropriate; free placement or an own link remains editorial discretion. Draft below; branded outbound sender not established. |
+| [Amenajări și idei pentru casa ta](https://amenajaricasa.ro/contact/) | RO | Home renovation readers, Eco Friendly/smart buying; contact explicitly accepts editorial collaboration as well as promotional campaigns. No free self-link guarantee. Backup editorial proposal only. |
+| [CasaFIX editorial contact](https://www.casafix.ro/contact/) | RO | Home improvement, water filter replacement-buying checklist. Indexed contact invites topic ideas; live contact page gated, not independently verified. Do not bypass or send. |
+| [Aventurile Omului Simplu: actual Aquaphor replacement experience](https://aventurileomuluisimplu.ro/filtru-de-apa-sau-baxuri-de-apa-de-ce-am-ales-un-sistem-de-filtrare-pentru-acasa/) | RO | July 2026 article compares bottled water with a model-specific K2/K3/K7 replacement set. Comment form visible, but own-site link permission unverified and the exact Aquaphor model is not established in Electro. Do not pitch Waterdrop as interchangeable or post a promotional comment. |
+| [Electromobilitate editorial policy/contact](https://electromobilitate.ro/contact/) | RO | Household solar performance/measured consumption; explicitly rejects advertorials and commission-based links, not a promotional route. Do not pitch. |
+| [Casa Sustenabilă publicity](https://casa-sustenabila.ro/publicitate) | RO | Audience explicitly compares solar/home improvement products; paid publication quote required for firm promotion. Excluded (budget zero). |
+| [Case Verzi publicity](https://case-verzi.ro/publicitate) | RO | PV and home renovation readers; paid promotional articles only through this route. Excluded (budget zero). |
+| [ClubRV Adria 442 PH, single 320 W panel](https://forum.clubrv.ro/viewtopic.php?p=132675) | RO | March 2026 roof-space limitation; author already owns the panel, not a live purchase request. [Rules](https://forum.clubrv.ro/viewtopic.php?t=3463) do not establish permission for own commercial link. No post. |
+| [Softpedia long-running water treatment thread, page 262](https://forum.softpedia.com/topic/93574-filtru-de-apa-filtre-diverse-tratare-apa/page__st__4698/) | RO | Cartridge material and maintenance questions; normal discussion, not commercial section. [Advertising-section rules](https://forum.softpedia.com/forum/220-web-advertising/) are not approval for this thread. No post. |
+| [CasualRO: apartment drinking-water filters](https://www.reddit.com/r/CasualRO/comments/1aipib4/) | RO | Specific under-sink filter choice, but old topic and [community rules](https://www.reddit.com/r/CasualRO/about/rules/) do not establish permission for own commercial link. No post. |
+
+Follow-ups (not counted as new): [Forum Prosumatori](https://fotovoltaiceromania.ro/forum) currently publicly displays no topics and expressly disallows unsolicited advertising; no registration or post. energiaTa exact commercial subsection remains unreadable, no repeat attempt or post. Ignlab [public catalog](https://launch.ignlab.net/) available; exact indexed name searches on the correct domain did not confirm the existing queued listing (not a rejection); no resubmission. No new public result for BlogRulote #11194 established; do not re-pitch. No account, subscription, fee, product purchase, tracking clicks, analytics claim or production change.
+
+### Revista Energiei — editorial proposal draft, not sent
+To: redactie@revistaenergiei.ro
+Subject: Propunere editorială: cum compari panourile fotovoltaice când spațiul este limitat
+
+Bună ziua,
+
+Am citit articolul dumneavoastră despre alegerea montajului pe acoperiș sau pe sol. Vă propun o continuare practică pentru cititorii care compară panouri: ce înseamnă puterea nominală, dimensiunile fizice, fișa tehnică și condițiile de utilizare, înainte de a discuta cu instalatorul.
+
+Sunt Stan de la M Air Electro AI, un catalog editorial independent care include și linkuri de afiliere marcate. Pot pregăti un material documentat, fără recomandări comerciale, prețuri sau afirmații despre economii. Referințele și eventualele linkuri rămân la alegerea redacției.
+
+Mulțumesc,
+Stan | M Air Electro AI
+
+Next: deliver editorial drafts only via a confirmed branded outbound channel and with the editor's explicit choice about references. If requesting a source, use the existing category and official manufacturer datasheets for exact models; no affiliate URL in an unsolicited pitch. 
