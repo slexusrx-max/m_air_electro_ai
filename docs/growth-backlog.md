@@ -266,3 +266,7 @@ Keep the exact RO/EN calculator names in site-search acceptance. Verify that the
 1. Investigate a reproduced broken journey or loss of attribution first. Keep the Waterdrop Germany offer blocked for Romania. Reconcile actual network actions, commissions and payouts when a new authorized report covers the requested dates.
 2. Retain the seven panel SKUs, seven controller SKUs, mobile exact-charger destinations and bilingual calculator search as regression cases. This cycle addresses the next documented buyer question: which cartridge goes into a G3P600? Check the category-to-model link and the three stage/code pairs in both languages.
 3. Keep remaining partner-link, photo and audience-report work queued until exact evidence arrives. New customer-facing changes should follow a reproducible gap. [Weekly evidence and G3P600 source](growth-log.md#21-december-2026--weekly-review-and-g3p600-replacement-cartridges).
+
+## 22 December 2026 — model lookup from a cartridge label
+
+Include all three exact G3P600 cartridge codes in bilingual site-search regression checks. Each should point to the model's compatibility section; adjacent-model codes must not acquire this association. Keep outstanding seller links, photos and performance baselines tied to new evidence. [Baseline, hypothesis and verification](growth-log.md#22-december-2026--search-by-exact-waterdrop-replacement-code).

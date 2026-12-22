@@ -1,3 +1,4 @@
+import { g3p600Cartridges } from "@/lib/marketplace/g3p600-cartridges";
 import { EditorialRecord } from "@/components/editorial-record";
 import { AnalyticsEvent } from "@/components/analytics-event";
 import Link from "@/components/localized-link";
@@ -149,9 +150,9 @@ export default async function Page({ params }: Props) {
                 ? "Verifică dacă pe eticheta sistemului scrie G3P600, apoi potrivește marcajul de pe cartuș cu codul piesei."
                 : "Check that the system label reads G3P600, then match the marking on the cartridge to its part number."}</p>
               <dl className="spec-grid">
-                <div><dt>CF</dt><dd>WD-G3-N1CF</dd></div>
-                <div><dt>CB</dt><dd>WD-G3-N3CB</dd></div>
-                <div><dt>RO</dt><dd>WD-G3P600-RO</dd></div>
+                {g3p600Cartridges.map(({ stage, code }) => (
+                  <div key={stage}><dt>{stage}</dt><dd>{code}</dd></div>
+                ))}
               </dl>
               <p><a href="https://www.waterdropfilter.eu/en-ro/products/reverse-osmosis-water-filtration-system-g3p600">
                 {ro ? "Documentația Waterdrop pentru România (link neafiliat)" : "Waterdrop documentation for Romania (non-affiliate link)"}
