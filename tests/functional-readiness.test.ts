@@ -129,3 +129,17 @@ test("search finds the backup calculator by its public Romanian and English name
   }
   assert.ok(!searchContent("MPPT").some(item => item.href === "/backup-calculator"));
 });
+
+test("exact G3P600 cartridge numbers lead to compatibility documentation", () => {
+  const href = "/marketplace/products/waterdrop-g3p600#replacement-cartridges";
+  for (const code of ["WD-G3-N1CF", "WD-G3-N3CB", "WD-G3P600-RO"]) {
+    const results = searchContent(code.toLowerCase());
+    assert.equal(results[0]?.href, href);
+    assert.ok(results[0].summary.en.includes(code));
+    assert.ok(results[0].summary.ro.includes(code));
+    assert.equal(results.filter(item => item.href === href).length, 1);
+  }
+  for (const query of ["WD-G3P800-RO", "WD-G3-N1CFX", "RO"]) {
+    assert.ok(!searchContent(query).some(item => item.href === href));
+  }
+});
