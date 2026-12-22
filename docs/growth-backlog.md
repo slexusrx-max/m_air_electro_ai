@@ -270,3 +270,7 @@ Keep the exact RO/EN calculator names in site-search acceptance. Verify that the
 ## 22 December 2026 — model lookup from a cartridge label
 
 Include all three exact G3P600 cartridge codes in bilingual site-search regression checks. Each should point to the model's compatibility section; adjacent-model codes must not acquire this association. Keep outstanding seller links, photos and performance baselines tied to new evidence. [Baseline, hypothesis and verification](growth-log.md#22-december-2026--search-by-exact-waterdrop-replacement-code).
+
+## 22 December — Ukraine localization and buyer launch
+
+Owner explicitly expanded promotion to Ukraine. The initial `/uk` release adds four genuine public Ukrainian routes with local ordinary product references; see [launch plan and sources](ukraine-market-launch-2026-12-22.md). Next translate the buyer-facing catalog/search/category and product comparison in scoped packages (no untranslated route labelled Ukrainian), prioritize correct domestic affiliate program and merchant region for ALLPOWERS UA and filters, and promote only actually live landing pages. Continue the independent GA4/Impact verification; no checkout/test clicks or claims of commission for unapproved local offers. Preserve current RO/EN brand and tracking gates.

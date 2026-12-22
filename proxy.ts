@@ -3,17 +3,21 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/supabase/types";
 import { isLocalizedPublicPath, localeHeader, stripLocale } from "@/lib/i18n/routing";
 
+import { isUkrainianPublicPath } from "@/lib/i18n/uk-public";
+
 const protectedPaths = ["/dashboard", "/client", "/expert", "/admin", "/onboarding"];
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const english = pathname === "/en" || pathname.startsWith("/en/");
+  const ukrainian = isUkrainianPublicPath(pathname);
   const publicRoute = isLocalizedPublicPath(pathname);
   const destination = request.nextUrl.clone();
   if (english && publicRoute) destination.pathname = stripLocale(pathname);
   function nextResponse() {
     const headers = new Headers(request.headers);
     headers.delete(localeHeader);
-    if (publicRoute) headers.set(localeHeader, english ? "en" : "ro");
+    if (ukrainian) headers.set(localeHeader, "uk");
+    else if (publicRoute) headers.set(localeHeader, english ? "en" : "ro");
     return english && publicRoute
       ? NextResponse.rewrite(destination, { request: { headers } })
       : NextResponse.next({ request: { headers } });

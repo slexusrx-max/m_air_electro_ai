@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { analyticsConsent, analyticsProvider, saveAnalyticsConsent, syncGoogleMeasurement, trackEvent, type AnalyticsProperties } from "@/lib/analytics";
 
-export function AnalyticsConsent({ ro }: { ro: boolean }) {
+export function AnalyticsConsent({ ro, uk = false }: { ro: boolean; uk?: boolean }) {
   const [open, setOpen] = useState(false);
   const [choice, setChoice] = useState("unset");
   const path = usePathname();
@@ -48,17 +48,17 @@ export function AnalyticsConsent({ ro }: { ro: boolean }) {
     setChoice(saved); setOpen(false);
     window.dispatchEvent(new Event("mair-analytics-consent"));
   }
-  return <aside className="analytics-settings" data-analytics-provider={provider ?? "none"} aria-label={ro ? "Setări analiză" : "Analytics settings"}>
-    <button className="button-outline" onClick={() => setOpen(!open)} aria-expanded={open}>{ro ? "Setări analiză" : "Analytics settings"}</button>
+  return <aside className="analytics-settings" data-analytics-provider={provider ?? "none"} aria-label={uk ? "Налаштування аналітики" : ro ? "Setări analiză" : "Analytics settings"}>
+    <button className="button-outline" onClick={() => setOpen(!open)} aria-expanded={open}>{uk ? "Налаштування аналітики" : ro ? "Setări analiză" : "Analytics settings"}</button>
     {open && <div className="content-panel">
-      <h2>{ro ? "Analiză opțională" : "Optional analytics"}</h2>
-      <p>{provider === "ga4" ? (ro ? "Cu acordul tău, Google Analytics 4 măsoară utilizarea paginilor publice și a instrumentelor. Nu trimitem căutările, valorile introduse sau identificatorii de cont. Funcțiile de publicitate rămân dezactivate. Refuzul nu limitează funcțiile site-ului." : "With your consent, Google Analytics 4 measures public page and tool use. Searches, entered values and account identifiers are excluded. Advertising features remain disabled. Refusal does not limit the website.")
-        : provider === "plausible" ? (ro ? "Cu acordul tău, Plausible măsoară utilizarea paginilor publice și a instrumentelor. Refuzul nu limitează funcțiile." : "With your consent, Plausible measures public page and tool use. Refusal does not limit functionality.")
-          : (ro ? "Analiza nu este configurată. Nu trimitem evenimente de analiză. Poți folosi toate instrumentele fără acord pentru analiză." : "Analytics is not configured. No analytics events are sent. All tools remain available without analytics consent.")}</p>
-      <p><Link href="/privacy">{ro ? "Confidențialitate" : "Privacy"}</Link></p>
+      <h2>{uk ? "Необов’язкова аналітика" : ro ? "Analiză opțională" : "Optional analytics"}</h2>
+      <p>{provider === "ga4" ? (uk ? "За вашою згодою Google Analytics 4 вимірює використання загальнодоступних сторінок та інструментів. Ми не надсилаємо пошукові запити, введені значення чи ідентифікатори облікового запису. Рекламні функції вимкнені. Відмова не обмежує роботу сайту." : ro ? "Cu acordul tău, Google Analytics 4 măsoară utilizarea paginilor publice și a instrumentelor. Nu trimitem căutările, valorile introduse sau identificatorii de cont. Funcțiile de publicitate rămân dezactivate. Refuzul nu limitează funcțiile site-ului." : "With your consent, Google Analytics 4 measures public page and tool use. Searches, entered values and account identifiers are excluded. Advertising features remain disabled. Refusal does not limit the website.")
+        : provider === "plausible" ? (uk ? "За вашою згодою Plausible вимірює використання загальнодоступних сторінок та інструментів. Відмова не обмежує функціональність." : ro ? "Cu acordul tău, Plausible măsoară utilizarea paginilor publice și a instrumentelor. Refuzul nu limitează funcțiile." : "With your consent, Plausible measures public page and tool use. Refusal does not limit functionality.")
+          : (uk ? "Аналітика не налаштована. Події аналітики не надсилаються. Усі інструменти доступні без згоди на аналітику." : ro ? "Analiza nu este configurată. Nu trimitem evenimente de analiză. Poți folosi toate instrumentele fără acord pentru analiză." : "Analytics is not configured. No analytics events are sent. All tools remain available without analytics consent.")}</p>
+      <p><Link href="/privacy">{uk ? "Політика конфіденційності (EN)" : ro ? "Confidențialitate" : "Privacy"}</Link></p>
       <div className="action-row">
-        {provider && <button className="button-outline" onClick={() => choose("accepted")}>Accept</button>}
-        <button className="button-outline" onClick={() => choose("rejected")}>{ro ? "Refuz / retrag acordul" : "Reject / withdraw consent"}</button>
+        {provider && <button className="button-outline" onClick={() => choose("accepted")}>{uk ? "Прийняти" : "Accept"}</button>}
+        <button className="button-outline" onClick={() => choose("rejected")}>{uk ? "Відхилити / відкликати згоду" : ro ? "Refuz / retrag acordul" : "Reject / withdraw consent"}</button>
       </div>
     </div>}
   </aside>;

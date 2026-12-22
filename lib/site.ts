@@ -66,7 +66,7 @@ export function websiteStructuredData() {
       { "@type": "Brand", "@id": absoluteUrl("/#brand"), name: siteConfig.name, url: absoluteUrl(), logo: absoluteUrl("/brand/m-air-electro-ai-turquoise.png") },
       {
         "@type": "WebSite", "@id": absoluteUrl("/#website"), name: siteConfig.name,
-        url: absoluteUrl(), description: siteConfig.description, inLanguage: ["ro", "en"],
+        url: absoluteUrl(), description: siteConfig.description, inLanguage: ["ro", "en", "uk"],
         publisher: { "@id": absoluteUrl("/#publisher") },
       },
     ],

@@ -1,3 +1,4 @@
+import { ukrainianPublicRoutes } from "../../lib/i18n/uk-public";
 import { test, expect } from "@playwright/test";
 import { catalog } from "../../lib/affiliate/catalog";
 import { publicRoutes } from "../../lib/marketplace/routes";
@@ -80,7 +81,9 @@ test("sitemap and robots preserve clean localized discovery and filtered pages r
   const byLocation = new Map(entries.map(entry => [entry.location, entry.alternates]));
   expect(byLocation.size).toBe(entries.length);
   const routes = new Set(publicRoutes);
-  expect(entries.length).toBe(routes.size * 2);
+  expect(entries.length).toBe(routes.size * 2 + ukrainianPublicRoutes.length);
+  for (const path of ukrainianPublicRoutes) expect(locations).toContain(origin + path);
+  for (const location of [origin + "/", origin + "/en", origin + "/uk"]) expect(byLocation.get(location)).toContainEqual({language:"uk",href:origin+"/uk"});
   for (const path of routes) {
     const ro = origin + path;
     const en = origin + "/en" + (path === "/" ? "" : path);
