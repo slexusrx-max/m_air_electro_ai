@@ -101,6 +101,7 @@ export function SiteHeader({
           {l.toUpperCase()}
         </button>
       ))}
+      {isLocalizedPublicPath(currentPath) && <a href="/uk" hrefLang="uk" lang="uk" title="Українська — головна" aria-label="Українська — головна">UK</a>}
     </div>
   );
   const active = groups.find((g) => g.href === open);

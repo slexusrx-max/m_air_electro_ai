@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ...buildMetadata({
       locale,
       title: siteConfig.name,
-      description: locale === "ro"
+      description: locale === "uk" ? "Незалежний довідник з резервного живлення, сонячних панелей і очищення води." : locale === "ro"
         ? siteConfig.description
         : "Independent energy equipment discovery, comparison and sizing for Romania and the EU.",
       path: "/",
@@ -67,7 +67,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const locale = await getRequestLocale() === "en" ? "en" : "ro";
+  const locale = await getRequestLocale();
   const deploymentCommit = process.env.VERCEL_GIT_COMMIT_SHA;
   return (
     <html
@@ -85,10 +85,10 @@ export default async function RootLayout({
         />
       </head>
       <body className="relative isolate flex min-h-full flex-col">
-        <PublicLocaleProvider locale={locale}>
+        <PublicLocaleProvider locale={locale === "uk" ? "en" : locale}>
         <PageBackground />
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(websiteStructuredData()).replace(/</g,"\\u003c")}} />
-        <div className="relative z-10 flex min-h-full flex-1 flex-col">{children}<AnalyticsConsent ro={locale === "ro"} /></div>
+        <div className="relative z-10 flex min-h-full flex-1 flex-col">{children}<AnalyticsConsent ro={locale === "ro"} uk={locale === "uk"} /></div>
         </PublicLocaleProvider>
       </body>
     </html>

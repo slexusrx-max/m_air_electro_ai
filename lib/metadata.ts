@@ -19,7 +19,7 @@ export function buildMetadata({
   imagePath = "/opengraph-image",
   locale = "ro",
 }: BuildMetadataInput): Metadata {
-  const url = absoluteUrl(localizedPath(path, locale));
+  const url = absoluteUrl(locale === "uk" ? path : localizedPath(path, locale));
   const image = absoluteUrl(imagePath);
 
   return {
@@ -30,6 +30,7 @@ export function buildMetadata({
       ...(isLocalizedPublicPath(path) ? { languages: {
         ro: absoluteUrl(localizedPath(path, "ro")),
         en: absoluteUrl(localizedPath(path, "en")),
+        ...(path === "/" ? { uk: absoluteUrl("/uk") } : {}),
         "x-default": absoluteUrl(localizedPath(path, "ro")),
       } } : {}),
     },

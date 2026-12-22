@@ -9,7 +9,7 @@ import type { Dictionary, Locale } from "@/lib/i18n/types";
 export const localeCookieName = "mr-electro-locale";
 export async function getRequestLocale(): Promise<Locale> {
   const routeLocale = (await headers()).get(localeHeader);
-  if (routeLocale === "ro" || routeLocale === "en") return routeLocale;
+  if (routeLocale === "ro" || routeLocale === "en" || routeLocale === "uk") return routeLocale;
   const value = (await cookies()).get(localeCookieName)?.value;
   return value === "en" || value === "ro" ? value : "ro";
 }
