@@ -177,3 +177,36 @@ Next: deliver editorial drafts only via a confirmed branded outbound channel and
 - Title: M Air Electro AI – Panouri fotovoltaice
 - Exact copy: Alegi panouri fotovoltaice pentru casă, cabană sau rulotă? Compară puterea nominală, formatul, dimensiunile și caracteristicile tehnice înainte de cumpărare. M Air Electro AI este un catalog editorial independent în limba română, nu un magazin sau instalator. Explorează modelele și verifică oferta și livrarea la furnizor. Unele pagini conțin linkuri de afiliere marcate.
 - Alternatives excluded: Roportal requires reciprocal link for a free listing; Director-Web.ro requires personal address and phone plus account; e-oferta free submission page returned blank on initial request and one reload (HTTP 200); do not retry unchanged. No mass directory submission. Future action-first automation should favor live permitted buyer channels and verified own channels over generic directories, and measure confirmed commission and payments separately.
+
+## 22 December — additional Ukraine and Romania distribution
+
+- WhiteWeb #567 [published card](https://www.whiteweb.org.ua/site/m-air-electro-ai-rezervne-zhivlennia-ta-soniachni-paneli/) in Сонячні станції та енергетика, linked to https://mairelectroai.com/uk. No payment or reciprocal link. 9 displayed views at first check (not independently verified visits); Telegram publication unverified.
+- LinkRapid [free form](https://www.linkrapid.com/adauga/adauga-site1.php) submitted once with category Ecomert Servicii, title “M Air Electro AI – panouri solare, baterii și filtre de apă”, homepage destination, Romanian editorial disclosure. Response blank; no confirmation or independently verified publication. Check mail/public results only through 26 December.
+- Rullan Ukrainian form rejected Latin-script domains; don’t retry. PVFirms requires proof of company representative; KEPA requires checking account eligibility. No additional listings on these.
+
+## 23 December 2026 — actual submission and new buyer-route checks
+
+**SITEX accepted the submission for moderator review.** Verified live [catalog search](https://www.sitex.org.ua/?q=mairelectroai) showed no matching resource before applying; [free application](https://www.sitex.org.ua/add.php) accepts independent sites, without account, reciprocal link or payment. Category: Інтер'єр та будівництво (existing energy-directory precedent). Title: M Air Electro AI — сонячні панелі та фільтри для дому; URL: https://mairelectroai.com/uk. Used public project contact and three relevant tags. Exact copy:
+
+> Обираєте сонячні панелі або фільтр для води? Порівняйте характеристики окремих моделей, перевірте сумісність картриджів і пропозиції продавців. M Air Electro AI — незалежний україномовний довідник, а не магазин чи монтажник. Наявність і доставка перевіряються у продавця.
+
+Submission receipt: “Заявку успішно прийнято!” and notification that the named site was sent for moderator review. **Moderation accepted, not published.** SITEX and WhiteWeb explicitly promote one another and offer a partner-link network; do not count them as independently proven audiences or purchase that network. Do not resubmit or add a badge. Recheck public search and mail through 26 December. No commission or payout proof.
+
+New screened candidates (12 concrete routes/topics, including unsuitable routes):
+
+| Candidate | Market and decision |
+| --- | --- |
+| [SITEX](https://www.sitex.org.ua/add.php) | UA, home/building: one free permission-based submission accepted for moderation, as above. |
+| [Qlist](https://www.qlist.ro/propune_link.php?lang=ro) | RO, indexed form has optional reciprocal link; direct browser HTTP/2 protocol error; no submission or retry. |
+| [HelpOnline](https://director-web.helponline.ro/adauga-site) | RO, home/building category, standard 0 RON without reciprocal; default Extra requires reciprocal, form has CAPTCHA. No submission, no pay or link exchange. |
+| [Greenforum](https://greenforum.in.ua/forum/) | UA, panel-selection and controller topics. Registration required to post, permission for own commercial link not established; no registration/post. |
+| [GreenPowerTalk exact panel selection topic](https://greenpowertalk.tech/threads/dopomozhit-pidibrati-paneli.2063/) | UA, specific panel choice and shading; regular discussion, own-link permission not established. Do not suggest unrelated products or unsafe installation. |
+| [KharkovForum water filtration](https://www.kharkovforum.com/threads/faq-o-vode-y-ee-fyl-tratsyy.165510/page-233) | UA, cartridge compatibility buyer question; [rules](https://www.kharkovforum.com/help/terms/) external links only in paid/approved domains. No promotional post. |
+| [StroimDom solar panel selection](https://www.stroimdom.com.ua/topic/241832-vibirayemo-sonyachni-paneli/page/4/) | UA, equipment comparison; [rules](https://www.stroimdom.com.ua/guidelines/) restrict calls to purchase/promotion to advertising area; ordinary thread not permission. |
+| [DonbassForum](https://donbassforum.net/post79269.html) | UA, solar-panel selection; [catalog rules](https://donbassforum.net/post4440.html) specifically require resource developed in Donbas despite broader section title. Eligibility not shown; no account/post. |
+| [Ghidul Energiei](https://ghidulenergiei.ro/politica-editoriala/) | RO, household energy/PV, editorial sources and separate commercial content; no evidence of free external self-promotion, potential editorial proposal only. |
+| [STIRIO](https://stirio.ro/trimite) | RO, community stories invited free, not a permission for an advertising link; form not retrievable from public check. No pitch. |
+| [Articole și comunicate](https://www.articolesicomunicate.ro/contact) | RO, editorial proposals accepted for assessment, no guaranteed free placement. Public direct page verification gate; no bypass or submission. |
+| [Slyvka Denys channel and forum](https://t.me/s/slyvkadenyschanel/656) | UA, solar, heating and off-grid audience; admin permission for project mentions unverified. No unsolicited Telegram messages or comments. |
+
+Follow-ups, not counted as new: [WhiteWeb card](https://www.whiteweb.org.ua/site/m-air-electro-ai-rezervne-zhivlennia-ta-soniachni-paneli/) public and links to /uk; 9 displayed views as before (not site visits). LinkRapid, BlogRulote and Ignlab publication not found in bounded indexed checks; Gmail showed no new placement confirmation (only repository PR notification). No duplicate submissions. Directory referral allowlist and privacy updates in separate #108 growth release are implemented for newly scoped GA4 consent; actual attributed reports not verified. No stock/tracking/commission claim for UA local ordinary seller links, no simulated clicks, accounts, purchases or spend. Continue next run with one permission-based high-fit buyer route and bounded moderation follow-ups, rather than more sites from the same link network.
