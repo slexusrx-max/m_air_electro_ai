@@ -687,3 +687,15 @@ The detail table and search now use the same three stage/code pairs from the [ma
 ## 22 December 2026 — Ukraine-language pilot package
 
 User requested Ukrainian language and promotion in Ukraine. Prepared four Ukrainian-language routes, home switch, buyer guides and calculator with local ordinary retailer references, metadata and sitemap. Source and testing plan: [Ukraine launch](ukraine-market-launch-2026-12-22.md). No local partner approval or tracked links claimed. Existing RO/EN tracking and regional gates preserved. Candidate release requires successful preview and production verification before promotion.
+
+## 23 December 2026 — directory attribution and document language
+
+Starting point: PR #106 merged. GitHub main and the production alias both pointed to `b04f6134e54e2ebe8e6717e48d23bb08918098e2`. No open PR at initial check.
+
+**Measurement.** For 16–22 vs 9–15 December there was no new comparable report. The last verified Impact Performance by Day export (All Brands, EUR) had 5 clicks on 5–11 December and 17 on 12–18 December, with 0 actions in each week. No new brand-level RO/EU figures, action status, confirmed commission, withdrawal or bank receipt. The saved analytics connection inventory contained only Google Ads. The Vercel project had no Web Analytics activation date. Recent Gmail and Drive searches returned no new performance export or substantive reply from Renogy, Waterdrop, PECRON or BLUETTI, including Ukraine. The named traffic Activity was not found among the accessible tasks. No fresh GA4/GSC or affiliate figures, test clicks, purchases or new applications.
+
+**Attribution decision.** [RO policy](https://mairelectroai.com/privacy) and [EN policy](https://mairelectroai.com/en/privacy) specify origins from a fixed set of search engines and social platforms. `safeAcquisitionReferrer` in `lib/analytics.ts` omits directory hosts. A consented page view can occur without identifying its directory. Hold the proposed allowlist extension pending a disclosure decision. The [WhiteWeb listing](https://www.whiteweb.org.ua/site/m-air-electro-ai-rezervne-zhivlennia-ta-soniachni-paneli/) links to /uk. Its counter does not establish independent visits. No new LinkRapid confirmation was found. No listing resubmitted.
+
+**Navigation hypothesis.** A full document load when leaving a Ukrainian page lets the destination root layout set the document language for browsers and assistive technology. Change only the cross-locale links in the Ukrainian header, footer, three topical pages and consent privacy link. Keep client navigation within Ukrainian routes. Test the EN/RO round trips, canonical and privacy destination at 390 px with external requests blocked. Roll back by reverting this navigation PR against current main.
+
+Pre-release check on the production baseline: mobile-viewport Chromium at 390 px followed the EN switch on /uk. The destination still reported html lang=uk. The new browser regression reproduced that mismatch before the fix. External requests were blocked.

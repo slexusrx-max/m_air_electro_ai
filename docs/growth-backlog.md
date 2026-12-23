@@ -274,3 +274,8 @@ Include all three exact G3P600 cartridge codes in bilingual site-search regressi
 ## 22 December — Ukraine localization and buyer launch
 
 Owner explicitly expanded promotion to Ukraine. The initial `/uk` release adds four genuine public Ukrainian routes with local ordinary product references; see [launch plan and sources](ukraine-market-launch-2026-12-22.md). Next translate the buyer-facing catalog/search/category and product comparison in scoped packages (no untranslated route labelled Ukrainian), prioritize correct domestic affiliate program and merchant region for ALLPOWERS UA and filters, and promote only actually live landing pages. Continue the independent GA4/Impact verification; no checkout/test clicks or claims of commission for unapproved local offers. Preserve current RO/EN brand and tracking gates.
+
+## 23 December — directory attribution and Ukrainian navigation
+
+- Hold the Recomandam and WhiteWeb GA4 referrer changes. Both published privacy notices limit retained origins to specified search engines and social platforms. Adding a directory requires a decision on the disclosure before changing the allowlist. Keep privacy protections and recipients intact. Verify genuine visits and supplier departures only in an authorized report, separately from network clicks, approved commissions and payouts.
+- The Ukrainian language switch, catalog links and English privacy notice need full document navigation when crossing locales. Validate both directions on a mobile viewport, including the destination language and canonical. [Evidence and release record](growth-log.md#23-december-2026--directory-attribution-and-document-language).
