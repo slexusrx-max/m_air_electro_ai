@@ -13,7 +13,7 @@ const links = [
 
 export function ukMetadata(path: UkrainianPublicRoute, title: string, description: string) {
   const metadata = buildMetadata({ locale: "uk", title, description, path });
-  return path === "/uk" ? { ...metadata, alternates: { canonical: absoluteUrl("/uk"), languages: { ro: absoluteUrl("/"), en: absoluteUrl("/en"), uk: absoluteUrl("/uk"), "x-default": absoluteUrl("/") } } } : metadata;
+  return path === "/uk" ? { ...metadata, alternates: { canonical: absoluteUrl("/uk"), languages: { ro: absoluteUrl("/"), en: absoluteUrl("/en"), uk: absoluteUrl("/uk"), pl: absoluteUrl("/pl"), "x-default": absoluteUrl("/") } } } : metadata;
 }
 
 export function UkShell({ current, children }: { current: UkrainianPublicRoute; children: React.ReactNode }) {
@@ -25,7 +25,8 @@ export function UkShell({ current, children }: { current: UkrainianPublicRoute; 
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Reload the root layout to set the document language. */}
         <a href="/" lang="ro" hrefLang="ro">RO</a>
         <a href="/en" lang="en" hrefLang="en">EN</a>
-        <Link href="/uk" lang="uk" hrefLang="uk" aria-current="page">UK</Link>
+        <Link href="/uk" lang="uk" hrefLang="uk" aria-current="page">UA</Link>
+        <a href="/pl" lang="pl" hrefLang="pl">PL</a>
       </div>
       <nav aria-label="Головна навігація" className="uk-nav">{links.map(([href, title]) => <Link href={href} key={href} aria-current={current === href ? "page" : undefined}>{title}</Link>)}</nav>
     </div></header>

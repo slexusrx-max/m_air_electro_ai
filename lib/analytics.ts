@@ -55,7 +55,7 @@ export function safeAcquisitionReferrer(value?: string) {
 }
 /** Apply the same private-route exclusion to every optional measurement provider. */
 export function isPublicMeasurementPath(pathname: string) {
-  const path = pathname.split(/[?#]/)[0].replace(/^\/(en|ro|uk)(?=\/|$)/, "") || "/";
+  const path = pathname.split(/[?#]/)[0].replace(/^\/(en|ro|uk|pl)(?=\/|$)/, "") || "/";
   return !/^\/(api|auth|account|login|register|forgot-password|reset-password|dashboard|onboarding|admin|expert|client|supplier|documents|assistant|diagnostics|energy-ai|my-home)(\/|$)/.test(path);
 }
 export function analyticsConsent(requireDirectoryConsent = false) {
@@ -155,7 +155,7 @@ export function trackEvent(name: AnalyticsEvent, properties?: AnalyticsPropertie
   const page = publicPage(window.location.pathname);
   if (!page) { syncGoogleMeasurement(undefined, "rejected"); return false; }
   const path = page.path;
-  const unlocalizedPath = path.replace(/^\/(en|ro|uk)(?=\/|$)/, "") || "/";
+  const unlocalizedPath = path.replace(/^\/(en|ro|uk|pl)(?=\/|$)/, "") || "/";
   if (!isPublicMeasurementPath(path)) return false;
   if (name === "contact_accepted" && unlocalizedPath !== "/contact") return false;
   const supplierEvent = ["supplier_outbound_click", "supplier_outbound", "affiliate_click"].includes(name);
@@ -174,7 +174,7 @@ export function trackEvent(name: AnalyticsEvent, properties?: AnalyticsPropertie
       : name === "product_view" && details?.kind === "equipment-class" ? "equipment_class_view" : name;
     try { googleCommand("event", eventName, {
       send_to: id, page_location: page.url, page_referrer: safeAcquisitionReferrer(document.referrer), page_title: path,
-      source_page: path, site_locale: details?.language ?? (/^\/uk(?:\/|$)/.test(path) ? "uk" : /^\/en(?:\/|$)/.test(path) ? "en" : "ro"),
+      source_page: path, site_locale: details?.language ?? (/^\/pl(?:\/|$)/.test(path) ? "pl" : /^\/uk(?:\/|$)/.test(path) ? "uk" : /^\/en(?:\/|$)/.test(path) ? "en" : "ro"),
       ...(details ? { product_id: details.product, ...(details.supplier ? { supplier: details.supplier } : {}), ...(details.category ? { category: details.category } : {}),
         ...(details.kind ? { item_type: details.kind } : {}), ...(details.brand ? { brand: details.brand } : {}), ...(details.sku ? { public_sku: details.sku } : {}), ...(details.tracking ? { tracking_status: details.tracking } : {}) } : {}),
       ...(eventName === "view_item" && details ? { items: [{ item_id: details.product, ...(details.brand ? { item_brand: details.brand } : {}), ...(details.category ? { item_category: details.category } : {}), ...(details.sku ? { public_sku: details.sku } : {}) }] } : {}),

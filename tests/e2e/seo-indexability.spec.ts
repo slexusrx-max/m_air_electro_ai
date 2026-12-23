@@ -81,9 +81,9 @@ test("sitemap and robots preserve clean localized discovery and filtered pages r
   const byLocation = new Map(entries.map(entry => [entry.location, entry.alternates]));
   expect(byLocation.size).toBe(entries.length);
   const routes = new Set(publicRoutes);
-  expect(entries.length).toBe(routes.size * 2 + ukrainianPublicRoutes.length);
+  expect(entries.length).toBe(routes.size * 2 + ukrainianPublicRoutes.length + 1);
   for (const path of ukrainianPublicRoutes) expect(locations).toContain(origin + path);
-  for (const location of [origin + "/", origin + "/en", origin + "/uk"]) expect(byLocation.get(location)).toContainEqual({language:"uk",href:origin+"/uk"});
+  for (const location of [origin + "/", origin + "/en", origin + "/uk", origin + "/pl"]) expect(byLocation.get(location)).toContainEqual({language:"uk",href:origin+"/uk"});
   for (const path of routes) {
     const ro = origin + path;
     const en = origin + "/en" + (path === "/" ? "" : path);

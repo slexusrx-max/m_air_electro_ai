@@ -1,4 +1,4 @@
-export const supportedLocales = ["ro", "en", "uk"] as const;
+export const supportedLocales = ["ro", "en", "uk", "pl"] as const;
 export type Locale = (typeof supportedLocales)[number];
 
 export const roles = ["client", "expert"] as const;
