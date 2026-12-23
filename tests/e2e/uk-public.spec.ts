@@ -35,3 +35,30 @@ test("UA pages have actual Ukrainian content, canonical and language switch",asy
   await expect(page.locator("html")).toHaveAttribute("lang","en");
   await expect(page.locator('link[hreflang="uk"]')).toHaveCount(0);
 });
+
+test("leaving Ukrainian pages loads the destination document and its canonical", async ({ page, baseURL }) => {
+  const baseOrigin = new URL(baseURL!).origin;
+  await page.route("**/*", route => new URL(route.request().url()).origin === baseOrigin ? route.continue() : route.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  for (const [name, path, language] of [["EN", "/en", "en"], ["RO", "/", "ro"]]) {
+    await page.goto("/uk");
+    await page.getByRole("link", { name, exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", language);
+    await expect(page.locator('link[rel="canonical"]')).toHaveJSProperty("href", new URL(path, origin).href);
+    await page.getByRole("link", { name: "Українська — головна" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "uk");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", origin + "/uk");
+  }
+
+  const privacy = page.getByRole("link", { name: "Політика конфіденційності (EN)" });
+  const settings = page.getByRole("button", { name: "Налаштування аналітики" });
+  // The consent panel initializes after hydration and may already be open.
+  await expect(async () => {
+    if (!(await privacy.isVisible())) await settings.click({ timeout: 3000 });
+    await expect(privacy).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 15000 });
+  await privacy.click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", origin + "/en/privacy");
+});
