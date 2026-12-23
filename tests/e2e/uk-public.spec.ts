@@ -45,7 +45,7 @@ test("leaving Ukrainian pages loads the destination document and its canonical",
     await page.goto("/uk");
     await page.getByRole("link", { name, exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", language);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", origin + path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveJSProperty("href", new URL(path, origin).href);
     await page.getByRole("link", { name: "Українська — головна" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "uk");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", origin + "/uk");
