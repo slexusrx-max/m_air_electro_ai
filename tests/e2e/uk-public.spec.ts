@@ -52,9 +52,12 @@ test("leaving Ukrainian pages loads the destination document and its canonical",
   }
 
   const privacy = page.getByRole("link", { name: "Політика конфіденційності (EN)" });
-  if (!(await privacy.isVisible())) {
-    await page.getByRole("button", { name: "Налаштування аналітики" }).click();
-  }
+  const settings = page.getByRole("button", { name: "Налаштування аналітики" });
+  // The consent panel initializes after hydration and may already be open.
+  await expect(async () => {
+    if (!(await privacy.isVisible())) await settings.click({ timeout: 3000 });
+    await expect(privacy).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 15000 });
   await privacy.click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", origin + "/en/privacy");
