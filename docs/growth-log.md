@@ -701,3 +701,7 @@ Starting point: PR #106 merged. GitHub main and the production alias both pointe
 Pre-release check on the production baseline: mobile-viewport Chromium at 390 px followed the EN switch on /uk. The destination still reported html lang=uk. The new browser regression reproduced that mismatch before the fix. External requests were blocked.
 
 Local release checks passed with 230 unit tests, catalog validation (64 models, 50 photos), 419 i18n keys, lint (one existing image warning), production build and typecheck. Both mobile-viewport Chromium tests passed on the production build, covering all four Ukrainian routes, UK → EN/RO → UK, the English privacy link, calculator and horizontal overflow. The authenticated Vercel preview returned correct documents and canonicals for the Ukrainian pages and English/Romanian destinations. [PR #107 and post-release verification](https://github.com/slexusrx-max/m_air_electro_ai/pull/107).
+
+## 23 December 2026 — directory referral measurement
+
+Added Recomandam.ro and WhiteWeb.org.ua to the GA4 referrer filter and both public privacy notices. Only HTTPS origins from the apex or www host qualify. Existing acceptances retain their previous scope until the visitor accepts again. The regression checks the GA4 config and page view, earlier consent, withdrawal and excluded URLs in an offline harness. Actual attributed visits and downstream commercial outcomes require separate reports. Rollback: revert this release together with its disclosure.

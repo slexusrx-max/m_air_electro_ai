@@ -42,12 +42,15 @@ const acquisitionHosts = new Set([
   "bing.com", "www.bing.com", "duckduckgo.com", "www.duckduckgo.com", "facebook.com", "www.facebook.com", "m.facebook.com", "l.facebook.com", "lm.facebook.com",
   "instagram.com", "www.instagram.com", "l.instagram.com", "youtube.com", "www.youtube.com", "t.co",
 ]);
+const directoryHosts = new Set(["recomandam.ro", "www.recomandam.ro", "whiteweb.org.ua", "www.whiteweb.org.ua"]);
 /** Recognized acquisition origin only; no arbitrary referrer paths, identifiers or UTM values. */
 export function safeAcquisitionReferrer(value?: string) {
   try {
     if (!value) return "";
     const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password && !url.port && acquisitionHosts.has(url.hostname) ? `${url.origin}/` : "";
+    if (url.protocol !== "https:" || url.username || url.password || url.port) return "";
+    if (acquisitionHosts.has(url.hostname)) return `${url.origin}/`;
+    return directoryHosts.has(url.hostname) && analyticsConsent(true) === "accepted" ? `${url.origin}/` : "";
   } catch { return ""; }
 }
 /** Apply the same private-route exclusion to every optional measurement provider. */
@@ -55,13 +58,14 @@ export function isPublicMeasurementPath(pathname: string) {
   const path = pathname.split(/[?#]/)[0].replace(/^\/(en|ro|uk)(?=\/|$)/, "") || "/";
   return !/^\/(api|auth|account|login|register|forgot-password|reset-password|dashboard|onboarding|admin|expert|client|supplier|documents|assistant|diagnostics|energy-ai|my-home)(\/|$)/.test(path);
 }
-export function analyticsConsent() {
+export function analyticsConsent(requireDirectoryConsent = false) {
   if (consentBlockedInDocument) return "rejected";
   try {
     const saved = JSON.parse(localStorage.getItem(consentKey) || "null");
     const age = saved && Date.now() - saved.at;
     if (!saved || !Number.isFinite(saved.at) || age < 0 || age >= 180 * 86400000) return "unset";
     if (saved.choice === "rejected") return "rejected";
+    if (requireDirectoryConsent && (saved.provider !== "ga4" || saved.directoryOrigins !== true)) return "unset";
     const provider = analyticsProvider();
     return saved.choice === "accepted" && provider && saved.provider === provider ? "accepted" : "unset";
   } catch { return "unset"; }
@@ -71,7 +75,7 @@ export function saveAnalyticsConsent(choice: "accepted" | "rejected") {
   const provider = analyticsProvider();
   if (choice === "accepted" && !provider) return "unset";
   try {
-    localStorage.setItem(consentKey, JSON.stringify({ choice, at: Date.now(), ...(choice === "accepted" ? { provider } : {}) }));
+    localStorage.setItem(consentKey, JSON.stringify({ choice, at: Date.now(), ...(choice === "accepted" ? { provider } : {}), ...(choice === "accepted" && provider === "ga4" ? { directoryOrigins: true } : {}) }));
     consentBlockedInDocument = false;
   } catch {
     consentBlockedInDocument = true;
