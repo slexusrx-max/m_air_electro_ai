@@ -180,7 +180,7 @@ Next: deliver editorial drafts only via a confirmed branded outbound channel and
 
 ## 22 December — additional Ukraine and Romania distribution
 
-- WhiteWeb #567 [published card](https://www.whiteweb.org.ua/site/m-air-electro-ai-rezervne-zhivlennia-ta-soniachni-paneli/) in Сонячні станції та енергетика, linked to https://mairelectroai.com/uk. No payment or reciprocal link. 9 displayed views at first check (not independently verified visits); Telegram publication unverified.
+- WhiteWeb #567 [published card](https://www.whiteweb.org.ua/site/m-air-electro-ai-rezervne-zhivlennia-ta-soniachni-paneli/) in Сонячні станції та енергетика, linked to https://mairelectroai.com/uk. No payment or reciprocal link. 9 displayed views at first check (not independently verified visits); Automatic Telegram syndication independently confirmed on 23 December: [post #454](https://t.me/whiteweb_ua/454).
 - LinkRapid [free form](https://www.linkrapid.com/adauga/adauga-site1.php) submitted once with category Ecomert Servicii, title “M Air Electro AI – panouri solare, baterii și filtre de apă”, homepage destination, Romanian editorial disclosure. Response blank; no confirmation or independently verified publication. Check mail/public results only through 26 December.
 - Rullan Ukrainian form rejected Latin-script domains; don’t retry. PVFirms requires proof of company representative; KEPA requires checking account eligibility. No additional listings on these.
 
@@ -210,3 +210,9 @@ New screened candidates (12 concrete routes/topics, including unsuitable routes)
 | [Slyvka Denys channel and forum](https://t.me/s/slyvkadenyschanel/656) | UA, solar, heating and off-grid audience; admin permission for project mentions unverified. No unsolicited Telegram messages or comments. |
 
 Follow-ups, not counted as new: [WhiteWeb card](https://www.whiteweb.org.ua/site/m-air-electro-ai-rezervne-zhivlennia-ta-soniachni-paneli/) public and links to /uk; 9 displayed views as before (not site visits). LinkRapid, BlogRulote and Ignlab publication not found in bounded indexed checks; Gmail showed no new placement confirmation (only repository PR notification). No duplicate submissions. Directory referral allowlist and privacy updates in separate #108 growth release are implemented for newly scoped GA4 consent; actual attributed reports not verified. No stock/tracking/commission claim for UA local ordinary seller links, no simulated clicks, accounts, purchases or spend. Continue next run with one permission-based high-fit buyer route and bounded moderation follow-ups, rather than more sites from the same link network.
+
+
+### 23 December — WhiteWeb syndication verification, 10:10 UTC
+
+- Independently verified [public Telegram feed](https://t.me/s/whiteweb_ua) and exact [post #454](https://t.me/whiteweb_ua/454). The post links directly to https://mairelectroai.com/uk and to the WhiteWeb listing. One original placement, two published surfaces, not two separately submitted placements. At this snapshot the directory showed 26 views and Telegram 3 views; neither is a unique site visit, affiliate click or sale. The channel showed five subscribers. No evidence of additional independent buyer demand.
+- Direct Telegram referrals may be suppressed or arrive under an origin outside the consented directory-referral allowlist. Do not attribute visits or expand consent scope from this finding. No additional spend, submission, account, or production change. SITEX remains accepted for moderation, without a verified live listing. Do not purchase WhiteWeb's optional backlink bundle. Focus subsequent effort on permitted buyer-intent channels and validated purchase routes.
