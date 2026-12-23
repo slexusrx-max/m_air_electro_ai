@@ -705,3 +705,7 @@ Local release checks passed with 230 unit tests, catalog validation (64 models, 
 ## 23 December 2026 — directory referral measurement
 
 Added Recomandam.ro and WhiteWeb.org.ua to the GA4 referrer filter and both public privacy notices. Only HTTPS origins from the apex or www host qualify. Existing acceptances retain their previous scope until the visitor accepts again. The regression checks the GA4 config and page view, earlier consent, withdrawal and excluded URLs in an offline harness. Actual attributed visits and downstream commercial outcomes require separate reports. Rollback: revert this release together with its disclosure.
+
+## 23 December 2026 — Poland launch and Ukraine switch label
+
+Added /pl with a Polish guide to sizing a backup station and an ordinary [Polish seller link for the RIVER 3 Plus](https://sklep.ecoflow.com.pl/product-pol-48407-Przenosna-stacja-EcoFlow-RIVER-3-Plus.html). Added Polish consent controls, document language, reciprocal homepage alternates and sitemap entry. Ukrainian switch now reads UA across public headers. Existing Ukrainian URLs and language metadata stay valid. No Polish tracking or commercial result claimed. Rollback: revert the Poland launch PR.

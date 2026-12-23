@@ -16,7 +16,8 @@ export async function proxy(request: NextRequest) {
   function nextResponse() {
     const headers = new Headers(request.headers);
     headers.delete(localeHeader);
-    if (ukrainian) headers.set(localeHeader, "uk");
+    if (pathname === "/pl") headers.set(localeHeader, "pl");
+    else if (ukrainian) headers.set(localeHeader, "uk");
     else if (publicRoute) headers.set(localeHeader, english ? "en" : "ro");
     return english && publicRoute
       ? NextResponse.rewrite(destination, { request: { headers } })

@@ -15,6 +15,7 @@ test('UA sitemap records are unique and root alternates are reciprocal',()=>{
   assert.equal(new Set(entries.map(x=>x.url)).size,entries.length);
   for(const path of ukrainianPublicRoutes) assert.ok(entries.find(x=>x.url===root+path));
   for(const path of ['/','/en','/uk']) assert.equal(entries.find(x=>x.url===root+path)?.alternates?.languages?.uk,root+'/uk');
+  for (const path of ['/', '/en', '/uk', '/pl']) assert.equal(entries.find(x=>x.url===root+path)?.alternates?.languages?.pl,root+'/pl');
   assert.equal(buildMetadata({title:'Україна',locale:'uk',path:'/uk/marketplace/water'}).alternates?.canonical,root+'/uk/marketplace/water');
 });
 test('the UA battery estimate reuses the same validated formula',()=>{

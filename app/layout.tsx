@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ...buildMetadata({
       locale,
       title: siteConfig.name,
-      description: locale === "uk" ? "Незалежний довідник з резервного живлення, сонячних панелей і очищення води." : locale === "ro"
+      description: locale === "pl" ? "Poradnik wyboru stacji zasilania w Polsce." : locale === "uk" ? "Незалежний довідник з резервного живлення, сонячних панелей і очищення води." : locale === "ro"
         ? siteConfig.description
         : "Independent energy equipment discovery, comparison and sizing for Romania and the EU.",
       path: "/",
@@ -85,10 +85,10 @@ export default async function RootLayout({
         />
       </head>
       <body className="relative isolate flex min-h-full flex-col">
-        <PublicLocaleProvider locale={locale === "uk" ? "en" : locale}>
+        <PublicLocaleProvider locale={locale === "ro" ? "ro" : "en"}>
         <PageBackground />
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(websiteStructuredData()).replace(/</g,"\\u003c")}} />
-        <div className="relative z-10 flex min-h-full flex-1 flex-col">{children}<AnalyticsConsent ro={locale === "ro"} uk={locale === "uk"} /></div>
+        <div className="relative z-10 flex min-h-full flex-1 flex-col">{children}<AnalyticsConsent ro={locale === "ro"} uk={locale === "uk"} pl={locale === "pl"} /></div>
         </PublicLocaleProvider>
       </body>
     </html>

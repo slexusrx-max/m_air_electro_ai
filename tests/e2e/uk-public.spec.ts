@@ -62,3 +62,22 @@ test("leaving Ukrainian pages loads the destination document and its canonical",
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", origin + "/en/privacy");
 });
+
+test("Polish and Ukrainian switches show the country labels and load the correct document", async ({ page, baseURL }) => {
+  const origin = new URL(baseURL!).origin;
+  await page.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["/", "/en", "/uk"]) {
+    await page.goto(path);
+    const languages = page.locator(".language-control:visible").first();
+    await expect(languages.locator('[hreflang="uk"]')).toHaveText("UA");
+    await languages.locator('[hreflang="pl"]').click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "pl");
+    await expect(page.locator("h1")).toContainText("w Polsce");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://mairelectroai.com/pl");
+    await expect(page.getByRole("button", { name: "Ustawienia analityki" })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.getByRole("link", { name: "UA", exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "uk");
+  }
+});

@@ -279,3 +279,7 @@ Owner explicitly expanded promotion to Ukraine. The initial `/uk` release adds f
 
 - Recomandam.ro and WhiteWeb.org.ua are included in the RO/EN GA4 disclosure and exact-host referrer filter for new consent. Verify genuine visits and supplier departures only in an authorized report, separately from network clicks, approved commissions and payouts.
 - The Ukrainian language switch, catalog links and English privacy notice need full document navigation when crossing locales. Validate both directions on a mobile viewport, including the destination language and canonical. [Evidence and release record](growth-log.md#23-december-2026--directory-attribution-and-document-language).
+
+## Poland
+
+Develop Polish-language buyer journeys alongside Romania and Ukraine. Start from /pl. Verify Polish merchant eligibility, exact product and account-issued tracking before affiliate activation. Prioritize relevant Polish placements and genuine Poland-specific visits, network actions, approved commissions and payouts.

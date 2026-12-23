@@ -1090,7 +1090,7 @@ Object.assign(ro, {
   "language.label": "Limba interfeței",
   "footer.affiliateDisclosure": "Transparență afiliere",
 });
-const dictionaries: Record<Locale, Dictionary> = { ro, en, uk };
+const dictionaries: Record<Locale, Dictionary> = { ro, en, uk, pl: {} };
 export function getDictionary(locale: Locale = "ro"): Dictionary {
   return { ...en, ...dictionaries[locale], locale, "locale.code": locale };
 }

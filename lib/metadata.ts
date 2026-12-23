@@ -19,7 +19,7 @@ export function buildMetadata({
   imagePath = "/opengraph-image",
   locale = "ro",
 }: BuildMetadataInput): Metadata {
-  const url = absoluteUrl(locale === "uk" ? path : localizedPath(path, locale));
+  const url = absoluteUrl(locale === "uk" || locale === "pl" ? path : localizedPath(path, locale));
   const image = absoluteUrl(imagePath);
 
   return {
@@ -30,7 +30,7 @@ export function buildMetadata({
       ...(isLocalizedPublicPath(path) ? { languages: {
         ro: absoluteUrl(localizedPath(path, "ro")),
         en: absoluteUrl(localizedPath(path, "en")),
-        ...(path === "/" ? { uk: absoluteUrl("/uk") } : {}),
+        ...(path === "/" ? { uk: absoluteUrl("/uk"), pl: absoluteUrl("/pl") } : {}),
         "x-default": absoluteUrl(localizedPath(path, "ro")),
       } } : {}),
     },
@@ -39,7 +39,7 @@ export function buildMetadata({
       description,
       url,
       siteName: siteConfig.name,
-      locale: { ro: "ro_RO", en: "en_GB", uk: "uk_UA" }[locale],
+      locale: { ro: "ro_RO", en: "en_GB", uk: "uk_UA", pl: "pl_PL" }[locale],
       type: "website",
       images: [
         {
