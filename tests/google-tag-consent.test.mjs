@@ -3,7 +3,7 @@ import test from "node:test";
 import { load } from "./helpers.mjs";
 
 const id = "G-ABCD123456";
-function harness({ path = "/", measurementId = id, choice = "accepted", provider = "ga4", origin = "https://mairelectroai.com", scriptFailure = false } = {}) {
+function harness({ path = "/", measurementId = id, choice = "accepted", provider = "ga4", origin = "https://mairelectroai.com", referrer = "", scriptFailure = false } = {}) {
   let saved = JSON.stringify({ choice, provider, at: Date.now() - 1000 });
   const scripts = [], requests = [];
   const window = { location: { pathname: path, hostname: new URL(origin).hostname, origin } };
@@ -12,7 +12,7 @@ function harness({ path = "/", measurementId = id, choice = "accepted", provider
   const env = { NEXT_PUBLIC_GA_MEASUREMENT_ID: measurementId, NEXT_PUBLIC_PLAUSIBLE_DOMAIN: "mairelectroai.com" };
   const api = load("lib/analytics.ts", {}, {
     window, navigator, localStorage: storage, process: { env }, fetch: (...args) => { requests.push(args); return Promise.resolve(); },
-    document: { querySelector: () => scripts[0] ?? null, createElement: () => ({ dataset: {} }), head: { appendChild: script => { if (scriptFailure) throw Error("script blocked"); scripts.push(script); } } },
+    document: { referrer, querySelector: () => scripts[0] ?? null, createElement: () => ({ dataset: {} }), head: { appendChild: script => { if (scriptFailure) throw Error("script blocked"); scripts.push(script); } } },
   });
   return { api, window, navigator, scripts, requests, env, storage,
     commands: () => Array.from(window.dataLayer ?? [], command => {
@@ -136,6 +136,29 @@ test("acquisition keeps only recognized HTTPS origins and never includes private
     assert.equal(api.safeAcquisitionReferrer(input), `${new URL(input).origin}/`);
   }
   for (const input of ["https://mairelectroai.com/account?email=private@example.org", "https://evil.example", "https://www.google.ro.evil.example/search", "https://private:password@www.google.ro/search", "https://www.google.ro:8443/search", "http://www.google.ro/search", "not-a-url"]) assert.equal(api.safeAcquisitionReferrer(input), "", input);
+});
+
+test("directory referrers require the updated consent and expose only the exact HTTPS origin", () => {
+  for (const host of ["recomandam.ro", "www.recomandam.ro", "whiteweb.org.ua", "www.whiteweb.org.ua"]) {
+    const referrer = `https://${host}/listing/private?campaign=test#details`;
+    const previous = harness({ referrer });
+    assert.equal(previous.api.trackEvent("pageview"), true);
+    assert.equal(previous.commands().at(-1)[2].page_referrer, "");
+
+    const h = harness({ referrer, choice: "unset" });
+    assert.equal(h.api.trackEvent("pageview"), false);
+    h.api.saveAnalyticsConsent("accepted");
+    assert.equal(h.api.trackEvent("pageview"), true);
+    for (const command of h.commands().filter(([name]) => name === "config" || name === "event")) {
+      assert.equal(command[2].page_referrer, `https://${host}/`);
+    }
+    for (const invalid of [`http://${host}/`, `https://${host}.example/`, `https://private@${host}/`, `https://${host}:8443/`, `https://other.${host}/`]) {
+      assert.equal(h.api.safeAcquisitionReferrer(invalid), "");
+    }
+    h.api.saveAnalyticsConsent("rejected");
+    assert.equal(h.api.trackEvent("pageview"), false);
+    assert.equal(h.api.safeAcquisitionReferrer(referrer), "");
+  }
 });
 
 test("GA4 failures and later privacy signals do not send fallback duplicate events", () => {
