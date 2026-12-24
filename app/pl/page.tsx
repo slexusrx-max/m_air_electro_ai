@@ -1,3 +1,4 @@
+import { PRKatalogLink } from "@/components/prkatalog-link";
 import { BrandMark } from "@/components/brand-artwork";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
@@ -36,6 +37,9 @@ export default function PolishHome() {
         <p>To zwykły link do sprzedawcy. M Air Electro AI nie pobiera prowizji z tego odnośnika. Warunki dostawy, zwrotu i gwarancji sprawdzisz w sklepie.</p>
       </section>
     </main>
-    <footer className="uk-footer"><a href="/en/privacy" hrefLang="en">Polityka prywatności (EN)</a></footer>
+    <footer className="uk-footer flex flex-wrap items-center justify-between gap-4">
+      <a href="/en/privacy" hrefLang="en">Polityka prywatności (EN)</a>
+      <PRKatalogLink locale="pl" />
+    </footer>
   </div>;
 }

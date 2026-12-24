@@ -1,8 +1,9 @@
 import Link from "@/components/localized-link";
+import { PRKatalogLink } from "@/components/prkatalog-link";
 import { BrandArtwork } from "@/components/brand-artwork";
 import type { Locale } from "@/lib/i18n/types";
 import { siteConfig } from "@/lib/site";
-export function DeepFooter({ locale }: { locale: Locale }) {
+export function DeepFooter({ locale, showDirectoryLink = false }: { locale: Locale; showDirectoryLink?: boolean }) {
   const ro = locale === "ro";
   const groups = [
     { label: ro ? "Explorează" : "Explore", href: "/marketplace", children: [
@@ -83,6 +84,7 @@ export function DeepFooter({ locale }: { locale: Locale }) {
       <p className="small-copy">© 2026 M Air Electro AI</p>
       <p className="small-copy">{ro ? "Proprietar și editor independent" : "Owner and independent publisher"}: {siteConfig.operatorName} · {ro ? "România" : siteConfig.operatingCountry}. <Link href="/about">{ro ? "Despre editor" : "About the publisher"}</Link></p>
       <p className="small-copy"><a href={`mailto:${siteConfig.publicEmailAddresses.contact}`}>{siteConfig.publicEmailAddresses.contact}</a></p>
+      {showDirectoryLink && <PRKatalogLink locale="ro" />}
     </footer>
   );
 }
