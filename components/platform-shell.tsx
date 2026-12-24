@@ -65,7 +65,7 @@ export async function PlatformShell({
           </ComparisonProvider>
         </SupplierLinksProvider>
       </div>
-      <DeepFooter locale={locale} />
+      <DeepFooter locale={locale} showDirectoryLink={mobileBrandIntro && locale === "ro"} />
     </div>
   );
 }
