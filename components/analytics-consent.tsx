@@ -50,6 +50,11 @@ export function AnalyticsConsent({ ro, uk = false, pl = false }: { ro: boolean; 
   }
   return <aside className="analytics-settings" data-analytics-provider={provider ?? "none"} aria-label={pl ? "Ustawienia analityki" : uk ? "Налаштування аналітики" : ro ? "Setări analiză" : "Analytics settings"}>
     <button className="button-outline" onClick={() => setOpen(!open)} aria-expanded={open}>{pl ? "Ustawienia analityki" : uk ? "Налаштування аналітики" : ro ? "Setări analiză" : "Analytics settings"}</button>
+    {!open && choice === "accepted" && (
+      <button className="button-outline" onClick={() => choose("rejected")}>
+        {pl ? "Wycofaj zgodę" : uk ? "Відкликати згоду" : ro ? "Retrage acordul" : "Withdraw consent"}
+      </button>
+    )}
     {open && <div className="content-panel">
       <h2>{pl ? "Opcjonalna analityka" : uk ? "Необов’язкова аналітика" : ro ? "Analiză opțională" : "Optional analytics"}</h2>
       <p>{provider === "ga4" ? (pl ? "Za Twoją zgodą Google Analytics 4 mierzy korzystanie z publicznych stron i narzędzi. Pomijamy zapytania, wprowadzone wartości i identyfikatory kont. Funkcje reklamowe są wyłączone. Odmowa nie ogranicza działania serwisu." : uk ? "За вашою згодою Google Analytics 4 вимірює використання загальнодоступних сторінок та інструментів. Ми не надсилаємо пошукові запити, введені значення чи ідентифікатори облікового запису. Рекламні функції вимкнені. Відмова не обмежує роботу сайту." : ro ? "Cu acordul tău, Google Analytics 4 măsoară utilizarea paginilor publice și a instrumentelor. Nu trimitem căutările, valorile introduse sau identificatorii de cont. Funcțiile de publicitate rămân dezactivate. Refuzul nu limitează funcțiile site-ului." : "With your consent, Google Analytics 4 measures public page and tool use. Searches, entered values and account identifiers are excluded. Advertising features remain disabled. Refusal does not limit the website.")

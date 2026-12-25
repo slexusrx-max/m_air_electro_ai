@@ -65,3 +65,11 @@ test("pack quantities, controller limits and energy stay explicit; kits never be
   assert.ok(stationCandidates(catalog, "EU", { batteryWh: 500, loadWh: 300, inverterW: 100, surgeW: 200 })
     .every(p => p.category === "backup-power" && p.provider !== "renogy"));
 });
+
+test("the single 200 W panel cites the exact variant while retaining its issued offer lookup", () => {
+  const panel = catalog.find(product => product.slug === "renogy-n-type-200w")!;
+  const family = "https://eu.renogy.com/products/renogy-16bb-n-type-200-watt-24v-solar-panel";
+  assert.equal(panel.productUrl, family);
+  assert.deepEqual(panel.sourceUrls, [family + "?variant=46435567796481"]);
+  assert.equal(validSupplierUrl(family + "?variant=46881979891969", "renogy"), false);
+});

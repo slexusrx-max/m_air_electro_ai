@@ -53,7 +53,7 @@ export function validateCatalog(rows: Equipment[], photos = productPhotos): stri
     if (row.kind === "product") {
       if (!("sourceCheckedAt" in row) || typeof row.sourceCheckedAt !== "string" || !date(row.sourceCheckedAt) || row.sourceCheckedAt !== row.lastUpdated) fail("missing or inconsistent source review timestamp");
       if (!validSupplierUrl(row.productUrl, row.provider)) fail("invalid merchant destination");
-      if (!Array.isArray(row.sourceUrls) || !row.sourceUrls.includes(row.productUrl)) fail("missing product source association");
+      if (!Array.isArray(row.sourceUrls) || !row.sourceUrls.some(source => source === row.productUrl || (validSupplierUrl(source, row.provider) && source.split("?")[0] === row.productUrl))) fail("missing product source association");
     }
   }
   for (const [id, photo] of Object.entries(photos)) {

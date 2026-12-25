@@ -18,6 +18,7 @@ export function isSupplierId(value: string): value is SupplierId {
 
 // Reviewed base selections: merchant defaults can select a multi-pack or accessory bundle.
 const reviewedRenogyVariants: Record<string, string> = {
+  "/products/renogy-16bb-n-type-200-watt-24v-solar-panel": "46435567796481",
   ...Object.fromEntries(reviewedRenogy.map(record => [new URL(record.url).pathname, record.variantId])),
   "/products/core-mini-12-8v-100ah-lithium-iron-phosphate-battery": "46545423761665",
   "/products/core-mini-12-8v-200ah-lifepo4-battery-w-low-temperature-protection": "46720406716673",
