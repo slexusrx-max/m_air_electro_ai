@@ -35,6 +35,8 @@ for (const locale of ["ro", "en"] as const) for (const width of [390, 430, 768, 
       await expect(accept).toBeVisible();
       await accept.click();
       expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).choice, consentKey)).toBe("accepted");
+      await expect(toggleSettings).toHaveAttribute("aria-expanded", "false");
+      await expect(settings.getByRole("button", { name: ro ? "Retrage acordul" : "Withdraw consent", exact: true })).toBeVisible();
     } else {
       await expect(settings).toContainText(ro ? "Analiza nu este configurată" : "Analytics is not configured");
       await expect(accept).toHaveCount(0);

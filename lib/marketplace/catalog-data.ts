@@ -33,13 +33,17 @@ export type Entry = {
   availability?: CatalogProduct["availability"];
   waterPerformance?: CatalogProduct["waterPerformance"];
 } & (
-  | { kind: "product"; url: string; sourceCheckedAt: string; provider: SupplierId }
+  | { kind: "product"; url: string; editorialUrl?: string; sourceCheckedAt: string; provider: SupplierId }
   | { kind?: "equipment-class"; url?: never; sourceCheckedAt?: never }
 );
 function item(e: Entry): Equipment {
   const kind = e.kind ?? "equipment-class";
   const supplier = e.kind === "product" ? suppliers[e.provider] : undefined;
-  if (e.kind === "product") assertSupplierUrl(e.provider, e.url);
+  const sourceUrl = e.kind === "product" ? e.editorialUrl ?? e.url : undefined;
+  if (e.kind === "product") {
+    assertSupplierUrl(e.provider, e.url);
+    if (e.editorialUrl) assertSupplierUrl(e.provider, e.editorialUrl);
+  }
   return {
     ...e,
     kind,
@@ -68,7 +72,7 @@ function item(e: Entry): Equipment {
     recommendedFor: [e.bestFor.en],
     compatibilityNotes: e.compatibility.en,
     whyRecommended: e.summary.en,
-    sourceUrls: e.url ? [e.url] : [],
+    sourceUrls: sourceUrl ? [sourceUrl] : [],
   };
 }
 const batteryCompat = b(
@@ -187,8 +191,8 @@ export const equipment: Equipment[] = [
       "Montaj fix cu suport structural și regulator MPPT compatibil.",
     ),
     limitations: b(
-      "Not a portable folding panel. Nameplate output is measured under test conditions, not a daily-yield promise.",
-      "Nu este panou pliabil portabil. Puterea nominală este măsurată în condiții de test, nu garantează producția zilnică.",
+      "For one panel, select 1 × 200 W (RSP200DC-EU) at Renogy. The same listing also offers multi-panel packs. Nameplate output is measured under test conditions, not a daily-yield promise.",
+      "Pentru un singur panou, selectează 1 × 200 W (RSP200DC-EU) la Renogy. Aceeași pagină include și pachete cu mai multe panouri. Puterea nominală este măsurată în condiții de test, nu garantează producția zilnică.",
     ),
     compatibility: b(
       "Use cold-corrected array Voc and total input current to check controller limits. Never connect a panel directly to a battery.",
@@ -209,6 +213,7 @@ export const equipment: Equipment[] = [
       Format: "Rigid",
     },
     url: "https://eu.renogy.com/products/renogy-16bb-n-type-200-watt-24v-solar-panel",
+    editorialUrl: "https://eu.renogy.com/products/renogy-16bb-n-type-200-watt-24v-solar-panel?variant=46435567796481",
   }),
   item({
     id: "renogy-inverter-1000",

@@ -31,3 +31,10 @@ test("catalog validation detects corrupt identities, categories, provenance and 
   const errors = validateCatalog([source, corrupt], { orphan:{src:"javascript:alert(1)",width:0,height:1} });
   for (const expected of ["duplicate canonical id", "duplicate canonical slug", "unknown category path", "invalid source timestamp", "missing product source association", "orphan photo association", "invalid photo metadata"]) assert.ok(errors.some(error => error.includes(expected)), expected);
 });
+
+test("a variant source must belong to the same merchant product family", () => {
+  const panel = equipment.find(row => row.slug === "renogy-n-type-200w")!;
+  const battery = equipment.find(row => row.id === "renogy-mini-100")!;
+  const errors = validateCatalog([{ ...panel, sourceUrls: battery.sourceUrls }], {});
+  assert.ok(errors.some(error => error.includes("missing product source association")));
+});

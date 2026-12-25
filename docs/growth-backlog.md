@@ -283,3 +283,9 @@ Owner explicitly expanded promotion to Ukraine. The initial `/uk` release adds f
 ## Poland
 
 Develop Polish-language buyer journeys alongside Romania and Ukraine. Start from /pl. Verify Polish merchant eligibility, exact product and account-issued tracking before affiliate activation. Prioritize relevant Polish placements and genuine Poland-specific visits, network actions, approved commissions and payouts.
+
+## 25 December 2026
+
+- Renogy RSP200DC-EU: the ordinary source now selects one panel. Keep the existing affiliate lookup. Revisit the opaque offer only when the publisher can read its destination in Impact. Verify orders and payouts separately.
+- Before expanding analytics, review Law 219/2026, Articles I–II, against the [official publication reproduced here](https://monitorlegal.ro/wp-content/uploads/2026/11/mof-964-2026.pdf#page=6). Verify withdrawal remains directly accessible on all four locales. Review choice evidence after overwrite or deletion, minimization and retention. No conclusion about a legal deadline or a need for new identifiers.
+- AquaTru editorial request: await measured audience geography before replying. Compare Carafe Regular [performance data](https://aquatruwater.eu/pages/performance-datasheet), [one-year pack](https://aquatruwater.eu/products/aquatru-carafe-1-year-filter-pack) and [two-year pack](https://aquatruwater.eu/products/aquatru-carafe-2-year-filter-pack) with the specific [Waterdrop C1SL](https://www.waterdropfilter.eu/ro-ro/products/waterdrop-remineralizare-blat-corero-sistem-c1sl) and C1RFG cartridge. Check capacity units and included elements first.
