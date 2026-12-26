@@ -9,6 +9,7 @@ export function AnalyticsConsent({ ro, uk = false, pl = false }: { ro: boolean; 
   const [choice, setChoice] = useState("unset");
   const path = usePathname();
   const pageview = useRef({ path: "", sent: false });
+  const settingsButton = useRef<HTMLButtonElement>(null);
   const provider = analyticsProvider();
   useEffect(() => {
     const sync = () => { const c = analyticsConsent(); setChoice(c); setOpen(c === "unset" && Boolean(analyticsProvider())); syncGoogleMeasurement(); };
@@ -49,9 +50,12 @@ export function AnalyticsConsent({ ro, uk = false, pl = false }: { ro: boolean; 
     window.dispatchEvent(new Event("mair-analytics-consent"));
   }
   return <aside className="analytics-settings" data-analytics-provider={provider ?? "none"} aria-label={pl ? "Ustawienia analityki" : uk ? "Налаштування аналітики" : ro ? "Setări analiză" : "Analytics settings"}>
-    <button className="button-outline" onClick={() => setOpen(!open)} aria-expanded={open}>{pl ? "Ustawienia analityki" : uk ? "Налаштування аналітики" : ro ? "Setări analiză" : "Analytics settings"}</button>
+    <button ref={settingsButton} className="button-outline" onClick={() => setOpen(!open)} aria-expanded={open}>{pl ? "Ustawienia analityki" : uk ? "Налаштування аналітики" : ro ? "Setări analiză" : "Analytics settings"}</button>
     {!open && choice === "accepted" && (
-      <button className="button-outline" onClick={() => choose("rejected")}>
+      <button className="button-outline" onClick={() => {
+        choose("rejected");
+        settingsButton.current?.focus();
+      }}>
         {pl ? "Wycofaj zgodę" : uk ? "Відкликати згоду" : ro ? "Retrage acordul" : "Withdraw consent"}
       </button>
     )}
