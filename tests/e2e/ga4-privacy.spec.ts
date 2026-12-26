@@ -79,3 +79,38 @@ for (const locale of ["ro", "en"] as const) for (const width of [390, 430, 768, 
     expect(external.filter(url => measurementHost.test(new URL(url).hostname))).toEqual([]);
   });
 }
+
+for (const [path, acceptLabel, withdrawLabel, settingsLabel] of [
+  ["/", "Accept", "Retrage acordul", "Setări analiză"],
+  ["/en", "Accept", "Withdraw consent", "Analytics settings"],
+  ["/uk", "Прийняти", "Відкликати згоду", "Налаштування аналітики"],
+  ["/pl", "Akceptuję", "Wycofaj zgodę", "Ustawienia analityki"],
+] as const) {
+  test(`direct keyboard withdrawal preserves focus and rejection on ${path}`, async ({ page, context, baseURL }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const origin = new URL(baseURL!).origin;
+    const measurementRequests: string[] = [];
+    await context.route("**/*", route => {
+      const url = new URL(route.request().url());
+      if (measurementHost.test(url.hostname)) measurementRequests.push(url.hostname);
+      return url.origin === origin ? route.continue() : route.abort();
+    });
+    await page.goto(path);
+    expect(await page.evaluate(() => navigator.webdriver)).toBe(true);
+    const settings = page.getByRole("complementary", { name: settingsLabel });
+    const toggle = settings.getByRole("button", { name: settingsLabel, exact: true });
+    const shortcut = settings.getByRole("button", { name: withdrawLabel, exact: true });
+    await expect(settings).toBeAttached();
+    test.skip(await settings.getAttribute("data-analytics-provider") === "none", "Withdrawal requires a configured analytics provider.");
+    await settings.getByRole("button", { name: acceptLabel, exact: true }).click();
+    await shortcut.focus();
+    await page.keyboard.press("Enter");
+    await expect(shortcut).toHaveCount(0);
+    await expect(toggle).toBeFocused();
+    await page.reload();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(shortcut).toHaveCount(0);
+    expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).choice, consentKey)).toBe("rejected");
+    expect(measurementRequests).toEqual([]);
+  });
+}
