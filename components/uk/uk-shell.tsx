@@ -38,6 +38,6 @@ export function UkShell({ current, children }: { current: UkrainianPublicRoute; 
   </div>;
 }
 
-export function LocalProduct({ title, description, href }: { title: string; description: string; href: string }) {
-  return <article className="content-panel uk-card"><h3>{title}</h3><p>{description}</p><a href={href} rel="noopener noreferrer" className="button-primary">Перевірити пропозицію у продавця ↗</a><small>Звичайне посилання; наявність, доставка та оплата перевіряються у продавця.</small></article>;
+export function LocalProduct({ title, description, href, children }: { title: string; description: string; href: string; children?: React.ReactNode }) {
+  return <article className="content-panel uk-card"><h3>{title}</h3><p>{description}</p>{children}<a href={href} rel="noopener noreferrer" className="button-primary">Перевірити пропозицію у продавця ↗</a><small>Звичайне посилання; наявність, доставка та оплата перевіряються у продавця.</small></article>;
 }
