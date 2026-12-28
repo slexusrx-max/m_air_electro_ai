@@ -7,6 +7,7 @@ import {
   legacyCategories,
 } from "../lib/marketplace/content";
 import { catalog } from "../lib/affiliate/catalog";
+import { discoverEquipment } from "../lib/marketplace/supplier-discovery";
 import { validSupplierUrl } from "../lib/affiliate/suppliers";
 import { guides, learnHubs } from "../lib/marketplace/guides";
 import { solutions } from "../lib/marketplace/solutions";
@@ -175,4 +176,28 @@ test("catalog sorting preserves source order and returns only filtered records",
   assert.ok(models.slice(firstClass).every(p => p.kind !== "product"));
   assert.deepEqual(catalog.map(p => p.id), before);
   assert.deepEqual(filterEquipment(catalog, { sort: "unknown" }).map(p => p.id), before.filter(id => id !== "battery-lfp-100"));
+});
+
+// The two manufacturer codes are distinct from the Shopify variant IDs and
+// formerly returned the similarly named DuoHeat and ShadowFlux listings.
+test("documented manufacturer SKUs resolve to the exact reviewed model, not a similar variant", () => {
+  for (const [sku, id] of [
+    ["RBT12100LFP-M-EU", "renogy-mini-100"],
+    ["RSP200DC-EU", "renogy-panel-200"],
+    ["RBT12100LFP-H-EU", "renogy-duoheat-core-mini-100ah"],
+    ["RSP200DC-ASRx2-ZB-EU", "renogy-shadowflux-200w-2pack"],
+  ]) {
+    for (const q of [sku, ` ${sku.toLowerCase()} `]) {
+      assert.deepEqual(filterEquipment(catalog, { q, kind: "product" }).map(p => p.id), [id]);
+      assert.deepEqual(discoverEquipment(catalog, { q }).map(r => r.type === "reviewed" ? r.product.id : r.entry.sku), [id]);
+      assert.deepEqual(discoverEquipment(catalog, { q, brand: "Waterdrop" }), []);
+      assert.deepEqual(discoverEquipment(catalog, { q, kind: "supplier-entry" }), []);
+    }
+  }
+  assert.deepEqual(discoverEquipment(catalog, { q: "RSP200DC-EU", power: "400" }), []);
+  assert.deepEqual(discoverEquipment(catalog, { q: "RBT12100LFP-M-EU", selfHeating: "Yes" }), []);
+  // The known numerical feed identifiers still resolve to the same model.
+  for (const [q, id] of [["46545423761665", "renogy-mini-100"], ["46435567796481", "renogy-panel-200"]]) {
+    assert.deepEqual(discoverEquipment(catalog, { q }).map(r => r.type === "reviewed" ? r.product.id : r.entry.sku), [id]);
+  }
 });

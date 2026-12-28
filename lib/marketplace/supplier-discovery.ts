@@ -1,7 +1,7 @@
 import feed from "@/data/renogy-feed-variants.json";
 import { productFeedIdentity } from "@/lib/affiliate/pricing";
 import type { Equipment } from "./catalog-data";
-import { batterySearchTerms, chargeControllerSearchTerms, chargerSearchTerms, cleanQuery, facetLabels, filterEquipment, matchesSearchTerm, normalizeSearch, solarPanelSearchTerms, type CatalogQuery } from "./query";
+import { batterySearchTerms, chargeControllerSearchTerms, chargerSearchTerms, cleanQuery, facetLabels, filterEquipment, matchesManufacturerSku, matchesSearchTerm, normalizeSearch, solarPanelSearchTerms, type CatalogQuery } from "./query";
 
 export type SupplierEntry = typeof feed.products[number];
 
@@ -60,6 +60,11 @@ export type DiscoveryResult = { type: "reviewed"; product: Equipment } | { type:
 export function discoverEquipment(products: Equipment[], raw: CatalogQuery, path = "/search"): DiscoveryResult[] {
   const query = cleanQuery(raw);
   const reviewed = query.kind === "supplier-entry" ? [] : filterEquipment(products, { ...query, kind: query.kind || "product" });
+  // Raw feed titles do not establish a manufacturer SKU. Preserve filters and
+  // return only the reviewed matching model for a complete documented code.
+  if (products.some(product => matchesManufacturerSku(product, query.q))) {
+    return reviewed.map(product => ({ type: "reviewed", product }));
+  }
   const entriesAllowed = !query.kind || query.kind === "supplier-entry";
   const hasTechnicalFilters = Object.keys(facetLabels).some(key => query[key]);
   const scope = path.startsWith("/marketplace/") ? path.slice("/marketplace/".length) : "";

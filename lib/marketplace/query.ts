@@ -75,8 +75,16 @@ export function cleanQuery(
     ]),
   );
 }
+// Manufacturer codes are distinct from the advertiser's numeric feed identities.
+// A complete, documented code must not fall through to token matches on a different model.
+export function matchesManufacturerSku(product: Equipment, query: string | undefined) {
+  return product.kind === "product" && Boolean(query?.trim()) &&
+    product.technicalSpecs.SKU?.trim().toUpperCase() === query?.trim().toUpperCase();
+}
+
 export function filterEquipment(products: Equipment[], raw: CatalogQuery) {
   const query = cleanQuery(raw);
+  const exactSkuSearch = products.some(product => matchesManufacturerSku(product, query.q));
   const search = normalizeSearch(query.q ?? "");
   const compactSearch = search.replaceAll(" ", "");
   const terms = search
@@ -121,7 +129,8 @@ export function filterEquipment(products: Equipment[], raw: CatalogQuery) {
       ].join(" "),
     );
     return (
-      (exactModelMatch || terms.every((term) => matchesSearchTerm(haystack, term))) &&
+      (exactSkuSearch ? matchesManufacturerSku(p, query.q) :
+        exactModelMatch || terms.every((term) => matchesSearchTerm(haystack, term))) &&
       Object.keys(facetLabels).every(
         (key) => !query[key] || (p.facets[key] !== undefined && normalizeFacet(key, p.facets[key]) === normalizeFacet(key, query[key]!)),
       ) &&
