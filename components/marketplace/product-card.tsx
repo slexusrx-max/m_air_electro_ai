@@ -1,3 +1,4 @@
+import { ProductButton } from "@/components/cart/product-button";
 import { SupplierPrice } from "./supplier-link";
 import { EquipmentGuideActions } from "./equipment-guide-actions";
 import Link from "@/components/localized-link";
@@ -66,6 +67,7 @@ export function ProductCard({
       <p className={`product-purpose ${styles.purpose}`}><strong>{ro ? "Potrivit pentru" : "Suitable for"}</strong><span>{ro ? p.bestFor.ro : p.bestFor.en}</span></p>
       <div className={styles.actions}>
         <CompareControl id={p.id} ro={ro} />
+        <ProductButton product={p} ro={ro} />
         {p.kind === "equipment-class" ? <EquipmentGuideActions product={p} ro={ro} /> : <SupplierPrice product={p} ro={ro} prominent />}
         <Link className={`text-link ${styles.detailsLink}`} href={`/marketplace/products/${p.slug}`}>
           {ro ? "Detalii și compatibilitate" : "Details & compatibility"} →

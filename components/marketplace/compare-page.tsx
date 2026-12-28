@@ -1,3 +1,4 @@
+import { ProductButton } from "@/components/cart/product-button";
 import { EditorialRecord } from "@/components/editorial-record";
 import { AnalyticsEvent } from "@/components/analytics-event";
 import Link from "@/components/localized-link";
@@ -93,7 +94,7 @@ export function Comparison({ ids, ro, category }: { ids: string; ro: boolean; ca
                 <tr>
                   <th scope="row">{ro ? "Preț curent / furnizor" : "Current price / supplier"}</th>
                   {selected.map(p => {
-                    return <td key={p.id}>{p.productUrl ? <SupplierPrice product={p} ro={ro} compact /> : (ro ? "Niciun furnizor selectat" : "No supplier selected")}</td>;
+                    return <td key={p.id}>{p.productUrl ? <><SupplierPrice product={p} ro={ro} compact /><ProductButton product={p} ro={ro} /></> : (ro ? "Niciun furnizor selectat" : "No supplier selected")}</td>;
                   })}
                 </tr>
                 <tr>

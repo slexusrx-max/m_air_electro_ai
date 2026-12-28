@@ -59,7 +59,7 @@ export function ComparisonTray({ ro }: { ro: boolean }) {
   const pathname = stripLocale(usePathname());
   const selectionKey = `${pathname}:${ids.join(",")}`;
   const expanded = expandedSelection === selectionKey;
-  if (!ids.length || pathname === "/compare" || /^(\/login|\/register|\/dashboard|\/account)/.test(pathname)) return null;
+  if (!ids.length || pathname === "/compare" || pathname === "/cart" || /^(\/login|\/register|\/dashboard|\/account)/.test(pathname)) return null;
   function remove(id: string) {
     const next = ids.filter(value => value !== id);
     try {

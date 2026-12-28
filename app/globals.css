@@ -1292,3 +1292,20 @@ body:has(.home-brand-first) .brand-background-art { opacity:.72; }
     backdrop-filter:none;
   }
 }
+
+/* Keep the cart reachable beside search and the four language choices. */
+@media (max-width: 550px) {
+  .commerce-header .language-control a { min-width:30px; padding-inline:4px; }
+  .commerce-header .header-actions { gap:5px; }
+}
+@media (max-width: 405px) {
+  .commerce-header .header-bar .brand-name>span:last-child { display:none; }
+  .commerce-header .header-actions .mobile-menu-toggle { padding-inline:6px; }
+  .commerce-header .header-actions { gap:3px; }
+}
+@media (max-width: 370px) {
+  .commerce-header .header-bar { padding-inline:5px; gap:2px; }
+  .commerce-header .header-actions :is(.mobile-menu-toggle,.search-link) { min-width:36px; width:36px; }
+  .commerce-header .language-control a { min-width:26px; padding-inline:2px; }
+  .uk-header-inner .brand-name>span:last-child { display:none; }
+}

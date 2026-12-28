@@ -11,7 +11,7 @@ export function SupplierLinksProvider({ links, children }: { links: Record<strin
 
 /** Receives only resolved public URLs from the server, including in the interactive finder. */
 export function SupplierLink({ product, ro, children, className }: {
-  product: CatalogProduct;
+  product: Pick<CatalogProduct, "id" | "productUrl" | "provider" | "kind" | "brand" | "availability" | "category">;
   ro: boolean;
   children?: ReactNode;
   className?: string;

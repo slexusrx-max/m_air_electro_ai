@@ -56,7 +56,7 @@ export function safeAcquisitionReferrer(value?: string) {
 /** Apply the same private-route exclusion to every optional measurement provider. */
 export function isPublicMeasurementPath(pathname: string) {
   const path = pathname.split(/[?#]/)[0].replace(/^\/(en|ro|uk|pl)(?=\/|$)/, "") || "/";
-  return !/^\/(api|auth|account|login|register|forgot-password|reset-password|dashboard|onboarding|admin|expert|client|supplier|documents|assistant|diagnostics|energy-ai|my-home)(\/|$)/.test(path);
+  return !/^\/(api|auth|cart|account|login|register|forgot-password|reset-password|dashboard|onboarding|admin|expert|client|supplier|documents|assistant|diagnostics|energy-ai|my-home)(\/|$)/.test(path);
 }
 export function analyticsConsent(requireDirectoryConsent = false) {
   if (consentBlockedInDocument) return "rejected";
