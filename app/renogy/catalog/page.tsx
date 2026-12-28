@@ -1,3 +1,5 @@
+import { feedCartId } from "@/lib/cart/renogy";
+import { AddToCart } from "@/components/cart/controls";
 import { RenogyFeedLink } from "@/components/marketplace/renogy-feed-link";
 import Link from "@/components/localized-link";
 import { PlatformShell } from "@/components/platform-shell";
@@ -73,6 +75,7 @@ export default async function RenogyCatalogPage({ searchParams }: Props) {
     {visible.length ? <section aria-label={ro ? "Poziții de catalog Renogy" : "Renogy catalog entries"}>
       <div className={styles.grid}>
         {visible.map(product => {
+          const id = feedCartId(product);
           return <article key={product.sku} className={styles.card} data-feed-sku={product.sku} data-price-status="unavailable">
             <div className={styles.cardTop}><span>RENOGY EU</span><span>SKU {product.sku}</span></div>
             {product.imageUrl && <figure className={styles.photo}>
@@ -81,6 +84,7 @@ export default async function RenogyCatalogPage({ searchParams }: Props) {
             <h2>{supplierEntryName(product)}</h2>
             <p className={styles.variant}>{product.kind === "variant" ? (ro ? "Variantă feed" : "Feed variant") : product.kind === "parent" ? (ro ? "Poziție principală feed" : "Feed parent entry") : (ro ? "Poziție unică feed" : "Single feed entry")}</p>
             <p className={styles.unavailable}>{ro ? "Prețul se verifică la furnizor" : "Check current price with supplier"}</p>
+            {id && <AddToCart id={id} locale={ro ? "ro" : "en"} />}
             <RenogyFeedLink entry={product} ro={ro}>{ro ? "Vezi această poziție la Renogy" : "View this entry at Renogy"}</RenogyFeedLink>
           </article>;
         })}

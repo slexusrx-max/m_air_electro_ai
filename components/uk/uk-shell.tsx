@@ -1,3 +1,5 @@
+import { ukrainianProducts } from "@/lib/cart/regions";
+import { AddToCart, CartLink } from "@/components/cart/controls";
 import Link from "next/link";
 import { BrandMark } from "@/components/brand-artwork";
 import { buildMetadata } from "@/lib/metadata";
@@ -16,11 +18,12 @@ export function ukMetadata(path: UkrainianPublicRoute, title: string, descriptio
   return path === "/uk" ? { ...metadata, alternates: { canonical: absoluteUrl("/uk"), languages: { ro: absoluteUrl("/"), en: absoluteUrl("/en"), uk: absoluteUrl("/uk"), pl: absoluteUrl("/pl"), "x-default": absoluteUrl("/") } } } : metadata;
 }
 
-export function UkShell({ current, children }: { current: UkrainianPublicRoute; children: React.ReactNode }) {
+export function UkShell({ current, children }: { current: UkrainianPublicRoute | "/uk/cart"; children: React.ReactNode }) {
   return <div className="platform-root uk-platform">
     <a className="skip-link" href="#main-content">Перейти до вмісту</a>
     <header className="commerce-header uk-header"><div className="uk-header-inner">
-      <Link className="brand-name" href="/uk"><BrandMark/><span>M Air <small>Electro AI</small></span></Link>
+      <Link aria-label="M Air Electro AI" className="brand-name" href="/uk"><BrandMark/><span>M Air <small>Electro AI</small></span></Link>
+      <CartLink locale="uk" />
       <div className="language-control" aria-label="Мова">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Reload the root layout to set the document language. */}
         <a href="/" lang="ro" hrefLang="ro">RO</a>
@@ -38,6 +41,7 @@ export function UkShell({ current, children }: { current: UkrainianPublicRoute; 
   </div>;
 }
 
-export function LocalProduct({ title, description, href, children }: { title: string; description: string; href: string; children?: React.ReactNode }) {
-  return <article className="content-panel uk-card"><h3>{title}</h3><p>{description}</p>{children}<a href={href} rel="noopener noreferrer" className="button-primary">Перевірити пропозицію у продавця ↗</a><small>Звичайне посилання; наявність, доставка та оплата перевіряються у продавця.</small></article>;
+export function LocalProduct({ code, description, children }: { code: keyof typeof ukrainianProducts; description: string; children?: React.ReactNode }) {
+  const { id, title, href } = ukrainianProducts[code];
+  return <article className="content-panel uk-card"><h3>{title}</h3><p>{description}</p>{children}<AddToCart id={id} locale="uk" /><a href={href} rel="noopener noreferrer" className="button-primary">Перевірити пропозицію у продавця ↗</a><small>Звичайне посилання; наявність, доставка та оплата перевіряються у продавця.</small></article>;
 }

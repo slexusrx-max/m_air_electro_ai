@@ -1,3 +1,4 @@
+import { ProductButton } from "@/components/cart/product-button";
 import { g3p600Cartridges } from "@/lib/marketplace/g3p600-cartridges";
 import { EditorialRecord } from "@/components/editorial-record";
 import { AnalyticsEvent } from "@/components/analytics-event";
@@ -91,6 +92,7 @@ export default async function Page({ params }: Props) {
               description={local(p.summary, locale)}
             />
             {p.kind === "equipment-class" ? <EquipmentGuideActions product={p} ro={ro} /> : <>
+              <ProductButton product={p} ro={ro} />
               <SupplierPrice product={p} ro={ro} prominent />
               <p className="small-copy">
                 {ro

@@ -1,4 +1,5 @@
 "use client";
+import { CartLink } from "@/components/cart/controls";
 import { BrandMark } from "./brand-artwork";
 import Link from "@/components/localized-link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -111,7 +112,7 @@ export function SiteHeader({
       <div className="header-bar">
         <Link
           href="/"
-          className="brand-name"
+          className="brand-name" aria-label="M Air Electro AI"
           onClick={() => {
             setOpen(null);
             setMobile(false);
@@ -159,6 +160,7 @@ export function SiteHeader({
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><span>{ro ? "Caută" : "Search"}</span>
           </Link>
+          <CartLink locale={locale} />
           {languages}
           <details className="desktop-account-actions account-menu"><summary>{ro ? "Cont" : "Account"}</summary><div>
             {profile ? <><Link href={dashboardHref}>{ro ? "Cont" : "Account"}</Link><form action={signOut}><button>{ro ? "Deconectare" : "Sign out"}</button></form></> : <><Link href="/login">{ro ? "Autentificare" : "Log in"}</Link><Link className="register-link" href="/register">{ro ? "Creează cont" : "Create account"}</Link></>}

@@ -1,5 +1,7 @@
+import { AddToCart } from "@/components/cart/controls";
+import { PolishHeader } from "@/components/cart/polish-header";
+import { polishProduct } from "@/lib/cart/regions";
 import { PRKatalogLink } from "@/components/prkatalog-link";
-import { BrandMark } from "@/components/brand-artwork";
 import { buildMetadata } from "@/lib/metadata";
 import { absoluteUrl } from "@/lib/site";
 import "../uk/uk.css";
@@ -15,16 +17,7 @@ export const metadata = {
 export default function PolishHome() {
   return <div className="platform-root uk-platform">
     <a className="skip-link" href="#main-content">Przejdź do treści</a>
-    <header className="commerce-header"><div className="uk-header-inner">
-      <span className="brand-name"><BrandMark/><span>M Air <small>Electro AI</small></span></span>
-      <nav className="language-control" aria-label="Wybór języka">
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Switch the document language on navigation. */}
-        <a href="/" hrefLang="ro" lang="ro">RO</a>
-        <a href="/en" hrefLang="en" lang="en">EN</a>
-        <a href="/uk" hrefLang="uk" lang="uk">UA</a>
-        <a href="/pl" hrefLang="pl" lang="pl" aria-current="page">PL</a>
-      </nav>
-    </div></header>
+    <PolishHeader />
     <main className="uk-main" id="main-content" tabIndex={-1}>
       <section className="uk-hero"><h1>{title}</h1><p>Chcesz zasilić router i laptop podczas przerwy w dostawie prądu? Najpierw policz, ile energii potrzebujesz. Potem sprawdź, czy stacja ma odpowiednie wyjścia i moc.</p></section>
       <section className="content-panel"><h2>Ile energii potrzeba na cztery godziny?</h2>
@@ -33,7 +26,8 @@ export default function PolishHome() {
       </section>
       <section className="content-panel"><h2>EcoFlow RIVER 3 Plus</h2>
         <p>Ten model ma akumulator 286 Wh i moc wyjściową AC 600 W. Pojemność przekracza wynik powyższego przykładu. Przed zakupem sprawdź, które urządzenia podłączysz przez USB-C, a które wymagają gniazda AC.</p>
-        <div className="uk-actions"><a className="button-primary" href="https://sklep.ecoflow.com.pl/product-pol-48407-Przenosna-stacja-EcoFlow-RIVER-3-Plus.html" rel="noopener noreferrer">Sprawdź RIVER 3 Plus w polskim sklepie</a></div>
+        <AddToCart id={polishProduct.id} locale="pl" />
+        <div className="uk-actions"><a className="button-primary" href={polishProduct.href} rel="noopener noreferrer">Sprawdź RIVER 3 Plus w polskim sklepie</a></div>
         <p>To zwykły link do sprzedawcy. M Air Electro AI nie pobiera prowizji z tego odnośnika. Warunki dostawy, zwrotu i gwarancji sprawdzisz w sklepie.</p>
       </section>
     </main>

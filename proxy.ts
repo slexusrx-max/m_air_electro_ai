@@ -9,14 +9,14 @@ const protectedPaths = ["/dashboard", "/client", "/expert", "/admin", "/onboardi
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const english = pathname === "/en" || pathname.startsWith("/en/");
-  const ukrainian = isUkrainianPublicPath(pathname);
+  const ukrainian = isUkrainianPublicPath(pathname) || pathname === "/uk/cart";
   const publicRoute = isLocalizedPublicPath(pathname);
   const destination = request.nextUrl.clone();
   if (english && publicRoute) destination.pathname = stripLocale(pathname);
   function nextResponse() {
     const headers = new Headers(request.headers);
     headers.delete(localeHeader);
-    if (pathname === "/pl") headers.set(localeHeader, "pl");
+    if (pathname === "/pl" || pathname === "/pl/cart") headers.set(localeHeader, "pl");
     else if (ukrainian) headers.set(localeHeader, "uk");
     else if (publicRoute) headers.set(localeHeader, english ? "en" : "ro");
     return english && publicRoute
