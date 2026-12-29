@@ -1,3 +1,4 @@
+import { pausedDestination } from "@/lib/affiliate/paused-destination";
 import Link from "@/components/localized-link";
 import { PlatformShell } from "@/components/platform-shell";
 import { RenogyFeature } from "@/components/marketplace/renogy-feature";
@@ -45,7 +46,7 @@ export async function generateMetadata() {
 export default async function RenogyPage() {
   const [locale, dictionary] = await Promise.all([getRequestLocale(), getRequestDictionary()]);
   const ro = locale === "ro";
-  const active = products.filter((product) => supplierLink(product).tracked).length;
+  const active = products.filter((product) => !pausedDestination(product.productUrl) && supplierLink(product).tracked).length;
   return <PlatformShell><main className="commerce-page">
     <Breadcrumbs items={[{ name: "Marketplace", path: "/marketplace" }, { name: "Renogy", path: "/renogy" }]} />
     <ItemListStructuredData name="Renogy EU equipment selection" products={products} />

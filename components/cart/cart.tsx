@@ -50,7 +50,16 @@ export function Cart({ locale, items }: { locale: Locale; items: CartItem[] }) {
     </div>
     {(failed || unavailable) && <p role="alert">{t.storage}</p>}
     {ready && !lines.length && !unavailable && !failed && <h2>{t.empty}</h2>}
-    {lines.length !== rows.length && <p role="status">{t.missing}</p>}
+    {lines.length !== rows.length && <div className={styles.tools}>
+      <p role="status">{t.missing}</p>
+      <button type="button" data-cart-remove-missing="" onClick={() => {
+        const missing = new Set(lines.filter(line => !items.some(p => p.id === line.id)).map(line => line.id));
+        if (change(current => current.filter(line => !missing.has(line.id)))) {
+          setConfirm(false);
+          requestAnimationFrame(() => (document.querySelector<HTMLButtonElement>("[data-cart-remove]") ?? browse.current)?.focus());
+        }
+      }}>{t.removeMissing}</button>
+    </div>}
     {lines.length > 0 && <>
       <div className={styles.tools}>
         <strong aria-live="polite">{t.total} · <span data-cart-total="">{units(rows)}</span></strong>

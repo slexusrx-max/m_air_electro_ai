@@ -1,3 +1,4 @@
+import { pausedDestination } from "@/lib/affiliate/paused-destination";
 import { ProductButton } from "@/components/cart/product-button";
 import { g3p600Cartridges } from "@/lib/marketplace/g3p600-cartridges";
 import { EditorialRecord } from "@/components/editorial-record";
@@ -53,6 +54,7 @@ export default async function Page({ params }: Props) {
   const locale = await getRequestLocale();
   const ro = locale === "ro";
   const t = await getRequestDictionary();
+  const paused = pausedDestination(p.productUrl);
   const c = categoryByPath(p.paths[0])!;
   return (
     <PlatformShell>
@@ -94,11 +96,13 @@ export default async function Page({ params }: Props) {
             {p.kind === "equipment-class" ? <EquipmentGuideActions product={p} ro={ro} /> : <>
               <ProductButton product={p} ro={ro} />
               <SupplierPrice product={p} ro={ro} prominent />
-              <p className="small-copy">
+              {paused ? <Link className="text-link" href="/marketplace/solar/panels">
+                {ro ? "Vezi alte panouri solare" : "Browse other solar panels"} →
+              </Link> : <p className="small-copy">
                 {ro
                   ? "Prețul, stocul, livrarea în România și garanția se confirmă la furnizor."
                   : "Confirm price, availability, Romania delivery and warranty with the supplier."}
-              </p>
+              </p>}
             </>}
             {p.kind === "product" && <p className="small-copy">
               {ro ? "Verificare sursă (asistată AI)" : "Source check (AI-assisted)"}: {p.lastUpdated} · EU
@@ -190,7 +194,9 @@ export default async function Page({ params }: Props) {
         />
         <section className="content-panel">
           <h2>{ro ? "Surse și verificare" : "Sources and review"}</h2>
-          {p.sourceUrls.length ? (
+          {paused ? <p>{ro
+            ? "Datele din catalog provin din fișa Renogy EU pentru RNG-175DB-H-EU. Folosește codul complet pentru a verifica modelul. Panoul rigid de 175 W este diferit."
+            : "The catalog record is based on the Renogy EU listing for RNG-175DB-H-EU. Check the full model code. The rigid 175 W panel is a different product."}</p> : p.sourceUrls.length ? (
             p.sourceUrls.map((url) => (
               <p key={url}>
                 <a href={url} target="_blank" rel="noreferrer">

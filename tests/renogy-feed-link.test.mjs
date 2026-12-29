@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { load } from "./helpers.mjs";
+import { loadSupplierComponent } from "./helpers.mjs";
 
 test("feed links prefer exact issued SKU mappings and preserve ordinary fallback", () => {
   const entry = { sku: "46435544826113", url: "https://eu.renogy.com/products/example", kind: "variant" };
@@ -11,7 +11,7 @@ test("feed links prefer exact issued SKU mappings and preserve ordinary fallback
   for (const tracked of [false, true]) {
     const href = tracked ? "https://renogy.sjv.io/issued" : entry.url;
     const calls = [];
-    const { RenogyFeedLink } = load("components/marketplace/renogy-feed-link.tsx", {
+    const { RenogyFeedLink } = loadSupplierComponent("components/marketplace/renogy-feed-link.tsx", {
       "@/lib/affiliate/suppliers": { validSupplierUrl: () => true },
       "@/lib/affiliate/providers/renogy": {
         renogyLink: url => {
@@ -43,8 +43,8 @@ test('all real feed rows keep valid supplier inputs and unknown variants fall ba
   const require = createRequire(import.meta.url);
   const feed = require('../data/renogy-feed-variants.json');
   const reviewed = require('../data/renogy-reviewed-links.json');
-  let recovered = 0;
-  const { RenogyFeedLink } = load('components/marketplace/renogy-feed-link.tsx', {
+  let recovered = 0, paused = 0;
+  const { RenogyFeedLink } = loadSupplierComponent('components/marketplace/renogy-feed-link.tsx', {
     '@/lib/affiliate/suppliers': { validSupplierUrl },
     '@/lib/affiliate/providers/renogy': { renogyLink: url => {
       assert.ok(validSupplierUrl(url, 'renogy'), `Unreviewed variant sent to strict resolver: ${url}`);
@@ -55,13 +55,19 @@ test('all real feed rows keep valid supplier inputs and unknown variants fall ba
     const exact = `${entry.url}?variant=${entry.sku}`;
     for (const ro of [true,false]) {
       const result = RenogyFeedLink({entry,ro,children:'Visit'});
-      if (reviewed[exact]) {
+      if (entry.sku === "46435549774081") {
+        assert.ok(reviewed[exact], "Keep the issued mapping in the audit record");
+        assert.equal(result.props.href, undefined);
+        assert.equal(result.props.id, "renogy-feed-46435549774081");
+        if (ro) paused++;
+      } else if (reviewed[exact]) {
         assert.equal(result.props.href, reviewed[exact]);
         if (ro) recovered++;
       }
     }
   }
-  assert.equal(recovered,12);
+  assert.equal(paused, 1);
+  assert.equal(recovered, 11);
 });
 
 test('new issued solar links select nine exact variants and three actual parent rows', async () => {
@@ -73,7 +79,7 @@ test('new issued solar links select nine exact variants and three actual parent 
   const mappings = Object.fromEntries(issued.map(link => [link.source, link.href]));
   for (const enabled of [true, false]) {
     const calls = [];
-    const { RenogyFeedLink } = load('components/marketplace/renogy-feed-link.tsx', {
+    const { RenogyFeedLink } = loadSupplierComponent('components/marketplace/renogy-feed-link.tsx', {
       '@/lib/affiliate/suppliers': { validSupplierUrl },
       '@/lib/affiliate/providers/renogy': { renogyLink: url => {
         calls.push(url);

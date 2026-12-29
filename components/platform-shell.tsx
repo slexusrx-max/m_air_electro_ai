@@ -1,3 +1,4 @@
+import { pausedDestination } from "@/lib/affiliate/paused-destination";
 import { DeepFooter } from "@/components/marketplace/deep-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getCurrentProfile, getCurrentUser } from "@/lib/supabase/auth";
@@ -26,7 +27,7 @@ export async function PlatformShell({
     getCurrentUser(),
     getRequestLocale(),
   ]);
-  const supplierLinks = Object.fromEntries(catalog.filter(p => p.productUrl).map(p => {
+  const supplierLinks = Object.fromEntries(catalog.filter(p => p.productUrl && !pausedDestination(p.productUrl)).map(p => {
     const { href, tracked } = supplierLink(p);
     return [p.id, { href, tracked, sku: productAnalyticsContext(p).sku }];
   }));

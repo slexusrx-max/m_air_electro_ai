@@ -32,3 +32,11 @@ export function load(file, deps = {}, globals = {}) {
   });
   return compiledModule.exports;
 }
+
+export function loadSupplierComponent(file, deps = {}) {
+  return load(file, {
+    "@/lib/affiliate/paused-destination": load("lib/affiliate/paused-destination.ts"),
+    "./paused-offer": load("components/marketplace/paused-offer.tsx"),
+    ...deps,
+  });
+}

@@ -1,5 +1,7 @@
 "use client";
+import { pausedDestination } from "@/lib/affiliate/paused-destination";
 import { createContext, useContext, type ReactNode } from "react";
+import { PausedOffer } from "./paused-offer";
 import type { CatalogProduct } from "@/lib/affiliate/types";
 import type { PublicSupplierPrice } from "@/lib/affiliate/pricing";
 
@@ -18,6 +20,7 @@ export function SupplierLink({ product, ro, children, className }: {
 }) {
   const links = useContext(SupplierLinks);
   if (!product.productUrl) return null;
+  if (pausedDestination(product.productUrl)) return <PausedOffer id={product.id} ro={ro} />;
   if (product.provider === "waterdrop-eu") {
     return <span className="safety-note supplier-market-notice" role="note"
       aria-label={ro ? "Oferta Waterdrop Germania nu este disponibilă pentru România" : "Waterdrop Germany offer unavailable for Romania"}

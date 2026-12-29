@@ -1,6 +1,10 @@
 # Affiliate tracking audit — 27 October 2026
 
-## Current evidence — 24 November 2026
+## 29 December 2026 — flexible 175 W hold
+
+The [Renogy EU family page](https://eu.renogy.com/products/175-watt-12-volt-flexible-monocrystalline-solar-panel) and [variant 46435549774081](https://eu.renogy.com/products/175-watt-12-volt-flexible-monocrystalline-solar-panel?variant=46435549774081) returned HTTP 404. The issued link encodes this target. No tracking redirect was followed. Preserve the historical register and mapping for audit. Suppress the outgoing link, source and cart controls for RNG-175DB-H-EU until the exact product and issued destination are revalidated. Expected production feed coverage is 226 active, 138 ordinary and one disabled entry. Verify all 365 against the register with the single documented exception. This does not establish a lost commission.
+
+## Historical evidence — 24 November 2026
 
 Production baseline: GitHub main `a3bce0776fe542b0dcea91d9e14863ac6e77cffc`, [Vercel deployment](https://vercel.com/m-air-electro-ai/m-air-electro-ai/DE2XAPDwGHiaqjenLLAoRDt8A1w7). Eight [EN catalog pages](https://mairelectroai.com/en/renogy/catalog) returned HTTP 200. The [rendered-link register](affiliate-renogy-feed-links.csv) matched all 365 unique SKUs by href and status: 227 active and 138 ordinary. The [equipment queue](renogy-equipment-link-queue-2026-11-05.csv) still has 26 ordinary SKUs across seven destination families, with every live href matching the queue. These counts cover the supplier feed. Product-detail model counts are recorded separately.
 
