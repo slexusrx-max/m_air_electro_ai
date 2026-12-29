@@ -21,13 +21,13 @@ for (const locale of ["ro", "en"]) for (const width of [390, 1440]) {
     await expect(disclosure).toBeVisible();
     expect(await disclosure.evaluate(el => Boolean(el.compareDocumentPosition(document.querySelector("main")!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
     await expect(page.getByTestId("renogy-tracking-status")).toContainText(new URL(baseURL!).hostname === "mairelectroai.com"
-      ? (locale === "ro" ? "18 linkuri Renogy" : "18 marked Renogy")
+      ? (locale === "ro" ? "17 linkuri Renogy" : "17 marked Renogy")
       : (locale === "ro" ? "fără urmărire afiliată" : "without affiliate tracking"));
     await expect(page.locator(".equipment-card")).toHaveCount(19);
     for (const product of renogy) {
-      const card = page.locator(".equipment-card").filter({ has: page.locator(`a[data-supplier-product="${product.id}"]`) });
+      const card = page.locator(".equipment-card").filter({ has: page.locator(`[data-supplier-product="${product.id}"]`) });
       await expect(card.locator(".product-context")).toContainText(locale === "ro" ? "Compatibilitate" : "Compatibility");
-      await expectSupplierCta(card.locator(`a[data-supplier-product="${product.id}"]`), product, new URL(baseURL!).hostname === "mairelectroai.com");
+      await expectSupplierCta(card.locator(`[data-supplier-product="${product.id}"]`), product, new URL(baseURL!).hostname === "mairelectroai.com");
     }
     const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(s => JSON.parse(s));
     expect(schemas.find(s => s["@type"] === "ItemList")?.itemListElement).toHaveLength(19);
@@ -46,10 +46,12 @@ test("all Renogy model pages preserve source URLs, disclosure and ordinary links
   for (const product of renogy) {
     expect((await page.goto(localizedPath(`/marketplace/products/${product.slug}`, "en")))?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(product.name);
-    await expectSupplierCta(page.locator(`.product-detail a[data-supplier-product="${product.id}"]`), product, new URL(baseURL!).hostname === "mairelectroai.com");
+    await expectSupplierCta(page.locator(`.product-detail [data-supplier-product="${product.id}"]`), product, new URL(baseURL!).hostname === "mairelectroai.com");
     await expect(page.getByTestId("affiliate-disclosure-before-content")).toBeVisible();
     await expect(page.locator('main a[href="/en/renogy"]')).toBeVisible();
-    await expect(page.getByRole("link", { name: "Renogy EU · official model page ↗", exact: true })).toHaveAttribute("href", product.productUrl);
+    const source = page.getByRole("link", { name: "Renogy EU · official model page ↗", exact: true });
+    if (product.id === "renogy-flexible-175w") await expect(source).toHaveCount(0);
+    else await expect(source).toHaveAttribute("href", product.sourceUrls[0]);
   }
 });
 

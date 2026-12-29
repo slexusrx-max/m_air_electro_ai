@@ -1,3 +1,4 @@
+import { pausedDestination } from "@/lib/affiliate/paused-destination";
 import { feedCartId } from "@/lib/cart/renogy";
 import { AddToCart } from "@/components/cart/controls";
 import { RenogyFeedLink } from "@/components/marketplace/renogy-feed-link";
@@ -83,7 +84,7 @@ export default async function RenogyCatalogPage({ searchParams }: Props) {
             </figure>}
             <h2>{supplierEntryName(product)}</h2>
             <p className={styles.variant}>{product.kind === "variant" ? (ro ? "Variantă feed" : "Feed variant") : product.kind === "parent" ? (ro ? "Poziție principală feed" : "Feed parent entry") : (ro ? "Poziție unică feed" : "Single feed entry")}</p>
-            <p className={styles.unavailable}>{ro ? "Prețul se verifică la furnizor" : "Check current price with supplier"}</p>
+            {!pausedDestination(product.url) && <p className={styles.unavailable}>{ro ? "Prețul se verifică la furnizor" : "Check current price with supplier"}</p>}
             {id && <AddToCart id={id} locale={ro ? "ro" : "en"} />}
             <RenogyFeedLink entry={product} ro={ro}>{ro ? "Vezi această poziție la Renogy" : "View this entry at Renogy"}</RenogyFeedLink>
           </article>;

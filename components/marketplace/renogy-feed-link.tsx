@@ -1,3 +1,5 @@
+import { pausedDestination } from "@/lib/affiliate/paused-destination";
+import { PausedOffer } from "./paused-offer";
 import type { ReactNode } from "react";
 import { renogyLink } from "@/lib/affiliate/providers/renogy";
 import { validSupplierUrl } from "@/lib/affiliate/suppliers";
@@ -18,6 +20,7 @@ function renogyEntryLink(entry: SupplierEntry) {
 export function RenogyFeedLink({ entry, ro, className, children }: {
   entry: SupplierEntry; ro: boolean; className?: string; children: ReactNode;
 }) {
+  if (pausedDestination(entry.url)) return <PausedOffer id={`renogy-feed-${entry.sku}`} ro={ro} />;
   const link = renogyEntryLink(entry);
   return <a href={link.href} target="_blank" className={className}
     rel={link.tracked ? "sponsored noopener noreferrer" : "noopener noreferrer"}

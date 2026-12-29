@@ -69,3 +69,13 @@ test("the exact Renogy variant shares the reviewed line while other feed SKUs st
   const ids = searchRenogyFeed("").map(feedCartId).filter(Boolean);
   assert.equal(ids.length, new Set(ids).size);
 });
+
+test("unreachable flexible 175 W destination is excluded from both cart paths only", () => {
+  const model = catalog.find(p => p.id === "renogy-flexible-175w")!;
+  assert.equal(model.technicalSpecs.SKU, "RNG-175DB-H-EU");
+  assert.equal(canOrder(model), false);
+  assert.equal(feedCartId(searchRenogyFeed("46435549774081")[0]), null);
+  for (const other of catalog.filter(p => p.provider === "renogy" && p.id !== model.id && p.kind === "product" && p.availability !== "unavailable")) {
+    assert.equal(canOrder(other), true, other.id);
+  }
+});

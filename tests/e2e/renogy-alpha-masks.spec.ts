@@ -6,7 +6,7 @@ for(const width of [390,1440]) for(const locale of ['ro','en']) test(`approved t
  await page.goto(prefix+'/renogy');
  if(process.env.EXPECTED_DEPLOYMENT_SHA)await expect(page.locator('meta[name="deployment-commit"]')).toHaveAttribute('content',process.env.EXPECTED_DEPLOYMENT_SHA);
  await expect(page.locator('.equipment-card')).toHaveCount(19);
- if(process.env.EXPECTED_DEPLOYMENT_SHA)await expect(page.getByTestId('renogy-tracking-status')).toContainText(locale==='ro'?'18 linkuri Renogy':'18 marked Renogy');
+ if(process.env.EXPECTED_DEPLOYMENT_SHA)await expect(page.getByTestId('renogy-tracking-status')).toContainText(locale==='ro'?'17 linkuri Renogy':'17 marked Renogy');
  for(const id of models){const photo=page.locator(`[data-product-photo="${id}"]`);const img=photo.locator('img');await img.scrollIntoViewIfNeeded();expect(decodeURIComponent((await img.getAttribute('src'))!)).toContain(`/product-photos/${id}.png`);await expect.poll(()=>img.evaluate((im:HTMLImageElement)=>im.complete&&im.naturalWidth>0)).toBe(true);await expect(photo).toHaveCSS('background-color','rgba(0, 0, 0, 0)');await expect(img).toHaveCSS('object-fit','contain');await expect(img).toHaveCSS('filter','none');await expect(img).toHaveCSS('mix-blend-mode','normal');await photo.screenshot({path:info.outputPath(`${id}.png`)});}
  await expect(page.getByTestId('product-photo-views-note')).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);

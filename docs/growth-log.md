@@ -751,3 +751,29 @@ Add only the two directly verified codes to the existing records; exact case-ins
 Hypothesis: a person comparing equipment can keep quantities and return to the correct merchant without searching again. Source of truth is the current reviewed catalog, Renogy feed identity, supplier resolvers and existing PL/UA product links on main 204f2913. Only IDs and units are kept locally, shared by RO/EN and separate for PL and UA. The cart has no order API. Choose the variant and quantity again at each merchant. Checkout, payment, delivery and any attribution remain external.
 
 QA: local Chromium at 390 px exercised the exact RSP200DC-EU match across detail and feed, increment, reload, decrement, copy, removal, clear confirmation, blocked German Waterdrop offer, and separate national sellers. Supplier href, rel and tracking state were compared without following a tracking link. Parent-only entries are excluded. No synthetic conversions or evidence of a sale. Release evidence belongs to the linked PR and Vercel deployment. Rollback by reverting this PR, leaving unrelated releases intact.
+
+## 2026-12-29 — Renogy EU flexible 175 W destination
+
+GitHub main and READY production dpl_8urhx97rHwF6KXiUYmWkjDKfZ3iP agreed on 167d1a69917187f4ec3445e5fda37ec01ba5b2ec (#115). No open PR or conflicting build at intake.
+
+### Read-only measurement
+
+Owner-provided Impact Performance by Brand screenshots, EUR, all programs. Dates as displayed, ending during 28 December. Overlapping views must not be summed.
+
+| Period in 2026 | Program | Network clicks | Actions |
+|---|---|---:|---:|
+| 1 Oct – 28 Dec (partial) | Renogy 14864 | 148 | 0 |
+| Same period | Waterdrop DE 19363 | 18 | 0 |
+| Same period | Total | 166 | 0 |
+| 14–27 Dec | Renogy 14864 | 21 | 0 |
+| 28 Dec (partial) | Renogy 14864 | 1 | 0 |
+
+0/166 reported actions per network click, possibly including owner checks. No separate Waterdrop row in the two shorter views. The old 23-click Snapshot stops on 19 Dec. The individual listing screenshot shows no campaign selected. Neither report establishes unique shoppers, uncredited orders or the cause of a missing click. No new export or accessible authorized day/country breakdown for 15–21 vs 22–28 Dec. No new evidence for pending/approved/reversed transactions, confirmed earnings, payout or bank receipt. Awin Electro, CJ, Tradedoubler, GA4 562384962, finalized GSC dates and Vercel Web Analytics remain unmeasured in this check.
+
+Gmail, 29 Dec 02:51 UTC, reply to the 28 Dec inquiry. Renogy directs platform attribution checks to Impact Support and needs an exact order ID to trace a particular sale. No evidence of a lost order. No new substantive Waterdrop, PECRON or BLUETTI response found, including Ukraine. No repeated outreach or authentication. The promotion ledger records [PromoteIndex](https://promoteindex.com/p/m-air-electro-ai) published on 28 Dec. The 29 Dec platform snapshot shows 5 views including possible controls and 0 outbound clicks in its 30-day display. No attributable visitor count inferred. No duplicate listing.
+
+### Buyer path and hypothesis
+
+The [solar category](https://mairelectroai.com/marketplace/solar/panels) exposed five reviewed Renogy destinations. The [flexible panel](https://eu.renogy.com/products/175-watt-12-volt-flexible-monocrystalline-solar-panel) and [its exact variant](https://eu.renogy.com/products/175-watt-12-volt-flexible-monocrystalline-solar-panel?variant=46435549774081) both returned HTTP 404. The [merchant search](https://eu.renogy.com/search?q=RNG-175DB-H-EU) yielded no exact replacement. Checked the encoded merchant target statically. The other four ordinary sources responded. [Romania is listed](https://eu.renogy.com/pages/shipping-policy), with no address-specific checkout proof. The 200 W opaque affiliate destination remains unverified.
+
+Hypothesis — pausing this exact target removes broken purchase paths from 5/5 sampled RO surfaces while retaining the catalog and comparison. Baseline included the Renogy storefront, feed result, product, category and comparison. Local Chromium at 390 px found 0/5 broken purchase links after the change in RO and EN and verified search, photos, remaining cart quantities and the link back to panels. All 365 feed identities retained with one explicit hold. Unit tests 241/241, catalog, i18n, build, typecheck and lint passed with the existing image warning. No affiliate navigation, new tracking, purchase or measured sales gain. [Release and production checks](https://github.com/slexusrx-max/m_air_electro_ai/pulls?q=is%3Apr+head%3Agrowth%2Frenogy-175-hold-20261229). Roll back by reverting this squash through a PR and checking the new deployment SHA. Reversion also restores the broken link.

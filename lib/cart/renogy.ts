@@ -1,3 +1,4 @@
+import { pausedDestination } from "@/lib/affiliate/paused-destination";
 import { catalog } from "../affiliate/catalog";
 import { productFeedIdentity } from "../affiliate/pricing";
 import { supplierEntryPaths, type SupplierEntry } from "../marketplace/supplier-discovery";
@@ -14,7 +15,7 @@ for (const product of catalog) {
 }
 
 export function feedCartId(entry: SupplierEntry) {
-  if (entry.kind === "parent" || !supplierEntryPaths(entry).length) return null;
+  if (pausedDestination(entry.url) || entry.kind === "parent" || !supplierEntryPaths(entry).length) return null;
   if (models.has(entry.sku)) return models.get(entry.sku) ?? null;
   return "feed-" + entry.sku;
 }

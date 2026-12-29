@@ -1,3 +1,4 @@
+import { pausedDestination } from "@/lib/affiliate/paused-destination";
 import type { CatalogProduct } from "../affiliate/types";
 import type { Locale } from "../i18n/types";
 
@@ -7,7 +8,7 @@ export const cartPath = (locale: Locale) => locale === "ro" ? "/cart" : `/${loca
 export const storageKey = (locale: Locale) => "mair-cart-v1-" + (locale === "ro" || locale === "en" ? "eu" : locale);
 
 export function canOrder(p: CatalogProduct) {
-  return p.kind === "product" && p.availability !== "unavailable" && !!p.productUrl
+  return p.kind === "product" && p.availability !== "unavailable" && !!p.productUrl && !pausedDestination(p.productUrl)
     && p.provider !== "waterdrop-eu" && (p.merchantRegion === "RO" || p.merchantRegion === "EU");
 }
 

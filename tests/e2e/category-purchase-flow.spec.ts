@@ -26,7 +26,7 @@ for (const locale of ["ro", "en"] as const) for (const width of [390, 1440]) {
       const models = catalog.filter(product => product.kind === "product" && product.paths.includes(category));
       await expect(page.getByTestId("catalog-record-types")).toContainText(`${locale === "ro" ? "Modele reale" : "Real models"}: ${models.length}`);
       await expect(page.getByTestId("equipment-class-image-note")).toHaveCount(0);
-      const supplier = page.locator(".equipment-card a[data-supplier-product]");
+      const supplier = page.locator(".equipment-card [data-supplier-product]");
       await expect(supplier).toHaveCount(models.length);
       for (const product of models) await expectSupplierCta(supplier.and(page.locator(`[data-supplier-product="${product.id}"]`)), product, new URL(baseURL!).hostname === "mairelectroai.com");
       const model = categoryModels[category];

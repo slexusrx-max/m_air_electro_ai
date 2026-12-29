@@ -35,6 +35,13 @@ export async function expectRenogyFeedCta(link: Locator, entry: { sku: string; u
 }
 
 export async function expectSupplierCta(link: Locator, product: CatalogProduct, production: boolean) {
+  if (product.id === "renogy-flexible-175w") {
+    await expect(link).toHaveAttribute("role", "note");
+    await expect(link).toHaveAttribute("data-market-status", "destination-paused");
+    await expect(link).toHaveAttribute("data-tracking-status", "disabled");
+    expect(await link.getAttribute("href")).toBeNull();
+    return;
+  }
   if (product.provider === "waterdrop-eu") {
     // Germany-only eligibility is deliberately blocked on the Romania-facing site.
     // Verify the actual public gate, not historical issued links retained in the data.

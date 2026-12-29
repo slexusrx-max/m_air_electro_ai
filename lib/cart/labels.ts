@@ -7,7 +7,7 @@ export const labels = {
     clear: "Golește coșul", confirm: "Ștergi toate produsele?", cancel: "Renunță", remove: "Elimină",
     quantity: "Cantitate", less: "Scade cantitatea", more: "Crește cantitatea", total: "Total bucăți",
     storage: "Coșul nu poate fi salvat în acest browser. Poți deschide produsul direct la furnizor.",
-    missing: "Unele poziții nu mai sunt disponibile în catalog.", visit: "Deschide la", details: "Detalii", max: "Maximum 99",
+    missing: "Unele produse nu mai au un link verificat. Nu sunt incluse în total sau în lista copiată.", removeMissing: "Elimină doar produsele fără link", visit: "Deschide la", details: "Detalii", max: "Maximum 99",
   },
   en: {
     title: "Cart", add: "Add to cart", open: "View cart", empty: "Your cart is empty.",
@@ -17,7 +17,7 @@ export const labels = {
     clear: "Clear cart", confirm: "Remove all items?", cancel: "Cancel", remove: "Remove",
     quantity: "Quantity", less: "Decrease quantity", more: "Increase quantity", total: "Total units",
     storage: "This browser cannot save your cart. You can still open the product directly at the supplier.",
-    missing: "Some items are no longer in the catalog.", visit: "Open at", details: "Details", max: "Maximum 99",
+    missing: "Some products no longer have a verified link. They are excluded from the total and copied list.", removeMissing: "Remove only products without a link", visit: "Open at", details: "Details", max: "Maximum 99",
   },
   uk: {
     title: "Кошик", add: "Додати до кошика", open: "До кошика", empty: "Кошик порожній.",
@@ -27,7 +27,7 @@ export const labels = {
     clear: "Очистити кошик", confirm: "Видалити всі товари?", cancel: "Скасувати", remove: "Видалити",
     quantity: "Кількість", less: "Зменшити кількість", more: "Збільшити кількість", total: "Усього одиниць",
     storage: "Браузер не може зберегти кошик. Можна відкрити товар безпосередньо у продавця.",
-    missing: "Деяких товарів більше немає в каталозі.", visit: "Перейти до", details: "Деталі", max: "Максимум 99",
+    missing: "Деякі товари більше не мають перевіреного посилання. Вони не входять до підсумку й копії списку.", removeMissing: "Видалити лише товари без посилання", visit: "Перейти до", details: "Деталі", max: "Максимум 99",
   },
   pl: {
     title: "Koszyk", add: "Dodaj do koszyka", open: "Zobacz koszyk", empty: "Koszyk jest pusty.",
@@ -37,6 +37,6 @@ export const labels = {
     clear: "Wyczyść koszyk", confirm: "Usunąć wszystkie produkty?", cancel: "Anuluj", remove: "Usuń",
     quantity: "Liczba sztuk", less: "Zmniejsz liczbę sztuk", more: "Zwiększ liczbę sztuk", total: "Razem sztuk",
     storage: "Nie można zapisać koszyka. Możesz otworzyć produkt bezpośrednio u sprzedawcy.",
-    missing: "Części produktów nie ma już w katalogu.", visit: "Przejdź do", details: "Szczegóły", max: "Maksymalnie 99",
+    missing: "Niektóre produkty nie mają już zweryfikowanego linku. Pomijamy je w podsumowaniu i kopii listy.", removeMissing: "Usuń tylko produkty bez linku", visit: "Przejdź do", details: "Szczegóły", max: "Maksymalnie 99",
   },
 };

@@ -37,21 +37,26 @@ for (const locale of ["ro", "en"]) for (const width of [390, 1440]) {
   });
 }
 
-test("all 365 feed rows preserve audited supplier destinations without visiting them", async ({ page, baseURL }, info) => {
-  test.setTimeout(120000);
+test("all 365 feed rows retain audited links or an explicit destination pause", async ({ page, baseURL }, info) => {
+  test.setTimeout(210000);
+  const origin = new URL(baseURL!).origin;
+  await page.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
   const production = new URL(baseURL!).hostname === "mairelectroai.com";
   const seen = new Set<string>();
-  let trackedCount = 0;
+  let trackedCount = 0, pausedCount = 0;
   const sources = new Map(variants.products.map(product => [product.sku, product]));
   const commits = new Set<string>();
   for (let index = 1; index <= Math.ceil(variants.products.length / 48); index++) {
-    const response = await page.goto(`/en/renogy/catalog?page=${index}`);
+    const response = await page.goto(`/en/renogy/catalog?page=${index}`, { waitUntil: "domcontentloaded" });
     expect(response?.status()).toBe(200);
-    commits.add((await page.locator('meta[name="deployment-commit"]').getAttribute("content")) ?? "unknown");
+    const meta = page.locator('meta[name="deployment-commit"]');
+    if (production) await expect(meta).toHaveAttribute("content", /^[0-9a-f]{40}$/i);
+    commits.add(await meta.count() ? (await meta.getAttribute("content"))! : "local");
+    await expect(page.locator("article[data-feed-sku]")).toHaveCount(Math.min(48, variants.products.length - (index - 1) * 48));
     const rows = await page.locator("article[data-feed-sku]").evaluateAll(cards => cards.map(card => {
-      const link = card.querySelector("a[data-supplier-product]")!;
+      const link = card.querySelector("[data-supplier-product]")!;
       return {
-        sku: card.getAttribute("data-feed-sku")!, href: link.getAttribute("href"),
+        paused: link.getAttribute("data-market-status"), sku: card.getAttribute("data-feed-sku")!, href: link.getAttribute("href"),
         status: link.getAttribute("data-tracking-status"), rel: link.getAttribute("rel"),
         disclosure: link.getAttribute("data-disclosure-status"), price: card.getAttribute("data-price-status"),
       };
@@ -61,6 +66,14 @@ test("all 365 feed rows preserve audited supplier destinations without visiting 
       seen.add(row.sku);
       const entry = sources.get(row.sku);
       expect(entry).toBeDefined();
+      if (row.sku === "46435549774081") {
+        expect(row.paused).toBe("destination-paused");
+        expect(row.status).toBe("disabled");
+        expect(row.href).toBeNull();
+        expect(row.price).toBe("unavailable");
+        pausedCount++;
+        continue;
+      }
       const expected = expectedRenogyFeedLink(entry!, production);
       expect(row.href).toBe(expected.href);
       expect(row.status).toBe(expected.tracked ? "active" : "ordinary");
@@ -70,10 +83,11 @@ test("all 365 feed rows preserve audited supplier destinations without visiting 
       trackedCount += Number(expected.tracked);
     }
   }
+  expect(pausedCount).toBe(1);
   expect(seen.size).toBe(variants.products.length);
   expect(commits.size, "Deployment must not change mid-audit").toBe(1);
   await info.attach("feed-coverage.json", { contentType: "application/json", body: JSON.stringify({
     checkedAt: new Date().toISOString(), commits: [...commits], uniqueSkus: seen.size,
-    tracked: trackedCount, ordinary: seen.size - trackedCount, networkClicksVerified: false,
+    tracked: trackedCount, ordinary: seen.size - trackedCount - pausedCount, paused: pausedCount, networkClicksVerified: false,
   }, null, 2) });
 });

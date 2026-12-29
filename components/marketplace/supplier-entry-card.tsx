@@ -1,3 +1,4 @@
+import { pausedDestination } from "@/lib/affiliate/paused-destination";
 import { feedCartId } from "@/lib/cart/renogy";
 import { AddToCart } from "@/components/cart/controls";
 import { RenogyFeedLink } from "./renogy-feed-link";
@@ -19,7 +20,7 @@ export function SupplierEntryCard({ entry, ro }: { entry: SupplierEntry; price?:
     <p>{ro ? "Denumire din feed-ul oficial. Specificațiile și compatibilitatea acestei poziții nu sunt evaluate individual." : "Name from the official feed. Specifications and compatibility of this entry have not been individually evaluated."}</p>
     {id && <AddToCart id={id} locale={ro ? "ro" : "en"} />}
     <RenogyFeedLink className="button-primary" entry={entry} ro={ro}>{ro ? "Verifică prețul actual la furnizor" : "Check current price with supplier"}</RenogyFeedLink>
-    <p className="small-copy">{ro ? "Selectează varianta exactă pe pagina furnizorului. Linkurile afiliate sunt marcate." : "Select the exact variant on the supplier page. Affiliate links are labelled."}</p>
+    {!pausedDestination(entry.url) && <p className="small-copy">{ro ? "Selectează varianta exactă pe pagina furnizorului. Linkurile afiliate sunt marcate." : "Select the exact variant on the supplier page. Affiliate links are labelled."}</p>}
     <Link href={`/renogy/catalog?q=${entry.sku}`}>{ro ? "Vezi în indexul furnizorului" : "View in the supplier index"} →</Link>
   </article>;
 }
