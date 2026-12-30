@@ -78,8 +78,11 @@ export function cleanQuery(
 // Manufacturer codes are distinct from the advertiser's numeric feed identities.
 // A complete, documented code must not fall through to token matches on a different model.
 export function matchesManufacturerSku(product: Equipment, query: string | undefined) {
-  return product.kind === "product" && Boolean(query?.trim()) &&
-    product.technicalSpecs.SKU?.trim().toUpperCase() === query?.trim().toUpperCase();
+  const sku = product.technicalSpecs.SKU?.trim().toUpperCase();
+  if (product.kind !== "product" || !sku || !query) return false;
+  // A branded code is just as specific. Keep all suffixes, including bundle identifiers.
+  const term = query.trim().replace(/\s+/g, " ").toUpperCase();
+  return term === sku || term === `${product.brand.toUpperCase()} ${sku}`;
 }
 
 export function filterEquipment(products: Equipment[], raw: CatalogQuery) {

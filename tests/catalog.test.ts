@@ -178,16 +178,18 @@ test("catalog sorting preserves source order and returns only filtered records",
   assert.deepEqual(filterEquipment(catalog, { sort: "unknown" }).map(p => p.id), before.filter(id => id !== "battery-lfp-100"));
 });
 
-// The two manufacturer codes are distinct from the Shopify variant IDs and
-// formerly returned the similarly named DuoHeat and ShadowFlux listings.
+// Manufacturer codes and the numeric feed IDs should resolve to the same reviewed models.
 test("documented manufacturer SKUs resolve to the exact reviewed model, not a similar variant", () => {
   for (const [sku, id] of [
     ["RBT12100LFP-M-EU", "renogy-mini-100"],
+    ["RBT12200LFP-M-EU", "renogy-mini-200"],
+    ["RBC50D1S-EU", "renogy-dcc50"],
+    ["RBT12200LFP-BT-EU", "renogy-pro-smart-200ah"],
     ["RSP200DC-EU", "renogy-panel-200"],
     ["RBT12100LFP-H-EU", "renogy-duoheat-core-mini-100ah"],
     ["RSP200DC-ASRx2-ZB-EU", "renogy-shadowflux-200w-2pack"],
   ]) {
-    for (const q of [sku, ` ${sku.toLowerCase()} `]) {
+    for (const q of [sku, ` ${sku.toLowerCase()} `, `Renogy  ${sku.toLowerCase()}`]) {
       assert.deepEqual(filterEquipment(catalog, { q, kind: "product" }).map(p => p.id), [id]);
       assert.deepEqual(discoverEquipment(catalog, { q }).map(r => r.type === "reviewed" ? r.product.id : r.entry.sku), [id]);
       assert.deepEqual(discoverEquipment(catalog, { q, brand: "Waterdrop" }), []);
@@ -197,7 +199,16 @@ test("documented manufacturer SKUs resolve to the exact reviewed model, not a si
   assert.deepEqual(discoverEquipment(catalog, { q: "RSP200DC-EU", power: "400" }), []);
   assert.deepEqual(discoverEquipment(catalog, { q: "RBT12100LFP-M-EU", selfHeating: "Yes" }), []);
   // The known numerical feed identifiers still resolve to the same model.
-  for (const [q, id] of [["46545423761665", "renogy-mini-100"], ["46435567796481", "renogy-panel-200"]]) {
+  for (const [q, id] of [["46545423761665", "renogy-mini-100"], ["46435567796481", "renogy-panel-200"], ["46720406716673", "renogy-mini-200"], ["46740803715329", "renogy-dcc50"]]) {
     assert.deepEqual(discoverEquipment(catalog, { q }).map(r => r.type === "reviewed" ? r.product.id : r.entry.sku), [id]);
   }
+});
+
+test("standard Renogy models stay distinct from Bluetooth and monitor bundles", () => {
+  const ids = (q: string) => discoverEquipment(catalog, { q }).map(r => r.type === "reviewed" ? r.product.id : r.entry.sku);
+  assert.deepEqual(ids("DCC50S"), ["renogy-dcc50"]);
+  assert.ok(!ids("RBC50D1S-BT-EU").includes("renogy-dcc50"));
+  assert.ok(!ids("RBT12200LFP-M-RBM-EU").includes("renogy-mini-200"));
+  assert.deepEqual(discoverEquipment(catalog, { q: "Renogy RBC50D1S-EU", current: "30" }), []);
+  assert.deepEqual(discoverEquipment(catalog, { q: "RBT12200LFP-M-EU", capacityAh: "100" }), []);
 });
