@@ -36,14 +36,20 @@ for (const prefix of ["", "/en"]) test(`exact manufacturer SKU to product and un
     await expect(seller).toHaveAttribute("href", expectedHref);
     await expect(seller).toHaveAttribute("data-tracking-status", production ? "active" : "ordinary");
     await expect(seller).toBeVisible();
+    await expect(card.locator(`[data-cart-add="${entry.id}"]`)).toBeEnabled();
     await card.locator("h3 a").click();
     await expect(page).toHaveURL(`${origin}${prefix}/marketplace/products/${entry.slug}`);
     await expect(page.locator("#specifications")).toContainText(entry.sku);
     await expect(page.locator(`a[data-supplier-product="${entry.id}"]`).first()).toHaveAttribute("href", expectedHref);
     await expect(page.locator(`a[href="${entry.source}"]`).first()).toBeAttached();
+    // The server-rendered SKU can arrive before styles and cart hydration.
+    // Verify the mobile layout when the purchase controls are usable.
+    const add = page.locator(`.product-detail [data-cart-add="${entry.id}"]`);
+    await expect(add).toBeVisible();
+    await expect(add).toBeEnabled();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     if (standard.some(model => model.id === entry.id)) {
-      await page.locator(`.product-detail [data-cart-add="${entry.id}"]`).click();
+      await add.click();
       added++;
       await expect(page.locator("header [data-cart-link]").first().locator("b")).toHaveText(String(added));
     }
