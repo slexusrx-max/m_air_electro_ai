@@ -30,6 +30,9 @@ import { getRequestDictionary, getRequestLocale } from "@/lib/i18n/request";
 import { legacyProducts as oldProducts } from "@/lib/marketplace/legacy";
 import { localizedPath } from "@/lib/i18n/routing";
 import { productAnalyticsContext } from "@/lib/marketplace/product-analytics";
+const launchProduct = "renogy-shadowflux-200w-2pack";
+const launchDescription = "Explore the Renogy ShadowFlux kit with two 200 W panels and Z brackets. Check per-panel specifications, pricing and delivery at Renogy EU.";
+
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
   const slug = (await params).slug;
@@ -38,10 +41,11 @@ export async function generateMetadata({ params }: Props) {
   const p = productBySlug(slug);
   if (!p) notFound();
   const locale = await getRequestLocale();
+  const launchPage = locale === "en" && slug === launchProduct;
   return buildMetadata({
     locale,
-    title: local(p.title, locale),
-    description: p.kind === "product" ? `${local(p.title, locale)}. ${local(p.summary, locale)}` : local(p.summary, locale),
+    title: launchPage ? "Renogy ShadowFlux 2 × 200 W" : local(p.title, locale),
+    description: launchPage ? launchDescription : p.kind === "product" ? `${local(p.title, locale)}. ${local(p.summary, locale)}` : local(p.summary, locale),
     path: `/marketplace/products/${p.slug}`,
   });
 }
@@ -60,7 +64,7 @@ export default async function Page({ params }: Props) {
     <PlatformShell>
       <main className="commerce-page product-storefront">
         <AnalyticsEvent name="product_view" eventKey={p.id} properties={{ product: p.id, ...productAnalyticsContext(p), language: ro ? "ro" : "en" }} />
-        {p.kind === "product" && <ProductPageStructuredData product={p} />}
+        {p.kind === "product" && <ProductPageStructuredData product={p} description={locale === "en" && slug === launchProduct ? launchDescription : undefined} />}
         <Breadcrumbs
           items={[
             { name: "Marketplace", path: "/marketplace" },
@@ -233,6 +237,18 @@ export default async function Page({ params }: Props) {
           answer={local(p.compatibility, locale)}
         />
         <AffiliateDisclosure dictionary={t} />
+        {locale === "en" && slug === launchProduct && (
+          <div className="flex justify-center py-3">
+            <a
+              href="https://launchpigeon.com/p/m-air-electro-ai?ref=badge"
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-sky-800/25 bg-sky-50 px-4 text-sm font-semibold text-sky-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2"
+            >
+              M Air Electro AI on LaunchPigeon <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        )}
       </main>
     </PlatformShell>
   );

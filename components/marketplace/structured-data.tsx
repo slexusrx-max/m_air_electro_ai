@@ -4,7 +4,7 @@ import { getRequestLocale } from "@/lib/i18n/request";
 import { localizedPath } from "@/lib/i18n/routing";
 import type { Equipment } from "@/lib/marketplace/catalog-data";
 
-function JsonLd({ data }: { data: Record<string, unknown> }) {
+export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script
       type="application/ld+json"
@@ -19,7 +19,9 @@ function JsonLd({ data }: { data: Record<string, unknown> }) {
 // Describe the page without claiming Product rich-result eligibility.
 export async function ProductPageStructuredData({
   product,
+  description,
 }: {
+  description?: string;
   product: CatalogProduct & Partial<Pick<Equipment, "title" | "summary">>;
 }) {
   const locale = await getRequestLocale();
@@ -29,7 +31,7 @@ export async function ProductPageStructuredData({
         "@context": "https://schema.org",
         "@type": "WebPage",
         name: product.title?.[locale === "ro" ? "ro" : "en"] ?? product.name,
-        description: `${product.title?.[locale === "ro" ? "ro" : "en"] ?? product.name}. ${product.summary?.[locale === "ro" ? "ro" : "en"] ?? product.description}`,
+        description: description ?? `${product.title?.[locale === "ro" ? "ro" : "en"] ?? product.name}. ${product.summary?.[locale === "ro" ? "ro" : "en"] ?? product.description}`,
         url: absoluteUrl(localizedPath(`/marketplace/products/${product.slug}`, locale)),
         inLanguage: locale,
       }}

@@ -1,0 +1,28 @@
+# M Air Electro AI
+
+> M Air Electro AI este o platformă independentă pentru persoanele din România și din UE care aleg echipamente solare, baterii, invertoare sau stații portabile. Utilizatorii pot estima consumul, compara modele și verifica ofertele direct la furnizori.
+
+Platforma nu vinde echipamente și nu deține stoc. Furnizorul confirmă prețul, disponibilitatea, livrarea, garanția și retururile. Linkurile marcate ca afiliate pot genera comisioane pentru achiziții eligibile.
+
+## Alegerea echipamentelor
+
+- [Găsește soluția](https://mairelectroai.com/marketplace/find-my-solution): punct de plecare pentru alegerea echipamentului în funcție de nevoi.
+- [Calculator de energie de rezervă](https://mairelectroai.com/backup-calculator): estimează necesarul de energie și puterea la pornire pentru aparatele selectate.
+- [Calculatoare](https://mairelectroai.com/calculators): instrumente de dimensionare pentru baterii, panouri solare și circuite electrice.
+- [Marketplace](https://mairelectroai.com/marketplace): caută echipamente și compară specificațiile modelelor din aceeași categorie.
+- [Filtrarea apei](https://mairelectroai.com/marketplace/water): filtre și sisteme de tratare a apei.
+
+## Ghiduri și surse
+
+- [Energie de rezervă pentru acasă](https://mairelectroai.com/learn/home-backup-system): exemplu de planificare pentru locuință.
+- [LiFePO4 sau plumb-acid](https://mairelectroai.com/learn/lifepo4-vs-lead-acid): comparație între tehnologiile de acumulatori.
+- [Întrebări frecvente](https://mairelectroai.com/faq): dimensionare, cumpărare și rolul platformei.
+- [Metodologie](https://mairelectroai.com/methodology): surse, metode de calcul și limitele estimărilor.
+- [Transparență](https://mairelectroai.com/affiliate-disclosure): relațiile comerciale și linkurile afiliate.
+
+## Languages
+
+- [Română](https://mairelectroai.com/): pagina principală.
+- [English](https://mairelectroai.com/en): solar and backup power tools for households in Romania and the EU.
+- [Українська](https://mairelectroai.com/uk): добір обладнання для резервного живлення.
+- [Polski](https://mairelectroai.com/pl): dobór sprzętu do zasilania awaryjnego.
