@@ -12,6 +12,7 @@ import { EquipmentVisual } from "./equipment-visual";
 import { CatalogBrowser } from "./catalog-browser";
 import { localizedPath } from "@/lib/i18n/routing";
 import { PublisherTrust } from "./publisher-trust";
+import { HomeFaq } from "./home-faq";
 import { HomeBuyingGuide } from "./home-buying-guide";
 import { ProductCard } from "./product-card";
 
@@ -59,7 +60,7 @@ export async function DiscoveryHome({ marketplace = false, requirements }: {
       <div className="discovery-hero-copy">
         <p className="eyebrow">M Air Electro AI · România / EU</p>
         <h1>{marketplace ? (ro ? "Catalog de echipamente energetice" : "Energy equipment catalog") : (ro ? "Panouri solare, baterii și invertoare" : "Solar panels, batteries and inverters")}</h1>
-        <p className="hero-promise">{ro ? "Găsește energia de rezervă potrivită pentru casă sau călătorii. Compară, calculează și cumpără direct la furnizor." : "Find backup power for home or life on the move. Compare, calculate and buy directly from the supplier."}</p>
+        <p className="hero-promise">{ro ? "M Air Electro AI te ajută să calculezi autonomia și să compari surse de energie pentru casă sau rulotă." : "M Air Electro AI helps you estimate runtime and compare backup power options for your home or camper."}</p>
         <div className="action-row">
           <Link className="button-primary" href="#home-catalog">{ro ? "Vezi selecția" : "Browse selection"} →</Link>
           <Link className="button-outline" href="/marketplace/find-my-solution">{ro ? "Ajută-mă să aleg" : "Help me choose"} →</Link>
@@ -115,6 +116,7 @@ export async function DiscoveryHome({ marketplace = false, requirements }: {
     <RenogyFeature ro={ro} />
     <PublisherTrust ro={ro} />
     <WaterPromo ro={ro} />
+    <HomeFaq ro={ro} />
     </>}
     <AffiliateDisclosure dictionary={dictionary} />
   </main>;
