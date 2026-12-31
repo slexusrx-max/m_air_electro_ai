@@ -1,3 +1,5 @@
+import { canOrder } from "../lib/cart/state";
+import { stationCandidates } from "../lib/marketplace/selection-guidance";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { catalog } from '../lib/affiliate/catalog';
@@ -27,4 +29,21 @@ test('all detail alternatives retain real available models, role and existing wa
       }
     }
   }
+});
+
+test('paused PECRON stations remain comparable but never enter purchase suggestions', () => {
+  const held = [model("pecron-e1000lfp"), model("pecron-e300lfp")];
+  const working = model("pecron-e1500lfp");
+  for (const station of held) {
+    assert.equal(comparisonGroup(station), "backup-power");
+    assert.equal(canOrder(station), false);
+    assert.equal(station.provider, "pecron-eu");
+    const alternatives = productAlternatives(station, catalog);
+    assert.ok(alternatives.length > 0);
+    assert.ok(alternatives.every(p => canOrder(p) && comparisonGroup(p) === "backup-power"));
+  }
+  const candidates = stationCandidates([...held, working], "EU",
+    { batteryWh: 200, loadWh: 100, inverterW: 150, surgeW: 200 });
+  assert.deepEqual(candidates, [working]);
+  assert.ok(canOrder(model("pecron-f1000lfp")));
 });

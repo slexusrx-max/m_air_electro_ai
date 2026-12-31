@@ -31,3 +31,23 @@ test("paused 175 W never falls through to either issued or ordinary link", () =>
     assert.doesNotMatch(html, /href=|sponsored|<a /);
   }
 });
+
+test("PECRON EU holds override fallback and supplied links without affecting F1000LFP", () => {
+  const { SupplierLinksProvider, SupplierPrice } = loadSupplierComponent("components/marketplace/supplier-link.tsx");
+  for (const [model, slug] of [["E1000LFP", "pecron-e1000lfp-portable-power-station"], ["E300LFP", "pecron-e300lfp-solar-power-and-generator"], ["F1000LFP", "pecron-f1000lfp"]]) {
+    const product = { id: "pecron-" + model.toLowerCase(), provider: "pecron-eu", productUrl: "https://eu.pecron.com/products/" + slug };
+    for (const ro of [true, false]) for (const tracked of [true, false]) {
+      const links = tracked ? { [product.id]: { href: "https://invalid.example/test", tracked } } : {};
+      const html = renderToStaticMarkup(createElement(SupplierLinksProvider, { links, prices: {} },
+        createElement(SupplierPrice, { product, ro })));
+      if (model === "F1000LFP") {
+        assert.ok(html.includes(tracked ? links[product.id].href : product.productUrl));
+        continue;
+      }
+      assert.ok(html.includes(model));
+      assert.match(html, /data-supplier="pecron-eu"/);
+      assert.match(html, /data-tracking-status="disabled"/);
+      assert.doesNotMatch(html, /href=|sponsored|<a |Renogy/);
+    }
+  }
+});

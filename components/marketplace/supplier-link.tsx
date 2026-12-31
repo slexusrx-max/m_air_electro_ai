@@ -20,7 +20,8 @@ export function SupplierLink({ product, ro, children, className }: {
 }) {
   const links = useContext(SupplierLinks);
   if (!product.productUrl) return null;
-  if (pausedDestination(product.productUrl)) return <PausedOffer id={product.id} ro={ro} />;
+  const paused = pausedDestination(product.productUrl);
+  if (paused) return <PausedOffer paused={paused} id={product.id} ro={ro} />;
   if (product.provider === "waterdrop-eu") {
     return <span className="safety-note supplier-market-notice" role="note"
       aria-label={ro ? "Oferta Waterdrop Germania nu este disponibilă pentru România" : "Waterdrop Germany offer unavailable for Romania"}
