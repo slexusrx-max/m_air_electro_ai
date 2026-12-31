@@ -1,3 +1,4 @@
+import { pausedDestination } from "../affiliate/paused-destination";
 import type { Equipment } from "./catalog-data";
 import { comparisonGroup } from "./comparison";
 import { estimateSystem, matchingSystemCandidates } from "./recommendation";
@@ -25,7 +26,7 @@ export function scenarioUrl(s: typeof starterScenarios[number]) {
 /** Compare complete stations with complete stations, ranked by capacity, never commission. */
 export function stationCandidates(products: Equipment[], region: string, requirements: NonNullable<ReturnType<typeof estimateSystem>>) {
   return matchingSystemCandidates(products, ["backup-power"], region, requirements)
-    .filter(p => p.kind === "product" && p.category === "backup-power")
+    .filter(p => p.kind === "product" && p.category === "backup-power" && !pausedDestination(p.productUrl))
     .sort((a, b) => Number(a.facets.capacityWh) - Number(b.facets.capacityWh) || Number(a.facets.power) - Number(b.facets.power) || a.id.localeCompare(b.id))
     .slice(0, 4);
 }

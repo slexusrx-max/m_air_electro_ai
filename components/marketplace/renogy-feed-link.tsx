@@ -20,7 +20,8 @@ function renogyEntryLink(entry: SupplierEntry) {
 export function RenogyFeedLink({ entry, ro, className, children }: {
   entry: SupplierEntry; ro: boolean; className?: string; children: ReactNode;
 }) {
-  if (pausedDestination(entry.url)) return <PausedOffer id={`renogy-feed-${entry.sku}`} ro={ro} />;
+  const paused = pausedDestination(entry.url);
+  if (paused) return <PausedOffer paused={paused} id={`renogy-feed-${entry.sku}`} ro={ro} />;
   const link = renogyEntryLink(entry);
   return <a href={link.href} target="_blank" className={className}
     rel={link.tracked ? "sponsored noopener noreferrer" : "noopener noreferrer"}

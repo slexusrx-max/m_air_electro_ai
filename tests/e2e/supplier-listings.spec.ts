@@ -31,7 +31,12 @@ for (const locale of ["ro", "en"] as const) for (const width of [390, 1440]) {
       await expectSupplierCta(cta, product, new URL(baseURL!).hostname === "mairelectroai.com");
       if (product.availability !== "unavailable" && product.provider !== "waterdrop-eu") await expect(cta).toContainText(product.merchant);
       const source = page.getByRole("link", { name: `${product.merchant} · ${locale === "ro" ? "pagina oficială a modelului" : "official model page"} ↗`, exact: true });
-      await expect(source).toHaveAttribute("href", product.productUrl);
+      if (["pecron-e1000lfp", "pecron-e300lfp"].includes(product.id)) {
+        await expect(source).toHaveCount(0);
+        await expect(page.locator(`a[href="${product.productUrl}"]`)).toHaveCount(0);
+      } else {
+        await expect(source).toHaveAttribute("href", product.productUrl);
+      }
       await expect(page.locator("main")).not.toContainText("Renogy EU");
       for (const value of Object.values(product.technicalSpecs)) await expect(page.locator(".spec-grid")).toContainText(specificationValue(value, locale === "ro"));
       const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();

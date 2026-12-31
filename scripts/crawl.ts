@@ -1,3 +1,4 @@
+import { pausedDestination } from "../lib/affiliate/paused-destination";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { publicRoutes } from "../lib/marketplace/routes";
 import { localizedPath } from "../lib/i18n/routing";
@@ -47,6 +48,7 @@ async function main() {
           continue;
         }
         if (url.origin !== new URL(base).origin) {
+          if (pausedDestination(url.href)) failures.push(`Paused destination linked from ${path}: ${url.pathname}`);
           externalLinks.add(url.href);
           continue;
         }

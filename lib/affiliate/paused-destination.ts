@@ -1,7 +1,20 @@
-// Renogy EU returned 404 for both the family and the only feed variant
-// on 2026-12-29. Keep the issued mapping for audit and eventual revalidation.
+// Exact public destinations only. Keep catalog identities and issued mappings
+// intact for comparison, audit and revalidation. A 404 says nothing about stock.
 const flexible175 = "https://eu.renogy.com/products/175-watt-12-volt-flexible-monocrystalline-solar-panel";
 
 export function pausedDestination(url: string) {
-  return url === flexible175 || url === flexible175 + "?variant=46435549774081";
+  // Renogy EU, 29 December 2026
+  if (url === flexible175 || url === flexible175 + "?variant=46435549774081") {
+    return { provider: "renogy", model: "RNG-175DB-H-EU" } as const;
+  }
+  // PECRON EU, 31 December 2026
+  if (url === "https://eu.pecron.com/products/pecron-e1000lfp-portable-power-station") {
+    return { provider: "pecron-eu", model: "E1000LFP" } as const;
+  }
+  if (url === "https://eu.pecron.com/products/pecron-e300lfp-solar-power-and-generator") {
+    return { provider: "pecron-eu", model: "E300LFP" } as const;
+  }
+  return null;
 }
+
+export type PausedDestination = NonNullable<ReturnType<typeof pausedDestination>>;

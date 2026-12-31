@@ -96,7 +96,9 @@ export default async function Page({ params }: Props) {
             {p.kind === "equipment-class" ? <EquipmentGuideActions product={p} ro={ro} /> : <>
               <ProductButton product={p} ro={ro} />
               <SupplierPrice product={p} ro={ro} prominent />
-              {paused ? <Link className="text-link" href="/marketplace/solar/panels">
+              {paused?.provider === "pecron-eu" ? <a className="text-link" href="#alternatives">
+                {ro ? "Vezi alte stații portabile" : "Browse other portable power stations"} →
+              </a> : paused ? <Link className="text-link" href="/marketplace/solar/panels">
                 {ro ? "Vezi alte panouri solare" : "Browse other solar panels"} →
               </Link> : <p className="small-copy">
                 {ro
@@ -172,7 +174,7 @@ export default async function Page({ params }: Props) {
             {p.category === "water" ? <><Link href="/marketplace/water#finder">{ro ? "Alege sistemul de apă" : "Find your water system"}</Link><Link href="/marketplace/water/countertop">{ro ? "Sisteme pe blat" : "Countertop systems"}</Link></> : <><Link href={`/solutions/${c.solution}`}>{ro ? "Soluție de sistem" : "System solution"}</Link><Link href="/marketplace/electrical-components">{ro ? "Cabluri și protecție" : "Wiring & protection"}</Link></>}
           </div>
         </section>
-        <h2>
+        <h2 id="alternatives">
           {ro
             ? "Alternative cu același rol"
             : "Alternatives with the same role"}
@@ -194,7 +196,9 @@ export default async function Page({ params }: Props) {
         />
         <section className="content-panel">
           <h2>{ro ? "Surse și verificare" : "Sources and review"}</h2>
-          {paused ? <p>{ro
+          {paused?.provider === "pecron-eu" ? <p>{ro
+            ? `Specificațiile provin din fișa PECRON EU pentru stația ${paused.model}. Verifică modelul exact în manual înainte de a alege accesorii.`
+            : `The specifications come from the PECRON EU listing for the ${paused.model} station. Check the exact model in the manual before choosing accessories.`}</p> : paused ? <p>{ro
             ? "Datele din catalog provin din fișa Renogy EU pentru RNG-175DB-H-EU. Folosește codul complet pentru a verifica modelul. Panoul rigid de 175 W este diferit."
             : "The catalog record is based on the Renogy EU listing for RNG-175DB-H-EU. Check the full model code. The rigid 175 W panel is a different product."}</p> : p.sourceUrls.length ? (
             p.sourceUrls.map((url) => (
