@@ -14,6 +14,11 @@ export function pausedDestination(url: string) {
   if (url === "https://eu.pecron.com/products/pecron-e300lfp-solar-power-and-generator") {
     return { provider: "pecron-eu", model: "E300LFP" } as const;
   }
+  // PECRON EU, 1 January 2027: only UK-labelled variants in the merchant product data.
+  // Keep the editorial model; do not substitute a bundle or another market.
+  if (url === "https://eu.pecron.com/products/pecron-e600lfp") {
+    return { provider: "pecron-eu", model: "E600LFP" } as const;
+  }
   return null;
 }
 

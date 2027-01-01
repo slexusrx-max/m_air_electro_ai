@@ -184,6 +184,8 @@ test("documented manufacturer SKUs resolve to the exact reviewed model, not a si
     ["RBT12100LFP-M-EU", "renogy-mini-100"],
     ["RBT12200LFP-M-EU", "renogy-mini-200"],
     ["RBC50D1S-EU", "renogy-dcc50"],
+    ["R-INVT-PUH1-101235-EU", "renogy-inverter-1000"],
+    ["RBC20D1U-EU", "dc-dc-charger-20a"],
     ["RBT12200LFP-BT-EU", "renogy-pro-smart-200ah"],
     ["RSP200DC-EU", "renogy-panel-200"],
     ["RBT12100LFP-H-EU", "renogy-duoheat-core-mini-100ah"],
@@ -208,6 +210,7 @@ test("standard Renogy models stay distinct from Bluetooth and monitor bundles", 
   const ids = (q: string) => discoverEquipment(catalog, { q }).map(r => r.type === "reviewed" ? r.product.id : r.entry.sku);
   assert.deepEqual(ids("DCC50S"), ["renogy-dcc50"]);
   assert.ok(!ids("RBC50D1S-BT-EU").includes("renogy-dcc50"));
+  assert.ok(!ids("RBC20D1U-BT2-EU").includes("dc-dc-charger-20a"));
   assert.ok(!ids("RBT12200LFP-M-RBM-EU").includes("renogy-mini-200"));
   assert.deepEqual(discoverEquipment(catalog, { q: "Renogy RBC50D1S-EU", current: "30" }), []);
   assert.deepEqual(discoverEquipment(catalog, { q: "RBT12200LFP-M-EU", capacityAh: "100" }), []);

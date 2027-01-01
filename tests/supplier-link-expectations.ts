@@ -35,7 +35,7 @@ export async function expectRenogyFeedCta(link: Locator, entry: { sku: string; u
 }
 
 export async function expectSupplierCta(link: Locator, product: CatalogProduct, production: boolean) {
-  if (["renogy-flexible-175w", "pecron-e1000lfp", "pecron-e300lfp"].includes(product.id)) {
+  if (["renogy-flexible-175w", "pecron-e1000lfp", "pecron-e300lfp", "pecron-e600lfp"].includes(product.id)) {
     await expect(link).toHaveAttribute("data-supplier", product.provider);
     await expect(link).not.toHaveAttribute("target");
     await expect(link).toHaveAttribute("role", "note");

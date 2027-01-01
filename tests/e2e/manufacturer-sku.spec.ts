@@ -8,8 +8,15 @@ const standard = [
   { sku: "RBC50D1S-EU", id: "renogy-dcc50", slug: "renogy-dcc50s-mppt", ordinary: dcc50, source: dcc50 },
 ] as const;
 
+const inverter = "https://eu.renogy.com/products/1000w-12v-pure-sine-wave-inverter-with-ups-function";
+const dc20 = "https://eu.renogy.com/products/12v-20a-dc-to-dc-battery-charger?variant=46435562684673";
+const issuedLinks: Record<string, string> = links;
+
 const cases = [
   ...standard,
+  { sku: "R-INVT-PUH1-101235-EU", id: "renogy-inverter-1000", slug: "renogy-pure-sine-1000w", ordinary: inverter, source: inverter },
+  { sku: "RBC20D1U-EU", id: "dc-dc-charger-20a", slug: "dc-dc-charger-20a", ordinary: dc20, source: dc20 },
+
   { sku: "RBT12100LFP-M-EU", id: "renogy-mini-100", slug: "renogy-core-mini-100ah", ordinary: "https://eu.renogy.com/products/core-mini-12-8v-100ah-lithium-iron-phosphate-battery?variant=46545423761665", source: "https://eu.renogy.com/products/core-mini-12-8v-100ah-lithium-iron-phosphate-battery?variant=46545423761665" },
   { sku: "RSP200DC-EU", id: "renogy-panel-200", slug: "renogy-n-type-200w", ordinary: "https://eu.renogy.com/products/renogy-16bb-n-type-200-watt-24v-solar-panel", source: "https://eu.renogy.com/products/renogy-16bb-n-type-200-watt-24v-solar-panel?variant=46435567796481" },
 ] as const;
@@ -31,10 +38,10 @@ for (const prefix of ["", "/en"]) test(`exact manufacturer SKU to product and un
     if (entry.id === "renogy-mini-200") {
       await expect(card).toContainText(prefix ? "200 A continuous" : "200 A continuu");
     }
-    const expectedHref = production ? links[entry.ordinary] : entry.ordinary;
+    const expectedHref = production ? issuedLinks[entry.ordinary] ?? entry.ordinary : entry.ordinary;
     const seller = card.locator(`a[data-supplier-product="${entry.id}"]`);
     await expect(seller).toHaveAttribute("href", expectedHref);
-    await expect(seller).toHaveAttribute("data-tracking-status", production ? "active" : "ordinary");
+    await expect(seller).toHaveAttribute("data-tracking-status", production && issuedLinks[entry.ordinary] ? "active" : "ordinary");
     await expect(seller).toBeVisible();
     await expect(card.locator(`[data-cart-add="${entry.id}"]`)).toBeEnabled();
     await card.locator("h3 a").click();
