@@ -2,13 +2,14 @@ import { test, expect } from "@playwright/test";
 import { localizedPath } from "../../lib/i18n/routing";
 
 const stations = [
-  { id: "pecron-e1000lfp", model: "E1000LFP", wh: 1024, watts: 1800 },
-  { id: "pecron-e300lfp", model: "E300LFP", wh: 288, watts: 600 },
+  { id: "pecron-e1000lfp", model: "E1000LFP", wh: 1024, watts: 1800, slug: "pecron-e1000lfp-portable-power-station" },
+  { id: "pecron-e300lfp", model: "E300LFP", wh: 288, watts: 600, slug: "pecron-e300lfp-solar-power-and-generator" },
+  { id: "pecron-e600lfp", model: "E600LFP", wh: 614, watts: 1200, slug: "pecron-e600lfp" },
 ];
 const other = "pecron-e1500lfp";
 
 for (const locale of ["ro", "en"] as const) {
-  test(`PECRON EU missing pages stay comparison-only · ${locale}`, async ({ page, context, baseURL }, info) => {
+  test(`PECRON EU unverified destinations stay comparison-only · ${locale}`, async ({ page, context, baseURL }, info) => {
     test.setTimeout(180000);
     const origin = new URL(baseURL!).origin;
     await context.route("**/*", route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
@@ -18,8 +19,8 @@ for (const locale of ["ro", "en"] as const) {
       const response = await page.goto(localizedPath(path, locale), { waitUntil: "domcontentloaded" });
       expect(response?.status()).toBe(200);
       await expect(page.locator("html")).toHaveAttribute("lang", locale);
-      for (const { id } of stations) {
-        await expect(page.locator(`a[href^="https://eu.pecron.com/products/${id}-"], a[data-supplier-product="${id}"], [data-cart-add="${id}"]`)).toHaveCount(0);
+      for (const { id, slug } of stations) {
+        await expect(page.locator(`a[href="https://eu.pecron.com/products/${slug}"], a[data-supplier-product="${id}"], [data-cart-add="${id}"]`)).toHaveCount(0);
       }
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     };
@@ -31,7 +32,9 @@ for (const locale of ["ro", "en"] as const) {
       await expect(el).toHaveAttribute("data-tracking-status", "disabled");
       await expect(el).toContainText("PECRON EU");
       await expect(el).toContainText(station.model);
-      await expect(el).toContainText(locale === "ro" ? "nu mai deschide" : "no longer opens");
+      await expect(el).toContainText(station.model === "E600LFP"
+        ? (locale === "ro" ? "nu este confirmată" : "is not confirmed")
+        : (locale === "ro" ? "nu mai deschide" : "no longer opens"));
     };
 
     await visit("/photo-credits");
@@ -39,7 +42,7 @@ for (const locale of ["ro", "en"] as const) {
     await expect(page.locator('a[href*="175-watt-12-volt-flexible"]')).toHaveCount(0);
     await expect(page.locator('a[href="https://eu.pecron.com/products/e1500lfp-power-station-2200w-1536wh"]')).toHaveCount(1);
     await visit("/");
-    for (const station of stations) await note(station);
+    for (const station of stations.filter(s => s.model !== "E600LFP")) await note(station);
     for (const station of stations) {
       await visit("/search?q=" + station.model);
       await note(station);

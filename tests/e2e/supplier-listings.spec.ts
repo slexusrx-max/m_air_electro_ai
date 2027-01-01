@@ -31,7 +31,7 @@ for (const locale of ["ro", "en"] as const) for (const width of [390, 1440]) {
       await expectSupplierCta(cta, product, new URL(baseURL!).hostname === "mairelectroai.com");
       if (product.availability !== "unavailable" && product.provider !== "waterdrop-eu") await expect(cta).toContainText(product.merchant);
       const source = page.getByRole("link", { name: `${product.merchant} · ${locale === "ro" ? "pagina oficială a modelului" : "official model page"} ↗`, exact: true });
-      if (["pecron-e1000lfp", "pecron-e300lfp"].includes(product.id)) {
+      if (["pecron-e1000lfp", "pecron-e300lfp", "pecron-e600lfp"].includes(product.id)) {
         await expect(source).toHaveCount(0);
         await expect(page.locator(`a[href="${product.productUrl}"]`)).toHaveCount(0);
       } else {

@@ -32,7 +32,7 @@ test('all detail alternatives retain real available models, role and existing wa
 });
 
 test('paused PECRON stations remain comparable but never enter purchase suggestions', () => {
-  const held = [model("pecron-e1000lfp"), model("pecron-e300lfp")];
+  const held = [model("pecron-e1000lfp"), model("pecron-e300lfp"), model("pecron-e600lfp")];
   const working = model("pecron-e1500lfp");
   for (const station of held) {
     assert.equal(comparisonGroup(station), "backup-power");

@@ -34,7 +34,7 @@ test("paused 175 W never falls through to either issued or ordinary link", () =>
 
 test("PECRON EU holds override fallback and supplied links without affecting F1000LFP", () => {
   const { SupplierLinksProvider, SupplierPrice } = loadSupplierComponent("components/marketplace/supplier-link.tsx");
-  for (const [model, slug] of [["E1000LFP", "pecron-e1000lfp-portable-power-station"], ["E300LFP", "pecron-e300lfp-solar-power-and-generator"], ["F1000LFP", "pecron-f1000lfp"]]) {
+  for (const [model, slug] of [["E1000LFP", "pecron-e1000lfp-portable-power-station"], ["E300LFP", "pecron-e300lfp-solar-power-and-generator"], ["E600LFP", "pecron-e600lfp"], ["F1000LFP", "pecron-f1000lfp"]]) {
     const product = { id: "pecron-" + model.toLowerCase(), provider: "pecron-eu", productUrl: "https://eu.pecron.com/products/" + slug };
     for (const ro of [true, false]) for (const tracked of [true, false]) {
       const links = tracked ? { [product.id]: { href: "https://invalid.example/test", tracked } } : {};
@@ -45,6 +45,7 @@ test("PECRON EU holds override fallback and supplied links without affecting F10
         continue;
       }
       assert.ok(html.includes(model));
+      if (model === "E600LFP") assert.ok(html.includes(ro ? "nu este confirmată" : "is not confirmed"));
       assert.match(html, /data-supplier="pecron-eu"/);
       assert.match(html, /data-tracking-status="disabled"/);
       assert.doesNotMatch(html, /href=|sponsored|<a |Renogy/);
