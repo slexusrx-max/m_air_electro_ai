@@ -99,7 +99,7 @@ export default async function Page({ params }: Props) {
             />
             {p.kind === "equipment-class" ? <EquipmentGuideActions product={p} ro={ro} /> : <>
               <ProductButton product={p} ro={ro} />
-              <SupplierPrice product={p} ro={ro} prominent />
+              <SupplierPrice product={p} ro={ro} prominent modelLabel={local(p.title, locale)} />
               {paused?.provider === "pecron-eu" ? <a className="text-link" href="#alternatives">
                 {ro ? "Vezi alte stații portabile" : "Browse other portable power stations"} →
               </a> : paused ? <Link className="text-link" href="/marketplace/solar/panels">
@@ -187,7 +187,7 @@ export default async function Page({ params }: Props) {
         <div className="product-grid">
           {productAlternatives(p, catalog)
             .map((n) => (
-              <ProductCard key={n.id} product={n} dictionary={t} />
+              <ProductCard key={n.id} product={n} dictionary={t} identifySupplierModel />
             ))}
         </div>
         <h2>{ro ? "Ghiduri asociate" : "Related guides"}</h2>

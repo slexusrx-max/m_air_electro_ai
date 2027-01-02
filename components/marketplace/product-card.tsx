@@ -17,10 +17,12 @@ export function ProductCard({
   product,
   dictionary: t,
   extended = false,
+  identifySupplierModel = false,
 }: {
   product: CatalogProduct;
   dictionary: Dictionary;
   extended?: boolean;
+  identifySupplierModel?: boolean;
 }) {
   const p = product as Equipment;
   const ro = t["locale.code"] === "ro";
@@ -68,7 +70,7 @@ export function ProductCard({
       <div className={styles.actions}>
         <CompareControl id={p.id} ro={ro} />
         <ProductButton product={p} ro={ro} />
-        {p.kind === "equipment-class" ? <EquipmentGuideActions product={p} ro={ro} /> : <SupplierPrice product={p} ro={ro} prominent />}
+        {p.kind === "equipment-class" ? <EquipmentGuideActions product={p} ro={ro} /> : <SupplierPrice product={p} ro={ro} prominent modelLabel={identifySupplierModel ? (ro ? p.title.ro : p.name) : undefined} />}
         <Link className={`text-link ${styles.detailsLink}`} href={`/marketplace/products/${p.slug}`}>
           {ro ? "Detalii și compatibilitate" : "Details & compatibility"} →
         </Link>

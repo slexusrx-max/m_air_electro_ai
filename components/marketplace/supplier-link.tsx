@@ -46,17 +46,18 @@ export function SupplierLink({ product, ro, children, className }: {
   </a>;
 }
 
-export function SupplierPrice({ product, ro, prominent = false, compact = false }: {
+export function SupplierPrice({ product, ro, prominent = false, compact = false, modelLabel }: {
   product: CatalogProduct;
   ro: boolean;
   prominent?: boolean;
   compact?: boolean;
+  modelLabel?: string;
 }) {
   if (!product.productUrl) return null;
   // Owner policy: supplier prices are checked at the merchant, never rendered here.
   return <div className={`supplier-price supplier-price-unavailable${compact ? " supplier-price-compact" : ""}`} data-price-status="unavailable">
     <SupplierLink product={product} ro={ro} className={prominent ? "button-primary" : undefined}>
-      {ro ? `Vezi prețul actual la ${product.merchant}` : `See current price at ${product.merchant}`}
+      {ro ? `Vezi prețul actual la ${product.merchant}` : `See current price at ${product.merchant}`}{modelLabel ? ` — ${modelLabel}` : ""}
     </SupplierLink>
   </div>;
 }

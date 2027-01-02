@@ -52,3 +52,22 @@ test("PECRON EU holds override fallback and supplied links without affecting F10
     }
   }
 });
+
+test("model-specific supplier CTA keeps exact href, affiliate disclosure and market gates", () => {
+  const { SupplierLinksProvider, SupplierPrice } = loadSupplierComponent("components/marketplace/supplier-link.tsx");
+  const product = { id: "mini", provider: "renogy", merchant: "Renogy EU", productUrl: "https://eu.renogy.com/products/example" };
+  for (const ro of [true, false]) for (const tracked of [true, false]) {
+    const modelLabel = ro ? "Renogy Core Mini 100 Ah · 1 baterie" : "Renogy Core Mini 100 Ah · 1 battery";
+    const links = tracked ? { mini: { href: "https://renogy.sjv.io/issued", tracked: true } } : {};
+    const html = renderToStaticMarkup(createElement(SupplierLinksProvider, { links, prices: {} },
+      createElement(SupplierPrice, { product, ro, modelLabel, prominent: true })));
+    assert.ok(html.includes(modelLabel));
+    assert.ok(html.includes(tracked ? links.mini.href : product.productUrl));
+    assert.equal(html.includes("sponsored"), tracked);
+    assert.equal(html.includes(ro ? "(link afiliat)" : "(affiliate link)"), tracked);
+    const blocked = renderToStaticMarkup(createElement(SupplierLinksProvider, { links, prices: {} },
+      createElement(SupplierPrice, { product: { ...product, provider: "waterdrop-eu" }, ro, modelLabel })));
+    assert.match(blocked, /data-market-status="blocked-romania"/);
+    assert.doesNotMatch(blocked, /href=|sponsored|<a /);
+  }
+});
